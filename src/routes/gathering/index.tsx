@@ -123,6 +123,13 @@ function GatheringList() {
               note: "T8 integer core. The manuscript records a project-level CLOSED. Real-speed reduction is not re-proved. One formula for every N remains open. No review zip with this filing.",
               light: "/gathering/proof-table-008/t8/verification.txt",
             },
+            {
+              href: "/gathering/proof-table-008/t8-closed",
+              title: "PT-008 · Time Forge · 八位跑者 · 整數選時與三個邊界例",
+              status: "T8 整數模型於 2026-11-29（MYT）專案內結案（CLOSED）. Conditional on C48 and T2–T7. Not externally peer-reviewed. The proof table stays OPEN. The earlier T8 page stays.",
+              note: "固定一位參考跑者，其餘七位的相對速度為互異正整數。除去公因數後，恰有三組速度只能達到安全門檻 (1/8)。其餘每組皆可讀出嚴格安全的有理時刻。T8 整數模型於 2026-11-29（MYT）專案內結案（CLOSED）。全域證明依賴 C48 與 T2–T7，核內 50 顆質數證書已通過獨立重算。",
+              light: "/gathering/proof-table-008/t8-closed.txt",
+            },
           ],
         },
       ]}

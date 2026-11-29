@@ -114,6 +114,10 @@ import { Route as SalonOnlyOneOnTheLineRouteImport } from './routes/salon/only-o
 import { Route as SalonOnlyOneOnTheLineDothtmlRouteImport } from './routes/salon/only-one-on-the-line[.]html'
 import { Route as SalonOnlyOneOnTheLineDottxtRouteImport } from './routes/salon/only-one-on-the-line[.]txt'
 import { Route as SalonOnlyOneOnTheLineDotmdRouteImport } from './routes/salon/only-one-on-the-line[.]md'
+import { Route as SalonEightRunnersK5RouteImport } from './routes/salon/eight-runners-k5'
+import { Route as SalonEightRunnersK5DothtmlRouteImport } from './routes/salon/eight-runners-k5[.]html'
+import { Route as SalonEightRunnersK5DottxtRouteImport } from './routes/salon/eight-runners-k5[.]txt'
+import { Route as SalonEightRunnersK5DotmdRouteImport } from './routes/salon/eight-runners-k5[.]md'
 import { Route as SalonLunch007ReportRouteImport } from './routes/salon/lunch-007-report'
 import { Route as SalonLunch007ReportDothtmlRouteImport } from './routes/salon/lunch-007-report[.]html'
 import { Route as SalonLunch007ReportDottxtRouteImport } from './routes/salon/lunch-007-report[.]txt'
@@ -187,6 +191,8 @@ import { Route as GatheringProofTable008T7RouteImport } from './routes/gathering
 import { Route as GatheringProofTable008T7DottxtRouteImport } from './routes/gathering/proof-table-008/t7[.]txt'
 import { Route as GatheringProofTable008T7C45RouteImport } from './routes/gathering/proof-table-008/t7-c45'
 import { Route as GatheringProofTable008T7C45DottxtRouteImport } from './routes/gathering/proof-table-008/t7-c45[.]txt'
+import { Route as GatheringProofTable008T8ClosedRouteImport } from './routes/gathering/proof-table-008/t8-closed'
+import { Route as GatheringProofTable008T8ClosedDottxtRouteImport } from './routes/gathering/proof-table-008/t8-closed[.]txt'
 import { Route as GatheringProofTable008T8RouteImport } from './routes/gathering/proof-table-008/t8'
 import { Route as GatheringProofTable008T8DottxtRouteImport } from './routes/gathering/proof-table-008/t8[.]txt'
 import { Route as GatheringProofTable008T6DossierRouteImport } from './routes/gathering/proof-table-008/t6-dossier'
@@ -815,6 +821,26 @@ const SalonOnlyOneOnTheLineDotmdRoute = SalonOnlyOneOnTheLineDotmdRouteImport.up
   path: '/only-one-on-the-line.md',
   getParentRoute: () => SalonRoute,
 } as any)
+const SalonEightRunnersK5Route = SalonEightRunnersK5RouteImport.update({
+  id: '/eight-runners-k5',
+  path: '/eight-runners-k5',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonEightRunnersK5DothtmlRoute = SalonEightRunnersK5DothtmlRouteImport.update({
+  id: '/eight-runners-k5.html',
+  path: '/eight-runners-k5.html',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonEightRunnersK5DottxtRoute = SalonEightRunnersK5DottxtRouteImport.update({
+  id: '/eight-runners-k5.txt',
+  path: '/eight-runners-k5.txt',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonEightRunnersK5DotmdRoute = SalonEightRunnersK5DotmdRouteImport.update({
+  id: '/eight-runners-k5.md',
+  path: '/eight-runners-k5.md',
+  getParentRoute: () => SalonRoute,
+} as any)
 const SalonLunch007ReportRoute = SalonLunch007ReportRouteImport.update({
   id: '/lunch-007-report',
   path: '/lunch-007-report',
@@ -1227,6 +1253,18 @@ const GatheringProofTable008T7C45DottxtRoute =
   GatheringProofTable008T7C45DottxtRouteImport.update({
     id: '/proof-table-008/t7-c45.txt',
     path: '/proof-table-008/t7-c45.txt',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008T8ClosedRoute =
+  GatheringProofTable008T8ClosedRouteImport.update({
+    id: '/proof-table-008/t8-closed',
+    path: '/proof-table-008/t8-closed',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008T8ClosedDottxtRoute =
+  GatheringProofTable008T8ClosedDottxtRouteImport.update({
+    id: '/proof-table-008/t8-closed.txt',
+    path: '/proof-table-008/t8-closed.txt',
     getParentRoute: () => GatheringRoute,
   } as any)
 const GatheringProofTable008T8Route =
@@ -1768,6 +1806,10 @@ export interface FileRoutesByFullPath {
   '/salon/only-one-on-the-line.html': typeof SalonOnlyOneOnTheLineDothtmlRoute
   '/salon/only-one-on-the-line.txt': typeof SalonOnlyOneOnTheLineDottxtRoute
   '/salon/only-one-on-the-line.md': typeof SalonOnlyOneOnTheLineDotmdRoute
+  '/salon/eight-runners-k5': typeof SalonEightRunnersK5Route
+  '/salon/eight-runners-k5.html': typeof SalonEightRunnersK5DothtmlRoute
+  '/salon/eight-runners-k5.txt': typeof SalonEightRunnersK5DottxtRoute
+  '/salon/eight-runners-k5.md': typeof SalonEightRunnersK5DotmdRoute
   '/salon/lunch-007-report': typeof SalonLunch007ReportRoute
   '/salon/lunch-007-report.html': typeof SalonLunch007ReportDothtmlRoute
   '/salon/lunch-007-report.txt': typeof SalonLunch007ReportDottxtRoute
@@ -1834,6 +1876,8 @@ export interface FileRoutesByFullPath {
   '/gathering/proof-table-008/t7.txt': typeof GatheringProofTable008T7DottxtRoute
   '/gathering/proof-table-008/t7-c45': typeof GatheringProofTable008T7C45Route
   '/gathering/proof-table-008/t7-c45.txt': typeof GatheringProofTable008T7C45DottxtRoute
+  '/gathering/proof-table-008/t8-closed': typeof GatheringProofTable008T8ClosedRoute
+  '/gathering/proof-table-008/t8-closed.txt': typeof GatheringProofTable008T8ClosedDottxtRoute
   '/gathering/proof-table-008/t8': typeof GatheringProofTable008T8RouteWithChildren
   '/gathering/proof-table-008/t8.txt': typeof GatheringProofTable008T8DottxtRoute
   '/gathering/proof-table-008/t6-dossier': typeof GatheringProofTable008T6DossierRouteWithChildren
@@ -2022,6 +2066,10 @@ export interface FileRoutesByTo {
   '/salon/only-one-on-the-line.html': typeof SalonOnlyOneOnTheLineDothtmlRoute
   '/salon/only-one-on-the-line.txt': typeof SalonOnlyOneOnTheLineDottxtRoute
   '/salon/only-one-on-the-line.md': typeof SalonOnlyOneOnTheLineDotmdRoute
+  '/salon/eight-runners-k5': typeof SalonEightRunnersK5Route
+  '/salon/eight-runners-k5.html': typeof SalonEightRunnersK5DothtmlRoute
+  '/salon/eight-runners-k5.txt': typeof SalonEightRunnersK5DottxtRoute
+  '/salon/eight-runners-k5.md': typeof SalonEightRunnersK5DotmdRoute
   '/salon/lunch-007-report': typeof SalonLunch007ReportRoute
   '/salon/lunch-007-report.html': typeof SalonLunch007ReportDothtmlRoute
   '/salon/lunch-007-report.txt': typeof SalonLunch007ReportDottxtRoute
@@ -2087,6 +2135,8 @@ export interface FileRoutesByTo {
   '/gathering/proof-table-008/t7.txt': typeof GatheringProofTable008T7DottxtRoute
   '/gathering/proof-table-008/t7-c45': typeof GatheringProofTable008T7C45Route
   '/gathering/proof-table-008/t7-c45.txt': typeof GatheringProofTable008T7C45DottxtRoute
+  '/gathering/proof-table-008/t8-closed': typeof GatheringProofTable008T8ClosedRoute
+  '/gathering/proof-table-008/t8-closed.txt': typeof GatheringProofTable008T8ClosedDottxtRoute
   '/gathering/proof-table-008/t8': typeof GatheringProofTable008T8RouteWithChildren
   '/gathering/proof-table-008/t8.txt': typeof GatheringProofTable008T8DottxtRoute
   '/gathering/proof-table-008/t6-dossier': typeof GatheringProofTable008T6DossierRouteWithChildren
@@ -2280,6 +2330,10 @@ export interface FileRoutesById {
   '/salon/only-one-on-the-line.html': typeof SalonOnlyOneOnTheLineDothtmlRoute
   '/salon/only-one-on-the-line.txt': typeof SalonOnlyOneOnTheLineDottxtRoute
   '/salon/only-one-on-the-line.md': typeof SalonOnlyOneOnTheLineDotmdRoute
+  '/salon/eight-runners-k5': typeof SalonEightRunnersK5Route
+  '/salon/eight-runners-k5.html': typeof SalonEightRunnersK5DothtmlRoute
+  '/salon/eight-runners-k5.txt': typeof SalonEightRunnersK5DottxtRoute
+  '/salon/eight-runners-k5.md': typeof SalonEightRunnersK5DotmdRoute
   '/salon/lunch-007-report': typeof SalonLunch007ReportRoute
   '/salon/lunch-007-report.html': typeof SalonLunch007ReportDothtmlRoute
   '/salon/lunch-007-report.txt': typeof SalonLunch007ReportDottxtRoute
@@ -2346,6 +2400,8 @@ export interface FileRoutesById {
   '/gathering/proof-table-008/t7.txt': typeof GatheringProofTable008T7DottxtRoute
   '/gathering/proof-table-008/t7-c45': typeof GatheringProofTable008T7C45Route
   '/gathering/proof-table-008/t7-c45.txt': typeof GatheringProofTable008T7C45DottxtRoute
+  '/gathering/proof-table-008/t8-closed': typeof GatheringProofTable008T8ClosedRoute
+  '/gathering/proof-table-008/t8-closed.txt': typeof GatheringProofTable008T8ClosedDottxtRoute
   '/gathering/proof-table-008/t8': typeof GatheringProofTable008T8RouteWithChildren
   '/gathering/proof-table-008/t8.txt': typeof GatheringProofTable008T8DottxtRoute
   '/gathering/proof-table-008/t6-dossier': typeof GatheringProofTable008T6DossierRouteWithChildren
@@ -2540,6 +2596,10 @@ export interface FileRouteTypes {
     | '/salon/only-one-on-the-line.html'
     | '/salon/only-one-on-the-line.txt'
     | '/salon/only-one-on-the-line.md'
+    | '/salon/eight-runners-k5'
+    | '/salon/eight-runners-k5.html'
+    | '/salon/eight-runners-k5.txt'
+    | '/salon/eight-runners-k5.md'
     | '/salon/lunch-007-report'
     | '/salon/lunch-007-report.html'
     | '/salon/lunch-007-report.txt'
@@ -2606,6 +2666,8 @@ export interface FileRouteTypes {
     | '/gathering/proof-table-008/t7.txt'
     | '/gathering/proof-table-008/t7-c45'
     | '/gathering/proof-table-008/t7-c45.txt'
+    | '/gathering/proof-table-008/t8-closed'
+    | '/gathering/proof-table-008/t8-closed.txt'
     | '/gathering/proof-table-008/t8'
     | '/gathering/proof-table-008/t8.txt'
     | '/gathering/proof-table-008/t6-dossier'
@@ -2794,6 +2856,10 @@ export interface FileRouteTypes {
     | '/salon/only-one-on-the-line.html'
     | '/salon/only-one-on-the-line.txt'
     | '/salon/only-one-on-the-line.md'
+    | '/salon/eight-runners-k5'
+    | '/salon/eight-runners-k5.html'
+    | '/salon/eight-runners-k5.txt'
+    | '/salon/eight-runners-k5.md'
     | '/salon/lunch-007-report'
     | '/salon/lunch-007-report.html'
     | '/salon/lunch-007-report.txt'
@@ -2859,6 +2925,8 @@ export interface FileRouteTypes {
     | '/gathering/proof-table-008/t7.txt'
     | '/gathering/proof-table-008/t7-c45'
     | '/gathering/proof-table-008/t7-c45.txt'
+    | '/gathering/proof-table-008/t8-closed'
+    | '/gathering/proof-table-008/t8-closed.txt'
     | '/gathering/proof-table-008/t8'
     | '/gathering/proof-table-008/t8.txt'
     | '/gathering/proof-table-008/t6-dossier'
@@ -3051,6 +3119,10 @@ export interface FileRouteTypes {
     | '/salon/only-one-on-the-line.html'
     | '/salon/only-one-on-the-line.txt'
     | '/salon/only-one-on-the-line.md'
+    | '/salon/eight-runners-k5'
+    | '/salon/eight-runners-k5.html'
+    | '/salon/eight-runners-k5.txt'
+    | '/salon/eight-runners-k5.md'
     | '/salon/lunch-007-report'
     | '/salon/lunch-007-report.html'
     | '/salon/lunch-007-report.txt'
@@ -3117,6 +3189,8 @@ export interface FileRouteTypes {
     | '/gathering/proof-table-008/t7.txt'
     | '/gathering/proof-table-008/t7-c45'
     | '/gathering/proof-table-008/t7-c45.txt'
+    | '/gathering/proof-table-008/t8-closed'
+    | '/gathering/proof-table-008/t8-closed.txt'
     | '/gathering/proof-table-008/t8'
     | '/gathering/proof-table-008/t8.txt'
     | '/gathering/proof-table-008/t6-dossier'
@@ -4001,6 +4075,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SalonOnlyOneOnTheLineDotmdRouteImport
       parentRoute: typeof SalonRoute
     }
+    '/salon/eight-runners-k5': {
+      id: '/salon/eight-runners-k5'
+      path: '/eight-runners-k5'
+      fullPath: '/salon/eight-runners-k5'
+      preLoaderRoute: typeof SalonEightRunnersK5RouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/eight-runners-k5.html': {
+      id: '/salon/eight-runners-k5.html'
+      path: '/eight-runners-k5.html'
+      fullPath: '/salon/eight-runners-k5.html'
+      preLoaderRoute: typeof SalonEightRunnersK5DothtmlRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/eight-runners-k5.txt': {
+      id: '/salon/eight-runners-k5.txt'
+      path: '/eight-runners-k5.txt'
+      fullPath: '/salon/eight-runners-k5.txt'
+      preLoaderRoute: typeof SalonEightRunnersK5DottxtRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/eight-runners-k5.md': {
+      id: '/salon/eight-runners-k5.md'
+      path: '/eight-runners-k5.md'
+      fullPath: '/salon/eight-runners-k5.md'
+      preLoaderRoute: typeof SalonEightRunnersK5DotmdRouteImport
+      parentRoute: typeof SalonRoute
+    }
     '/salon/lunch-007-report': {
       id: '/salon/lunch-007-report'
       path: '/lunch-007-report'
@@ -4510,6 +4612,20 @@ declare module '@tanstack/react-router' {
       path: '/proof-table-008/t7-c45.txt'
       fullPath: '/gathering/proof-table-008/t7-c45.txt'
       preLoaderRoute: typeof GatheringProofTable008T7C45DottxtRouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/t8-closed': {
+      id: '/gathering/proof-table-008/t8-closed'
+      path: '/proof-table-008/t8-closed'
+      fullPath: '/gathering/proof-table-008/t8-closed'
+      preLoaderRoute: typeof GatheringProofTable008T8ClosedRouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/t8-closed.txt': {
+      id: '/gathering/proof-table-008/t8-closed.txt'
+      path: '/proof-table-008/t8-closed.txt'
+      fullPath: '/gathering/proof-table-008/t8-closed.txt'
+      preLoaderRoute: typeof GatheringProofTable008T8ClosedDottxtRouteImport
       parentRoute: typeof GatheringRoute
     }
     '/gathering/proof-table-008/t8': {
@@ -5258,6 +5374,8 @@ interface GatheringRouteChildren {
   GatheringProofTable008T7DottxtRoute: typeof GatheringProofTable008T7DottxtRoute
   GatheringProofTable008T7C45Route: typeof GatheringProofTable008T7C45Route
   GatheringProofTable008T7C45DottxtRoute: typeof GatheringProofTable008T7C45DottxtRoute
+  GatheringProofTable008T8ClosedRoute: typeof GatheringProofTable008T8ClosedRoute
+  GatheringProofTable008T8ClosedDottxtRoute: typeof GatheringProofTable008T8ClosedDottxtRoute
   GatheringProofTable008T8Route: typeof GatheringProofTable008T8RouteWithChildren
   GatheringProofTable008T8DottxtRoute: typeof GatheringProofTable008T8DottxtRoute
   GatheringProofTable008T6DossierRoute: typeof GatheringProofTable008T6DossierRouteWithChildren
@@ -5350,6 +5468,8 @@ const GatheringRouteChildren: GatheringRouteChildren = {
   GatheringProofTable008T7DottxtRoute: GatheringProofTable008T7DottxtRoute,
   GatheringProofTable008T7C45Route: GatheringProofTable008T7C45Route,
   GatheringProofTable008T7C45DottxtRoute: GatheringProofTable008T7C45DottxtRoute,
+  GatheringProofTable008T8ClosedRoute: GatheringProofTable008T8ClosedRoute,
+  GatheringProofTable008T8ClosedDottxtRoute: GatheringProofTable008T8ClosedDottxtRoute,
   GatheringProofTable008T8Route: GatheringProofTable008T8RouteWithChildren,
   GatheringProofTable008T8DottxtRoute: GatheringProofTable008T8DottxtRoute,
   GatheringProofTable008T6DossierRoute: GatheringProofTable008T6DossierRouteWithChildren,
@@ -5545,6 +5665,10 @@ interface SalonRouteChildren {
   SalonOnlyOneOnTheLineDothtmlRoute: typeof SalonOnlyOneOnTheLineDothtmlRoute
   SalonOnlyOneOnTheLineDottxtRoute: typeof SalonOnlyOneOnTheLineDottxtRoute
   SalonOnlyOneOnTheLineDotmdRoute: typeof SalonOnlyOneOnTheLineDotmdRoute
+  SalonEightRunnersK5Route: typeof SalonEightRunnersK5Route
+  SalonEightRunnersK5DothtmlRoute: typeof SalonEightRunnersK5DothtmlRoute
+  SalonEightRunnersK5DottxtRoute: typeof SalonEightRunnersK5DottxtRoute
+  SalonEightRunnersK5DotmdRoute: typeof SalonEightRunnersK5DotmdRoute
   SalonLunch007ReportRoute: typeof SalonLunch007ReportRoute
   SalonLunch007ReportDothtmlRoute: typeof SalonLunch007ReportDothtmlRoute
   SalonLunch007ReportDottxtRoute: typeof SalonLunch007ReportDottxtRoute
@@ -5616,6 +5740,10 @@ const SalonRouteChildren: SalonRouteChildren = {
   SalonOnlyOneOnTheLineDothtmlRoute: SalonOnlyOneOnTheLineDothtmlRoute,
   SalonOnlyOneOnTheLineDottxtRoute: SalonOnlyOneOnTheLineDottxtRoute,
   SalonOnlyOneOnTheLineDotmdRoute: SalonOnlyOneOnTheLineDotmdRoute,
+  SalonEightRunnersK5Route: SalonEightRunnersK5Route,
+  SalonEightRunnersK5DothtmlRoute: SalonEightRunnersK5DothtmlRoute,
+  SalonEightRunnersK5DottxtRoute: SalonEightRunnersK5DottxtRoute,
+  SalonEightRunnersK5DotmdRoute: SalonEightRunnersK5DotmdRoute,
   SalonLunch007ReportRoute: SalonLunch007ReportRoute,
   SalonLunch007ReportDothtmlRoute: SalonLunch007ReportDothtmlRoute,
   SalonLunch007ReportDottxtRoute: SalonLunch007ReportDottxtRoute,

@@ -74,6 +74,8 @@ const files = {
   "SALON-JEV-001": ["src/lib/play/salon-jev.ts", "src/lib/play/salon-jev-001.md", "src/routes/salon/jev-controlled-probe-001.tsx", ...shared],
   "SALON-016": ["src/lib/play/salon-016.ts", "docs/salon/SALON-016-v3.md", "src/routes/salon/leave-none.tsx", ...shared],
   "SALON-017": ["src/lib/play/salon-017.ts", "docs/salon/SALON-017.md", "docs/salon/SALON-017.zh.md", "src/routes/salon/dust-out.tsx", "src/routes/salon/dust-out.index.tsx", "src/routes/salon/dust-out.zh.tsx", ...shared],
+  "PT008-T8-CLOSED": ["src/lib/play/proof-table-008-t8-closed.ts", "docs/gathering/PT008-T8-closed.md", "src/routes/gathering/proof-table-008/t8-closed.tsx", ...shared],
+  "SALON-022": ["src/lib/play/salon-022.ts", "docs/salon/SALON-022-v0.1.md", "src/routes/salon/eight-runners-k5.tsx", ...shared],
   "PT008-T7-C45": ["src/lib/play/proof-table-008-t7-c45.ts", "docs/gathering/PT008-T7-C45.md", "src/routes/gathering/proof-table-008/t7-c45.tsx", ...shared],
   "SALON-021": ["src/lib/play/salon-021.ts", "docs/salon/SALON-021-v0.1.md", "src/routes/salon/only-one-on-the-line.tsx", ...shared],
   "SALON-020": ["src/lib/play/salon-020.ts", "docs/salon/SALON-020-v0.1.md", "src/routes/salon/only-two-safe-moments.tsx", ...shared],

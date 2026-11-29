@@ -101,6 +101,8 @@ function renderBlock(block: ReadBlock): string {
   return block.lines
     .map((line) => {
       if (line.startsWith("# ")) return `<h1>${inlineHtml(line.slice(2).trim())}</h1>`;
+      if (line === ">" || line === "> ") return "";
+      if (line.startsWith("> ")) return `<blockquote><p>${inlineHtml(line.slice(2))}</p></blockquote>`;
       return `<p>${inlineHtml(line)}</p>`;
     })
     .join("\n");
