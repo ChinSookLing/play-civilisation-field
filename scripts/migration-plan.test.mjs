@@ -10,7 +10,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { isMigrationFile, migrationName, pendingMigrations } from "./migration-plan.mjs";
+import { isMigrationFile, migrationName, pendingMigrations, quotaBlockedBeforeApply } from "./migration-plan.mjs";
 import { projectRoot } from "./with-app-env.mjs";
 
 const AUTH_MIGRATION = "0001_auth.sql";
@@ -54,6 +54,14 @@ test("pending migrations are returned in name order", () => {
 test("non-.sql entries are dropped (readdir also yields the auth/ directory)", () => {
   assert.equal(isMigrationFile("auth"), false);
   assert.deepEqual(pendingMigrations(["auth", "README.md"], []), []);
+});
+
+test("a quota refusal before any file is open does not fail the deploy", () => {
+  const quota = { code: "53000", message: "Your account or project has exceeded the quota." };
+  assert.equal(quotaBlockedBeforeApply(quota, null), true);
+  assert.equal(quotaBlockedBeforeApply({ message: "exceeded the quota" }, undefined), true);
+  assert.equal(quotaBlockedBeforeApply(quota, "0007_new.sql"), false);
+  assert.equal(quotaBlockedBeforeApply({ code: "42601", message: "syntax error" }, null), false);
 });
 
 test("the auth schema ships outside the globbed directory", () => {

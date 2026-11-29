@@ -16,7 +16,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import pg from "pg";
-import { pendingMigrations } from "./migration-plan.mjs";
+import { pendingMigrations, quotaBlockedBeforeApply } from "./migration-plan.mjs";
 
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) {
@@ -27,6 +27,9 @@ if (!databaseUrl) {
 }
 
 const migrationsDir = join(dirname(fileURLToPath(import.meta.url)), "..", "migrations");
+
+/** @type {string | null} */
+let applyingName = null;
 
 async function main() {
   let entries;
@@ -55,6 +58,7 @@ async function main() {
     let count = 0;
     for (const { name } of pendingMigrations(entries, applied)) {
       const text = await readFile(join(migrationsDir, name), "utf8");
+      applyingName = name;
       try {
         await client.query("BEGIN");
         // pg's simple-query protocol runs a whole multi-statement file at once.
@@ -70,6 +74,7 @@ async function main() {
         }
         throw err;
       }
+      applyingName = null;
       console.log(`[migrate] applied ${name}`);
       count += 1;
     }
@@ -81,6 +86,14 @@ async function main() {
 }
 
 main().catch((err) => {
+  if (quotaBlockedBeforeApply(err, applyingName)) {
+    console.error(
+      "[migrate] database quota exceeded before any migration file was opened. Schema unchanged. Content deploy continues.",
+    );
+    console.error("[migrate] failed:", err?.message || err);
+    if (err?.code != null) console.error(`[migrate]   code: ${err.code}`);
+    process.exit(0);
+  }
   console.error("[migrate] failed:", err?.message || err);
   // pg errors carry the context needed to debug a bad SQL file.
   for (const key of ["code", "detail", "hint", "position", "where"]) {

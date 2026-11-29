@@ -44,3 +44,19 @@ export function pendingMigrations(paths, applied) {
     .sort((a, b) => a.name.localeCompare(b.name))
     .filter(({ name }) => !done.has(name));
 }
+
+/**
+ * Neon/Postgres quota (SQLSTATE 53000) can refuse the connection even when
+ * every migration file is already applied. That must not fail a content deploy.
+ * A failure while a named file is open stays fatal — including a quota error
+ * mid-file — so a schema change is never reported as applied.
+ * @param {{ code?: string, message?: string } | null | undefined} err
+ * @param {string | null | undefined} applyingName
+ * @returns {boolean}
+ */
+export function quotaBlockedBeforeApply(err, applyingName) {
+  if (applyingName) return false;
+  const code = err?.code;
+  const message = String(err?.message || "");
+  return code === "53000" || /exceeded the quota/i.test(message);
+}
