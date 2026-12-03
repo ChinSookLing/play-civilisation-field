@@ -13,13 +13,18 @@ const closed = new URL("../../../docs/gathering/PT008-T8-closed.md", import.meta
 test("TF5 and SALON-023 keep the manuscript bytes and leave the ledger", () => {
   const paper = readFileSync(gathering);
   const piece = readFileSync(salon);
-  assert.equal(createHash("sha256").update(paper).digest("hex"), "83d291a261f5f115a1eff0d129710c3b1851f896a1152506bf9d509a024ebc16");
-  assert.equal(paper.length, 30513);
+  assert.equal(createHash("sha256").update(paper).digest("hex"), "e5a7c820dc26b73a8845ee05671269e71572b9d489edbd360bd8c1a08efdfb7b");
+  assert.equal(paper.length, 31017);
   assert.equal(createHash("sha256").update(piece).digest("hex"), "e9f5981e0732a4f7e277418333d3a50fd7e999aaa9a48c1d3e5a4a339605da1f");
   assert.equal(piece.length, 3162);
   const text = paper.toString("utf8");
   const story = piece.toString("utf8");
   assert.equal(text.endsWith("R003a OPEN · TF OPEN\n"), true);
+  assert.equal(text.includes("integer certificates"), true);
+  assert.equal(text.includes("Supplementary remark on conditional Fourier readout"), true);
+  assert.equal(text.includes("**Conditional remark.**"), true);
+  assert.equal(text.includes("exact readout"), false);
+  assert.equal(text.includes("Theorem 3"), false);
   assert.equal(story.includes("R003a OPEN · TF OPEN"), true);
   assert.equal(text.includes("TF SOLVED"), false);
   assert.equal(story.includes("TF SOLVED"), false);

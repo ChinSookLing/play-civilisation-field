@@ -1,11 +1,11 @@
 # An executable certificate for five lonely runners
 
-**The fastest pair, eight exceptions, and exact readout**  
-PT008 · Time Forge · Gathering
+**The fastest pair, eight exceptions, and integer certificates**  
+PT008 · Time Forge · Gathering · v2.1
 
 ## Abstract
 
-Consider four positive integer speeds relative to a stationary runner on the unit circle. For primitive, distinct speeds \(w_1<w_2<w_3<w_4\), we give a computer-assisted classification of the inputs for which the prescribed grid \(a/(w_3+w_4)\) contains a safe time at threshold \(1/5\). There are exactly eight exceptions. Each has an explicit certificate on another pair-sum grid. A single integer algorithm returns a rational safe time for any four positive integer speeds, including repetitions, using fewer than \(12\max(w)\) numerator tests after normalization. A separate readout theorem gives a safe numerator in at most \(\lceil\log_2 q\rceil\) bisections on a grid of denominator \(q\), given a certified positive Fourier average and sufficiently accurate interval sums. We specify the finite calculations and provide commands to reproduce them.
+Consider four positive integer speeds relative to a stationary runner on the unit circle. For primitive, distinct speeds \(w_1<w_2<w_3<w_4\), we give a computer-assisted classification of the inputs for which the prescribed grid \(a/(w_3+w_4)\) contains a safe time at threshold \(1/5\). There are exactly eight exceptions, each with an explicit certificate on another pair-sum grid. For any four positive integer speeds, including repeated speeds, a single algorithm returns a rational safe time with a certificate verifiable by integer arithmetic. Its worst-case bound is fewer than \(12\max(w)\) numerator tests, linear in the largest speed after normalization.
 
 ## 1. Setting
 
@@ -36,6 +36,8 @@ Existence at threshold \(1/5\) is classical [1, 2]. The general pair-sum charact
 *Table 1. The eight exceptions and their alternate certificates. Denominators retain their pair-sum form.*
 
 ### 2.1. Mirror reduction and short relations
+
+The proof uses the published Selberg–Vaaler bounds [4], the lattice and arc arguments below, and the finite checks reproduced in Appendix B. The classical existence theorem [1, 2] enters in Section 3.
 
 Let \(y=(w_1,w_2,w_3)/D\). Then \(0<y_1<y_2<y_3<1/2\). On the grid \(a/D\), the last two phases are negatives modulo one because \(w_3+w_4=D\). Thus safety is equivalent to
 \[
@@ -150,17 +152,19 @@ The certificate records \(v\) in its input order and the integers \(p,q\). It ma
 
 **Proof.** When \(k=1\) the normalized speed is \(1\), and all phases at the returned time are \(1/2\). For \(k\ge2\), let \(f(t)=\min_{x\in w}\|xt\|\). The classical existence theorem ensures that \(f\) attains at least \(1/5\). When there are repetitions, apply it by adjoining distinct positive speeds to \(w\) until it has four members. Take a global maximum on the circle. If its value is below \(1/2\), the active distance functions are affine near that point because their values lie strictly between \(0\) and \(1/2\). Their slopes include both signs. Otherwise a sufficiently small perturbation in the ascending direction raises all active terms, and the finitely many inactive terms remain above the old minimum. Consequently two active phases are \(\rho\) and \(1-\rho\), so the time is on their pair-sum grid. At maximum \(1/2\), any pair has phase sum \(1\). In either case, periodicity and the positive distance give a grid numerator \(1\le a<D\). Some tested candidate therefore succeeds.
 
-Scaling by \(p=a,\ q=gD\) preserves \(v_i p/q=(v_i/g)a/D\), proving (1) on the original input. Each pair contributes at most \(D-1<2\max(w)\) tests, and there are at most six pairs. This gives the bound. The direct \(k=1\) case also meets it. The bound is linear in a normalized speed value, and a numerator test consists of at most four integer residue tests. \(\square\)
+Scaling by \(p=a,\ q=gD\) preserves \(v_i p/q=(v_i/g)a/D\), proving (1) on the original input. Each pair contributes at most \(D-1<2\max(w)\) tests, and there are at most six pairs. This gives the bound. The direct \(k=1\) case also meets it. A numerator test consists of at most four integer residue tests. \(\square\)
+
+The sequential scan can require linearly many numerator tests in the largest normalized speed. For \(w=(1,2,3,M)\), \(M\ge12\), the first denominator is \(D=M+3\). All \(a<\lceil D/5\rceil\) fail at speed \(1\). At \(a=\lceil D/5\rceil\), the ratio \(a/D\) lies in \([1/5,4/15)\), which makes the first three phases safe. The fourth phase is the negative of the third modulo one. The scan therefore uses exactly \(\lceil(M+3)/5\rceil\) tests on this family, exponential in the bit length of \(M\).
 
 For \(v=(1,2,3,4)\) the integer entry point returns \(1/5\), at equality. For \(v=(7,14,21,28)\) it returns \(1/35\), again with minimum distance \(1/5\). For distinct speeds, Theorem 1 also permits an eight-row switch table followed, on inputs outside the table, by a scan of the fastest grid alone.
 
-## 4. Conditional Fourier readout
+## 4. Supplementary remark on conditional Fourier readout
 
-**Theorem 3.** Let \(q\ge2\), \(u\in\mathbb Z^m\), and \(C\subseteq(\mathbb R/\mathbb Z)^m\). Let \(F(x)=\sum_h c_h e^{2\pi i h\cdot x}\) be a finite real trigonometric polynomial with \(F\le\mathbf1_C\) and \(F(0)\le0\). Suppose a certified number \(b>0\) satisfies
+**Conditional remark.** Let \(q\ge2\), \(u\in\mathbb Z^m\), and \(C\subseteq(\mathbb R/\mathbb Z)^m\). Let \(F(x)=\sum_h c_h e^{2\pi i h\cdot x}\) be a finite real trigonometric polynomial with \(F\le\mathbf1_C\) and \(F(0)\le0\). Suppose a certified number \(b>0\) satisfies
 \[
 b\le\beta=\frac1q\sum_{a=0}^{q-1}F(au/q).
 \]
-Fix \(0\le\eta\le b/10\). Suppose each half-interval sum can be enclosed in a real interval of radius at most \(\eta\). Start with \([0,q)\), split the current integer interval into halves whose lengths differ by at most one, and keep the half with the larger certified lower endpoint. The algorithm returns \(a\in\{1,\ldots,q-1\}\) with \(au/q\bmod1\in C\) in at most \(\lceil\log_2 q\rceil\) splits.
+Fix \(0\le\eta\le b/10\). Suppose each half-interval sum can be enclosed in a real interval of radius at most \(\eta\). Start with \([0,q)\), split the current integer interval into halves whose lengths differ by at most one, and keep the half with the larger certified lower endpoint. This procedure uses at most \(\lceil\log_2 q\rceil\) interval splits and returns \(a\in\{1,\ldots,q-1\}\) with \(au/q\bmod1\in C\).
 
 **Proof.** Write \(e(x)=e^{2\pi i x}\), and group the Fourier coefficients by residue \(r=h\cdot u\bmod q\). The sum on \([L,R)\) is
 \[
@@ -182,7 +186,7 @@ S_j\ge\frac{q\beta}{2^j}-2\eta(1-2^{-j}).
 \]
 For \(j\le\lceil\log_2 q\rceil\), the first term is greater than \(\beta/2\). Thus \(S_j>3b/10\) and each selected lower endpoint is greater than \(b/10\). At the stated depth the interval is a singleton. Then \(F(au/q)>0\), so \(au/q\bmod1\in C\), and \(F(0)\le0\) excludes \(a=0\). \(\square\)
 
-Once the coefficients have been grouped, (7) uses one term per represented residue per sum. The split bound excludes the work of constructing \(F\), certifying \(b\), and attaining the enclosure radius. It supplies no unconditional logarithmic bound for the integer entry point. If a closed box has only boundary points of the grid as safe points, a continuous minorant is nonpositive at each such point by continuity from outside the box. The mean of the minorant is then nonpositive. For example, \(w=(1,2,3,4)\) on the grid of denominator \(5\) gives safe times only at equality. The integer entry point handles these cases, and (1) applies to all proposed readouts.
+Once the coefficients have been grouped, (7) uses one term per represented residue per sum. The split bound excludes the work of constructing \(F\), certifying \(b\), and attaining the enclosure radius. The unconditional bound for the integer entry point is the numerator-test bound in Section 3. If a closed box has only boundary points of the grid as safe points, a continuous minorant is nonpositive at each such point by continuity from outside the box. The mean of the minorant is then nonpositive. For example, \(w=(1,2,3,4)\) on the grid of denominator \(5\) gives safe times only at equality. The integer entry point handles these cases, and (1) applies to all proposed readouts.
 
 ## Appendix A. Reproducing the certificate and erratum runs
 
@@ -208,7 +212,7 @@ Both the reference run and the manuscript replay gave the following results. Che
 | S67 rational-arc runs | Residual counts 504, 204, 333. All output comparisons and rational feasibility rechecks MATCH |
 | S65 rational-arc run | Residual count 435. Output and rational feasibility recheck MATCH |
 
-The multiset total is \(\binom{303}{4}\). It includes repetitions and nonprimitive inputs. The full multiset run and the 10,015 individually checked certificate records are separate checks. The archived Hesper verifier recomputes (1) for the speeds printed in each record and checks the numerator range. The Section 3 interface additionally specifies comparison with the original tuple supplied to the verifier. The current pack (SHA above) also checks that the residues printed in each record equal v*p mod q for the original speeds in that record.
+The multiset total is \(\binom{303}{4}\). It includes repetitions and nonprimitive inputs. The full multiset run and the 10,015 individually checked certificate records are separate checks. The verifier checks the numerator range and recomputes (1) on the original speeds recorded in each certificate. When residues are listed, it checks that they equal \(pv_i\bmod q\) for those speeds. For comparison against a separately supplied input, Section 3 specifies an additional check that the two speed tuples agree.
 
 The erratum uses the same threshold \(1/N\) for splitting and testing each safe arc. The five-runner proof uses the 504 and 435 counts. The 204 and 333 counts belong to separate six-runner calculations. The pack includes interval checks on listed six-runner objects, including 2,376 rank-one entries, 25 selected planes, and 27 selected nonsaturated classes. Those tables do not enter Theorem 1.
 

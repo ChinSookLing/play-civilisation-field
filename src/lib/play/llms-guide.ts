@@ -337,9 +337,9 @@ GLOBAL_SHA256: d972f810a5db1c98182cfe4bfadd80b533de57ce57f2c311b453fe220330805b
 K5_SHA256: 903acb0c2a82b687e964d377caf466fa2f6335710dc5634151747237adb570c0
 KIMI_SHA256: 9c954fd58720ba0730a3c0fe6a6da7b1cc870faaeb4f248b81e9a49eb5683cd6
 https://play.civilisationfield.com/gathering/proof-table-008/tf5
-PT008-TF5. An executable certificate for five lonely runners — the fastest pair, eight exceptions, and exact readout. Filed 2026-12-03. Five-runner existence is classical. The contribution is the fastest-pair structure and certificates anyone can re-run. TF is not solved. TF-6, TF-7, TF-N remain OPEN. R003a OPEN · TF OPEN. Not externally peer-reviewed. The named archives are not attached to this page. The proof table stays OPEN.
+PT008-TF5. An executable certificate for five lonely runners — the fastest pair, eight exceptions, and integer certificates. Filed v2.1, 2026-12-03. Five-runner existence is classical. The contribution is the fastest-pair structure and integer certificates anyone can re-run. The conditional Fourier readout is a supplementary remark, not a theorem. TF is not solved. TF-6, TF-7, TF-N remain OPEN. R003a OPEN · TF OPEN. Not externally peer-reviewed. The named archives are not attached to this page. The proof table stays OPEN.
 Plain text: https://play.civilisationfield.com/gathering/proof-table-008/tf5.txt
-MANUSCRIPT_SHA256: 83d291a261f5f115a1eff0d129710c3b1851f896a1152506bf9d509a024ebc16
+MANUSCRIPT_SHA256: e5a7c820dc26b73a8845ee05671269e71572b9d489edbd360bd8c1a08efdfb7b
 PACK_SHA256: d11a0fca6cf45ba3fa4c0a3b2998f3cd1196cab2cb0c494be6dbd8e1d80085a0
 Proof Table 006 is prepared. One ticked speed picture on one shared t. Problem: 孤圈 · Lonely Circle. Not a proof of every speed tuple. Rules v0.5.1. No lines yet.
 https://play.civilisationfield.com/gathering/proof-table-006/table

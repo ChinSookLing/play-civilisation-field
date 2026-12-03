@@ -132,9 +132,9 @@ function GatheringList() {
             },
             {
               href: "/gathering/proof-table-008/tf5",
-              title: "PT-008 · Time Forge · An executable certificate for five lonely runners — the fastest pair, eight exceptions, and exact readout",
-              status: "Filed. 2026-12-03. Five-runner existence is classical. TF is not solved. TF-6, TF-7, TF-N remain OPEN. R003a OPEN · TF OPEN. Not externally peer-reviewed. The proof table stays OPEN.",
-              note: "最快配對與八個例外的可驗證書。存在性是經典結果。不宣稱 TF 已解，也不聲稱新的 LRC 情形。證據包未附在本頁。2026-12-03.",
+              title: "PT-008 · Time Forge · An executable certificate for five lonely runners — the fastest pair, eight exceptions, and integer certificates",
+              status: "Filed. v2.1. 2026-12-03. Five-runner existence is classical. The conditional Fourier readout is a supplementary remark, not a theorem. TF is not solved. TF-6, TF-7, TF-N remain OPEN. R003a OPEN · TF OPEN. Not externally peer-reviewed. The proof table stays OPEN.",
+              note: "最快配對與八個例外的整數證書。存在性是經典結果。對半讀解降為附論，不是定理。不宣稱 TF 已解，也不聲稱新的 LRC 情形。證據包未附在本頁。v2.1 · 2026-12-03.",
               light: "/gathering/proof-table-008/tf5.txt",
             },
           ],

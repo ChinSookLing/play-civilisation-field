@@ -17,7 +17,7 @@ export const Route = createFileRoute("/gathering/proof-table-008/tf5")({
   head: () =>
     pageMeta(
       `PT-008 · ${TF5_TITLE}`,
-      "Five lonely runners. The fastest pair, eight exceptions, and an exact readout. Existence is classical. TF is not solved. TF-6, TF-7, TF-N remain OPEN.",
+      "Five lonely runners. The fastest pair, eight exceptions, and integer certificates. The conditional Fourier readout is a supplementary remark. Existence is classical. TF is not solved. TF-6, TF-7, TF-N remain OPEN.",
     ),
   component: Tf5Page,
 });

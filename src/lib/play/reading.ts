@@ -161,13 +161,13 @@ export function recordsText(extra?: {
   lines.push("");
   lines.push("RECORD_ID: PT008-TF5");
   lines.push("TYPE: gathering");
-  lines.push("TITLE: An executable certificate for five lonely runners — the fastest pair, eight exceptions, and exact readout");
-  lines.push("RECORD_STATUS: Filed. 2026-12-03. Five-runner existence is classical. TF is not solved. TF-6, TF-7, TF-N remain OPEN. R003a OPEN · TF OPEN. Not a change to the proof-table ledger.");
-  lines.push("MANUSCRIPT_SHA256: 83d291a261f5f115a1eff0d129710c3b1851f896a1152506bf9d509a024ebc16");
+  lines.push("TITLE: An executable certificate for five lonely runners — the fastest pair, eight exceptions, and integer certificates");
+  lines.push("RECORD_STATUS: Filed. v2.1. 2026-12-03. Five-runner existence is classical. The conditional Fourier readout is a supplementary remark, not a theorem. TF is not solved. TF-6, TF-7, TF-N remain OPEN. R003a OPEN · TF OPEN. Not a change to the proof-table ledger.");
+  lines.push("MANUSCRIPT_SHA256: e5a7c820dc26b73a8845ee05671269e71572b9d489edbd360bd8c1a08efdfb7b");
   lines.push("PACK_SHA256: d11a0fca6cf45ba3fa4c0a3b2998f3cd1196cab2cb0c494be6dbd8e1d80085a0");
   lines.push(`RECORD_URL: ${ORIGIN}/gathering/proof-table-008/tf5`);
   lines.push(`FORMATS: ${ORIGIN}/gathering/proof-table-008/tf5.txt`);
-  lines.push("RECORD: filed at Tuzi's request on 2026-12-03. Draft GPT. Hesper checked the eight swapped certificates by integer arithmetic and checked the literature. The named archives are not attached to this page. Neon and Opus have not reviewed it on the wall yet. Not externally peer-reviewed. Not posted to X. The proof table stays open.");
+  lines.push("RECORD: filed at Tuzi's request on 2026-12-03. Replaced on the wall with v2.1 the same day. Subtitle is integer certificates. The conditional Fourier readout is a supplementary remark, not a theorem. Draft GPT. Hesper checked the eight swapped certificates by integer arithmetic and checked the literature. The named archives are not attached to this page. Neon and Opus have not reviewed it on the wall yet. Not externally peer-reviewed. Not posted to X. The proof table stays open.");
   lines.push("");
   lines.push("RECORD_ID: PROOF-TABLE-006");
   lines.push("TYPE: gathering");
