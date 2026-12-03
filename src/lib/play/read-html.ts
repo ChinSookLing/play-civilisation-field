@@ -1,5 +1,5 @@
 import katex from "katex";
-import { parseT6Dossier, type ReadBlock } from "./proof-table-008-t6-dossier-read";
+import { parseT6Dossier, type ReadBlock } from "./proof-table-008-t6-dossier-read.ts";
 
 function escapeText(value: string): string {
   return value

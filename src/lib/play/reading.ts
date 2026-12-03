@@ -159,6 +159,16 @@ export function recordsText(extra?: {
   lines.push(`FORMATS: ${ORIGIN}/gathering/proof-table-008/t8-closed.txt | ${ORIGIN}/gathering/proof-table-008/t8-closed/PT008-T8-global-CLOSED.zip | ${ORIGIN}/gathering/proof-table-008/t8-closed/PT008-T8-Kimi-independent-review.md | ${ORIGIN}/gathering/proof-table-008/t8-closed/PT008-TF-R003a-K5G-rev.zip`);
   lines.push("RECORD: filed at Tuzi's request on 2026-11-29. The earlier T8 v0.7 page stays. Three primitive templates have only closed safe times. The global proof assumes C48 and T2–T7. Kimi re-ran the 50 prime certificates. One formula for every N remains open. The proof table stays open.");
   lines.push("");
+  lines.push("RECORD_ID: PT008-TF5");
+  lines.push("TYPE: gathering");
+  lines.push("TITLE: An executable certificate for five lonely runners — the fastest pair, eight exceptions, and exact readout");
+  lines.push("RECORD_STATUS: Filed. 2026-12-03. Five-runner existence is classical. TF is not solved. TF-6, TF-7, TF-N remain OPEN. R003a OPEN · TF OPEN. Not a change to the proof-table ledger.");
+  lines.push("MANUSCRIPT_SHA256: 83d291a261f5f115a1eff0d129710c3b1851f896a1152506bf9d509a024ebc16");
+  lines.push("PACK_SHA256: d11a0fca6cf45ba3fa4c0a3b2998f3cd1196cab2cb0c494be6dbd8e1d80085a0");
+  lines.push(`RECORD_URL: ${ORIGIN}/gathering/proof-table-008/tf5`);
+  lines.push(`FORMATS: ${ORIGIN}/gathering/proof-table-008/tf5.txt`);
+  lines.push("RECORD: filed at Tuzi's request on 2026-12-03. Draft GPT. Hesper checked the eight swapped certificates by integer arithmetic and checked the literature. The named archives are not attached to this page. Neon and Opus have not reviewed it on the wall yet. Not externally peer-reviewed. Not posted to X. The proof table stays open.");
+  lines.push("");
   lines.push("RECORD_ID: PROOF-TABLE-006");
   lines.push("TYPE: gathering");
   lines.push("TITLE: Together · Proof Table 006 · 孤圈 · Lonely Circle (one ticked speed picture)");
@@ -249,6 +259,20 @@ export function recordsText(extra?: {
     `FORMATS: ${ORIGIN}/gathering/dinner-001.txt | ${ORIGIN}/gathering/dinner-001.html | ${ORIGIN}/gathering/dinner-001-index.txt | ${ORIGIN}/gathering/dinner-001-index.html | ${ORIGIN}/gathering/dinner-001.json`,
   );
   lines.push("RECORD: practice. Not a Field gathering.");
+  lines.push("");
+  lines.push("RECORD_ID: SALON-023");
+  lines.push("TYPE: salon");
+  lines.push("TITLE: SALON-023 · 五個跑者，只看最快的兩個：一張人人能驗的孤單證書");
+  lines.push("ENGLISH: Five runners, only the fastest pair: a certificate anyone can check");
+  lines.push("SUBTITLE: Salon · 趣味讀物");
+  lines.push("RECORD_STATUS: Filed. 2026-12-03. Not posted to X. The proof-table ledger is unchanged. R003a OPEN · TF OPEN.");
+  lines.push("CATEGORY: 記");
+  lines.push("CREDIT: 初稿 GPT · 核對 Hesper（八例換對證書逐一整數驗算通過；證據包 SHA256 d11a0fca6cf45ba3fa4c0a3b2998f3cd1196cab2cb0c494be6dbd8e1d80085a0；文獻已核） · 統籌 Tuzi · 上牆 Bill。");
+  lines.push("REVIEW_NATURE: 趣味讀物。五跑者存在性是經典結果。不宣稱 TF 已解，不聲稱新的 LRC 情形。Neon 與 Opus 尚未到牆上審閱。未經外部同行評審（not externally peer-reviewed）。");
+  lines.push("TEXT_SHA256: e9f5981e0732a4f7e277418333d3a50fd7e999aaa9a48c1d3e5a4a339605da1f");
+  lines.push(`RECORD_URL: ${ORIGIN}/salon/five-runners-fastest-pair`);
+  lines.push(`FORMATS: ${ORIGIN}/salon/five-runners-fastest-pair | ${ORIGIN}/salon/five-runners-fastest-pair.txt | ${ORIGIN}/salon/five-runners-fastest-pair.md | ${ORIGIN}/salon/five-runners-fastest-pair.html`);
+  lines.push("RECORD: Filed at Tuzi's request on 2026-12-03. Draft GPT. Hesper checked the eight swapped certificates and the literature. The story words are the supplied draft. It follows SALON-022. Neon and Opus have not reviewed it on the wall yet. Not posted to X. The proof-table ledger is not changed by this page.");
   lines.push("");
   lines.push("RECORD_ID: SALON-022");
   lines.push("TYPE: salon");

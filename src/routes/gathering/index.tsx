@@ -130,6 +130,13 @@ function GatheringList() {
               note: "固定一位參考跑者，其餘七位的相對速度為互異正整數。除去公因數後，恰有三組速度只能達到安全門檻 (1/8)。其餘每組皆可讀出嚴格安全的有理時刻。T8 整數模型於 2026-11-29（MYT）專案內結案（CLOSED）。全域證明依賴 C48 與 T2–T7，核內 50 顆質數證書已通過獨立重算。",
               light: "/gathering/proof-table-008/t8-closed.txt",
             },
+            {
+              href: "/gathering/proof-table-008/tf5",
+              title: "PT-008 · Time Forge · An executable certificate for five lonely runners — the fastest pair, eight exceptions, and exact readout",
+              status: "Filed. 2026-12-03. Five-runner existence is classical. TF is not solved. TF-6, TF-7, TF-N remain OPEN. R003a OPEN · TF OPEN. Not externally peer-reviewed. The proof table stays OPEN.",
+              note: "最快配對與八個例外的可驗證書。存在性是經典結果。不宣稱 TF 已解，也不聲稱新的 LRC 情形。證據包未附在本頁。2026-12-03.",
+              light: "/gathering/proof-table-008/tf5.txt",
+            },
           ],
         },
       ]}
