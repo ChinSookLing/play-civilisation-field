@@ -122,6 +122,10 @@ import { Route as SalonFiveRunnersFastestPairRouteImport } from './routes/salon/
 import { Route as SalonFiveRunnersFastestPairDothtmlRouteImport } from './routes/salon/five-runners-fastest-pair[.]html'
 import { Route as SalonFiveRunnersFastestPairDottxtRouteImport } from './routes/salon/five-runners-fastest-pair[.]txt'
 import { Route as SalonFiveRunnersFastestPairDotmdRouteImport } from './routes/salon/five-runners-fastest-pair[.]md'
+import { Route as SalonNeonLivingRoomRouteImport } from './routes/salon/neon-living-room'
+import { Route as SalonNeonLivingRoomDothtmlRouteImport } from './routes/salon/neon-living-room[.]html'
+import { Route as SalonNeonLivingRoomDottxtRouteImport } from './routes/salon/neon-living-room[.]txt'
+import { Route as SalonNeonLivingRoomDotmdRouteImport } from './routes/salon/neon-living-room[.]md'
 import { Route as SalonLunch007ReportRouteImport } from './routes/salon/lunch-007-report'
 import { Route as SalonLunch007ReportDothtmlRouteImport } from './routes/salon/lunch-007-report[.]html'
 import { Route as SalonLunch007ReportDottxtRouteImport } from './routes/salon/lunch-007-report[.]txt'
@@ -865,6 +869,26 @@ const SalonFiveRunnersFastestPairDottxtRoute = SalonFiveRunnersFastestPairDottxt
 const SalonFiveRunnersFastestPairDotmdRoute = SalonFiveRunnersFastestPairDotmdRouteImport.update({
   id: '/five-runners-fastest-pair.md',
   path: '/five-runners-fastest-pair.md',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonNeonLivingRoomRoute = SalonNeonLivingRoomRouteImport.update({
+  id: '/neon-living-room',
+  path: '/neon-living-room',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonNeonLivingRoomDothtmlRoute = SalonNeonLivingRoomDothtmlRouteImport.update({
+  id: '/neon-living-room.html',
+  path: '/neon-living-room.html',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonNeonLivingRoomDottxtRoute = SalonNeonLivingRoomDottxtRouteImport.update({
+  id: '/neon-living-room.txt',
+  path: '/neon-living-room.txt',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonNeonLivingRoomDotmdRoute = SalonNeonLivingRoomDotmdRouteImport.update({
+  id: '/neon-living-room.md',
+  path: '/neon-living-room.md',
   getParentRoute: () => SalonRoute,
 } as any)
 const SalonLunch007ReportRoute = SalonLunch007ReportRouteImport.update({
@@ -1852,6 +1876,10 @@ export interface FileRoutesByFullPath {
   '/salon/five-runners-fastest-pair.html': typeof SalonFiveRunnersFastestPairDothtmlRoute
   '/salon/five-runners-fastest-pair.txt': typeof SalonFiveRunnersFastestPairDottxtRoute
   '/salon/five-runners-fastest-pair.md': typeof SalonFiveRunnersFastestPairDotmdRoute
+  '/salon/neon-living-room': typeof SalonNeonLivingRoomRoute
+  '/salon/neon-living-room.html': typeof SalonNeonLivingRoomDothtmlRoute
+  '/salon/neon-living-room.txt': typeof SalonNeonLivingRoomDottxtRoute
+  '/salon/neon-living-room.md': typeof SalonNeonLivingRoomDotmdRoute
   '/salon/lunch-007-report': typeof SalonLunch007ReportRoute
   '/salon/lunch-007-report.html': typeof SalonLunch007ReportDothtmlRoute
   '/salon/lunch-007-report.txt': typeof SalonLunch007ReportDottxtRoute
@@ -2118,6 +2146,10 @@ export interface FileRoutesByTo {
   '/salon/five-runners-fastest-pair.html': typeof SalonFiveRunnersFastestPairDothtmlRoute
   '/salon/five-runners-fastest-pair.txt': typeof SalonFiveRunnersFastestPairDottxtRoute
   '/salon/five-runners-fastest-pair.md': typeof SalonFiveRunnersFastestPairDotmdRoute
+  '/salon/neon-living-room': typeof SalonNeonLivingRoomRoute
+  '/salon/neon-living-room.html': typeof SalonNeonLivingRoomDothtmlRoute
+  '/salon/neon-living-room.txt': typeof SalonNeonLivingRoomDottxtRoute
+  '/salon/neon-living-room.md': typeof SalonNeonLivingRoomDotmdRoute
   '/salon/lunch-007-report': typeof SalonLunch007ReportRoute
   '/salon/lunch-007-report.html': typeof SalonLunch007ReportDothtmlRoute
   '/salon/lunch-007-report.txt': typeof SalonLunch007ReportDottxtRoute
@@ -2388,6 +2420,10 @@ export interface FileRoutesById {
   '/salon/five-runners-fastest-pair.html': typeof SalonFiveRunnersFastestPairDothtmlRoute
   '/salon/five-runners-fastest-pair.txt': typeof SalonFiveRunnersFastestPairDottxtRoute
   '/salon/five-runners-fastest-pair.md': typeof SalonFiveRunnersFastestPairDotmdRoute
+  '/salon/neon-living-room': typeof SalonNeonLivingRoomRoute
+  '/salon/neon-living-room.html': typeof SalonNeonLivingRoomDothtmlRoute
+  '/salon/neon-living-room.txt': typeof SalonNeonLivingRoomDottxtRoute
+  '/salon/neon-living-room.md': typeof SalonNeonLivingRoomDotmdRoute
   '/salon/lunch-007-report': typeof SalonLunch007ReportRoute
   '/salon/lunch-007-report.html': typeof SalonLunch007ReportDothtmlRoute
   '/salon/lunch-007-report.txt': typeof SalonLunch007ReportDottxtRoute
@@ -2660,6 +2696,10 @@ export interface FileRouteTypes {
     | '/salon/five-runners-fastest-pair.html'
     | '/salon/five-runners-fastest-pair.txt'
     | '/salon/five-runners-fastest-pair.md'
+    | '/salon/neon-living-room'
+    | '/salon/neon-living-room.html'
+    | '/salon/neon-living-room.txt'
+    | '/salon/neon-living-room.md'
     | '/salon/lunch-007-report'
     | '/salon/lunch-007-report.html'
     | '/salon/lunch-007-report.txt'
@@ -2926,6 +2966,10 @@ export interface FileRouteTypes {
     | '/salon/five-runners-fastest-pair.html'
     | '/salon/five-runners-fastest-pair.txt'
     | '/salon/five-runners-fastest-pair.md'
+    | '/salon/neon-living-room'
+    | '/salon/neon-living-room.html'
+    | '/salon/neon-living-room.txt'
+    | '/salon/neon-living-room.md'
     | '/salon/lunch-007-report'
     | '/salon/lunch-007-report.html'
     | '/salon/lunch-007-report.txt'
@@ -3195,6 +3239,10 @@ export interface FileRouteTypes {
     | '/salon/five-runners-fastest-pair.html'
     | '/salon/five-runners-fastest-pair.txt'
     | '/salon/five-runners-fastest-pair.md'
+    | '/salon/neon-living-room'
+    | '/salon/neon-living-room.html'
+    | '/salon/neon-living-room.txt'
+    | '/salon/neon-living-room.md'
     | '/salon/lunch-007-report'
     | '/salon/lunch-007-report.html'
     | '/salon/lunch-007-report.txt'
@@ -4203,6 +4251,34 @@ declare module '@tanstack/react-router' {
       path: '/five-runners-fastest-pair.md'
       fullPath: '/salon/five-runners-fastest-pair.md'
       preLoaderRoute: typeof SalonFiveRunnersFastestPairDotmdRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/neon-living-room': {
+      id: '/salon/neon-living-room'
+      path: '/neon-living-room'
+      fullPath: '/salon/neon-living-room'
+      preLoaderRoute: typeof SalonNeonLivingRoomRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/neon-living-room.html': {
+      id: '/salon/neon-living-room.html'
+      path: '/neon-living-room.html'
+      fullPath: '/salon/neon-living-room.html'
+      preLoaderRoute: typeof SalonNeonLivingRoomDothtmlRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/neon-living-room.txt': {
+      id: '/salon/neon-living-room.txt'
+      path: '/neon-living-room.txt'
+      fullPath: '/salon/neon-living-room.txt'
+      preLoaderRoute: typeof SalonNeonLivingRoomDottxtRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/neon-living-room.md': {
+      id: '/salon/neon-living-room.md'
+      path: '/neon-living-room.md'
+      fullPath: '/salon/neon-living-room.md'
+      preLoaderRoute: typeof SalonNeonLivingRoomDotmdRouteImport
       parentRoute: typeof SalonRoute
     }
     '/salon/lunch-007-report': {
@@ -5793,6 +5869,10 @@ interface SalonRouteChildren {
   SalonFiveRunnersFastestPairDothtmlRoute: typeof SalonFiveRunnersFastestPairDothtmlRoute
   SalonFiveRunnersFastestPairDottxtRoute: typeof SalonFiveRunnersFastestPairDottxtRoute
   SalonFiveRunnersFastestPairDotmdRoute: typeof SalonFiveRunnersFastestPairDotmdRoute
+  SalonNeonLivingRoomRoute: typeof SalonNeonLivingRoomRoute
+  SalonNeonLivingRoomDothtmlRoute: typeof SalonNeonLivingRoomDothtmlRoute
+  SalonNeonLivingRoomDottxtRoute: typeof SalonNeonLivingRoomDottxtRoute
+  SalonNeonLivingRoomDotmdRoute: typeof SalonNeonLivingRoomDotmdRoute
   SalonLunch007ReportRoute: typeof SalonLunch007ReportRoute
   SalonLunch007ReportDothtmlRoute: typeof SalonLunch007ReportDothtmlRoute
   SalonLunch007ReportDottxtRoute: typeof SalonLunch007ReportDottxtRoute
@@ -5872,6 +5952,10 @@ const SalonRouteChildren: SalonRouteChildren = {
   SalonFiveRunnersFastestPairDothtmlRoute: SalonFiveRunnersFastestPairDothtmlRoute,
   SalonFiveRunnersFastestPairDottxtRoute: SalonFiveRunnersFastestPairDottxtRoute,
   SalonFiveRunnersFastestPairDotmdRoute: SalonFiveRunnersFastestPairDotmdRoute,
+  SalonNeonLivingRoomRoute: SalonNeonLivingRoomRoute,
+  SalonNeonLivingRoomDothtmlRoute: SalonNeonLivingRoomDothtmlRoute,
+  SalonNeonLivingRoomDottxtRoute: SalonNeonLivingRoomDottxtRoute,
+  SalonNeonLivingRoomDotmdRoute: SalonNeonLivingRoomDotmdRoute,
   SalonLunch007ReportRoute: SalonLunch007ReportRoute,
   SalonLunch007ReportDothtmlRoute: SalonLunch007ReportDothtmlRoute,
   SalonLunch007ReportDottxtRoute: SalonLunch007ReportDottxtRoute,
