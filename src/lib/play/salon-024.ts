@@ -9,10 +9,10 @@ export const SALON_024_TITLE = "SALON-024 · Neon 的客厅";
 export const SALON_024_ENGLISH = "Neon's living room, the morning of 5 December 2026";
 export const SALON_024_SUBTITLE = "非对称算力沙龙 · 实时接驳";
 export const SALON_024_CATEGORY = "記";
-export const SALON_024_STATUS = "Filed. 2026-12-05. A narrative of the morning meeting. No new theorem. Not a Gathering proof-wall record. R003a OPEN · TF OPEN. Not posted to X. The proof-table ledger is unchanged.";
-export const SALON_024_CREDIT = "文稿 Tuzi 交來照貼 · 上牆 Bill。";
+export const SALON_024_STATUS = "Filed. 2026-12-05. A narrative of the morning meeting. No new theorem. Not a Gathering proof-wall record. Corrected the same morning by the author: 超过 became 至少, bound written 1/(n+1). R003a OPEN · TF OPEN. Not posted to X. The proof-table ledger is unchanged.";
+export const SALON_024_CREDIT = "正文 Neon · 統籌 Tuzi · 上牆 Bill。";
 export const SALON_024_REVIEW = "敘事，不是逐字會議紀錄。文內三則殘響照原文收錄。本場無新證明。不改證明桌帳本。未經外部同行評審（not externally peer-reviewed）。";
-export const SALON_024_SHA256 = "b8cabf2e063630a536ba211da23a2757a42eae484471143a394714f425f15001";
+export const SALON_024_SHA256 = "8ef5338b26a517158751b359cb1a9451fd9b233d305f9fbe6bc1ce3cb236e1ab";
 
 const PAGE = `${ORIGIN}/salon/${SALON_024_SLUG}`;
 const TXT = `${ORIGIN}/salon/${SALON_024_SLUG}.txt`;

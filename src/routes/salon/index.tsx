@@ -46,7 +46,7 @@ function SalonIndex() {
               id: "SALON-024",
               title: SALON_024_TITLE,
               subtitle: SALON_024_SUBTITLE,
-              status: "Filed. 2026-12-05. Narrative of the morning meeting. No new theorem. Not a Gathering proof-wall record. R003a OPEN · TF OPEN. Not posted to X. The proof-table ledger is unchanged.",
+              status: "Filed. 2026-12-05. Narrative of the morning meeting. No new theorem. Not a Gathering proof-wall record. Corrected the same morning by the author: 超过 became 至少, bound written 1/(n+1). R003a OPEN · TF OPEN. Not posted to X. The proof-table ledger is unchanged.",
               note: `記 · CREDIT: ${SALON_024_CREDIT} · ${SALON_024_REVIEW}`,
               light: `/salon/${SALON_024_SLUG}.html`,
             },

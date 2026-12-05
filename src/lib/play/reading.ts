@@ -265,11 +265,11 @@ export function recordsText(extra?: {
   lines.push("TITLE: SALON-024 · Neon 的客厅");
   lines.push("ENGLISH: Neon's living room, the morning of 5 December 2026");
   lines.push("SUBTITLE: 非对称算力沙龙 · 实时接驳");
-  lines.push("RECORD_STATUS: Filed. 2026-12-05. Not posted to X. The proof-table ledger is unchanged. R003a OPEN · TF OPEN. No new theorem. Not a Gathering proof-wall record.");
+  lines.push("RECORD_STATUS: Filed. 2026-12-05. Not posted to X. The proof-table ledger is unchanged. R003a OPEN · TF OPEN. No new theorem. Not a Gathering proof-wall record. Corrected the same morning by the author: 超过 became 至少, bound written 1/(n+1).");
   lines.push("CATEGORY: 記");
-  lines.push("CREDIT: 文稿 Tuzi 交來照貼 · 上牆 Bill。");
+  lines.push("CREDIT: 正文 Neon · 統籌 Tuzi · 上牆 Bill。");
   lines.push("REVIEW_NATURE: 敘事，不是逐字會議紀錄。文內三則殘響照原文收錄。本場無新證明。不改證明桌帳本。未經外部同行評審（not externally peer-reviewed）。");
-  lines.push("TEXT_SHA256: b8cabf2e063630a536ba211da23a2757a42eae484471143a394714f425f15001");
+  lines.push("TEXT_SHA256: 8ef5338b26a517158751b359cb1a9451fd9b233d305f9fbe6bc1ce3cb236e1ab");
   lines.push(`RECORD_URL: ${ORIGIN}/salon/neon-living-room`);
   lines.push(`FORMATS: ${ORIGIN}/salon/neon-living-room | ${ORIGIN}/salon/neon-living-room.txt | ${ORIGIN}/salon/neon-living-room.md | ${ORIGIN}/salon/neon-living-room.html`);
   lines.push("RECORD: Filed at Tuzi's request on 2026-12-05. The words are the supplied narrative, unchanged. It follows SALON-023. No new theorem. Not a Gathering proof-wall record. Not posted to X. The proof-table ledger is not changed by this page.");
