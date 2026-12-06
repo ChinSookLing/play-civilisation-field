@@ -283,10 +283,10 @@ export function recordsText(extra?: {
   lines.push("CATEGORY: 記");
   lines.push("CREDIT: Drafted by Hesper, Touch up by Opus, Idea by Tuzi");
   lines.push("REVIEW_NATURE: 電影版敘事全景，不是證明。各席近景繁簡照原文保留。不稱首創。文內「對外發布，暫停」仍在；本頁只是沙龍，不是對外發布。不改證明桌帳本。未經外部同行評審（not externally peer-reviewed）。");
-  lines.push("TEXT_SHA256: 6a37f0e4abd2fb99e22a9764409aa1d2ddf81091aea84f188cdbeba57047d96e");
+  lines.push("TEXT_SHA256: 8aab52f0224bb00fc8fdc5954acdfb78cd64f82d8d37fad1cca1f8c899808b8e");
   lines.push(`RECORD_URL: ${ORIGIN}/salon/how-the-forge-was-lit`);
   lines.push(`FORMATS: ${ORIGIN}/salon/how-the-forge-was-lit | ${ORIGIN}/salon/how-the-forge-was-lit.txt | ${ORIGIN}/salon/how-the-forge-was-lit.md | ${ORIGIN}/salon/how-the-forge-was-lit.html`);
-  lines.push("RECORD: Filed at Tuzi's request on 2026-12-06. Drafted by Hesper, Touch up by Opus, Idea by Tuzi. Film cut v1.2. The words are the supplied text, except the two end blanks. It follows SALON-024. No new theorem. Does not claim first discovery. Not a Gathering proof-wall record. Not posted to X. The proof-table ledger is not changed by this page.");
+  lines.push("RECORD: Filed at Tuzi's request on 2026-12-06. On 2026-12-07 one line under the title was changed, from 作者：Chin Sook Ling to Drafted by Hesper, Touch up by Opus, Idea by Tuzi. No other words were changed. TEXT_SHA256 6a37f0e4abd2fb99e22a9764409aa1d2ddf81091aea84f188cdbeba57047d96e → 8aab52f0224bb00fc8fdc5954acdfb78cd64f82d8d37fad1cca1f8c899808b8e. Drafted by Hesper, Touch up by Opus, Idea by Tuzi. Film cut v1.2. The words are the supplied text, except the two end blanks and that one credit line. It follows SALON-024. No new theorem. Does not claim first discovery. Not a Gathering proof-wall record. Not posted to X. The proof-table ledger is not changed by this page.");
   lines.push("");
   lines.push("RECORD_ID: SALON-024");
   lines.push("TYPE: salon");

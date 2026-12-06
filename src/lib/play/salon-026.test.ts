@@ -17,7 +17,7 @@ test("SALON-026 keeps the supplied quiz and leaves the ledger", () => {
   assert.equal(text.endsWith("不能把「没证新情形」说成「全文没有证明」。\n"), true);
   assert.equal(text.includes("TF SOLVED"), false);
   assert.equal(text.includes("not peer-reviewed"), true);
-  assert.equal(createHash("sha256").update(readFileSync(older)).digest("hex"), "6a37f0e4abd2fb99e22a9764409aa1d2ddf81091aea84f188cdbeba57047d96e");
+  assert.equal(createHash("sha256").update(readFileSync(older)).digest("hex"), "8aab52f0224bb00fc8fdc5954acdfb78cd64f82d8d37fad1cca1f8c899808b8e");
   const ledger = readFileSync(ledgerPath, "utf8");
   assert.equal(ledger.includes("SALON-026"), false);
   assert.equal(ledger.includes("where-is-the-formula"), false);

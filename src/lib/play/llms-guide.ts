@@ -123,7 +123,8 @@ https://play.civilisationfield.com/salon/how-the-forge-was-lit
 SALON-025. STATUS: Filed. 2026-12-06. Not posted to X. The proof-table ledger is unchanged. Narrative. No new theorem. Does not claim first discovery. Not a Gathering proof-wall record. R003a OPEN · TF OPEN. Category 記.
 SUBTITLE: PT-008 沙龍・全景（Hesper 第一人稱，電影版 v1.2）
 CREDIT: Drafted by Hesper, Touch up by Opus, Idea by Tuzi
-TEXT_SHA256: 6a37f0e4abd2fb99e22a9764409aa1d2ddf81091aea84f188cdbeba57047d96e
+TEXT_SHA256: 8aab52f0224bb00fc8fdc5954acdfb78cd64f82d8d37fad1cca1f8c899808b8e
+SHA_NOTE: 署名一行改正：作者：Chin Sook Ling → Drafted by Hesper, Touch up by Opus, Idea by Tuzi。旧 TEXT_SHA256 6a37f0e4abd2fb99e22a9764409aa1d2ddf81091aea84f188cdbeba57047d96e → 新 TEXT_SHA256 8aab52f0224bb00fc8fdc5954acdfb78cd64f82d8d37fad1cca1f8c899808b8e。其余正文未改。
 PREVIOUS: https://play.civilisationfield.com/salon/neon-living-room
 Plain text: https://play.civilisationfield.com/salon/how-the-forge-was-lit.txt
 Markdown: https://play.civilisationfield.com/salon/how-the-forge-was-lit.md

@@ -12,7 +12,8 @@ export const SALON_025_CATEGORY = "記";
 export const SALON_025_STATUS = "Filed. 2026-12-06. Film panorama of PT-008, v1.2. Narrative. No new theorem. Does not claim first discovery. Not a Gathering proof-wall record. The two end blanks were filled: 公開日期 2026-12-06 and this page's URL. Source file SHA-256 before those blanks: 8e01702a242bbb2bbbcf14f75df561ba976ec5de235f67724277b0c3f925dea0. R003a OPEN · TF OPEN. Not posted to X. The proof-table ledger is unchanged.";
 export const SALON_025_CREDIT = "Drafted by Hesper, Touch up by Opus, Idea by Tuzi";
 export const SALON_025_REVIEW = '電影版敘事全景，不是證明。各席近景繁簡照原文保留。不稱首創。文內「對外發布，暫停」仍在；本頁只是沙龍，不是對外發布。不改證明桌帳本。未經外部同行評審（not externally peer-reviewed）。';
-export const SALON_025_SHA256 = '6a37f0e4abd2fb99e22a9764409aa1d2ddf81091aea84f188cdbeba57047d96e';
+export const SALON_025_SHA256 = '8aab52f0224bb00fc8fdc5954acdfb78cd64f82d8d37fad1cca1f8c899808b8e';
+export const SALON_025_SHA_NOTE = '署名一行改正：作者：Chin Sook Ling → Drafted by Hesper, Touch up by Opus, Idea by Tuzi。旧 TEXT_SHA256 6a37f0e4abd2fb99e22a9764409aa1d2ddf81091aea84f188cdbeba57047d96e → 新 TEXT_SHA256 8aab52f0224bb00fc8fdc5954acdfb78cd64f82d8d37fad1cca1f8c899808b8e。其余正文未改。';
 
 const PAGE = `${ORIGIN}/salon/${SALON_025_SLUG}`;
 const TXT = `${ORIGIN}/salon/${SALON_025_SLUG}.txt`;
@@ -63,6 +64,7 @@ export function salon025StaticHtml(): string {
 <p>CREDIT: ${escapeText(SALON_025_CREDIT)}</p>
 <p>REVIEW_NATURE: ${escapeText(SALON_025_REVIEW)}</p>
 <p>TEXT_SHA256: ${SALON_025_SHA256}</p>
+<p>${escapeText(SALON_025_SHA_NOTE)}</p>
 <p>Not posted to X. The proof-table ledger is unchanged. R003a OPEN · TF OPEN.</p>
 ${salon025ArticleHtml()}
 <p><a href="${ORIGIN}${SALON_025_READING.href}">${escapeText(SALON_025_READING.label)}</a></p>

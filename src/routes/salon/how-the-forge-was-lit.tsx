@@ -8,6 +8,7 @@ import {
   SALON_025_READING,
   SALON_025_REVIEW,
   SALON_025_SHA256,
+  SALON_025_SHA_NOTE,
   SALON_025_SLUG,
   SALON_025_STATUS,
   SALON_025_SUBTITLE,
@@ -42,6 +43,7 @@ function Salon025Page() {
         <p className="mt-1 text-sm text-muted">CREDIT: {SALON_025_CREDIT}</p>
         <p className="mt-1 text-sm text-muted">REVIEW_NATURE: {SALON_025_REVIEW}</p>
         <p className="mt-1 text-sm text-muted">TEXT_SHA256: {SALON_025_SHA256}</p>
+        <p className="mt-1 text-sm text-muted">{SALON_025_SHA_NOTE}</p>
         <p className="mt-1 text-sm text-muted">Not posted to X. The proof-table ledger is unchanged. R003a OPEN · TF OPEN.</p>
         <article
           className="mt-8 text-sm leading-relaxed [&_h1]:mt-2 [&_h1]:text-2xl [&_h2]:mt-8 [&_h2]:text-xl [&_blockquote]:my-3 [&_blockquote]:border-l [&_blockquote]:border-line [&_blockquote]:pl-3 [&_p]:mt-4 [&_li]:mt-1 [&_ul]:my-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:my-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:underline"

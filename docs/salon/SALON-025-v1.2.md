@@ -1,7 +1,7 @@
 # 時間鍛爐是怎麼燒起來的
 ## PT-008 沙龍・全景（Hesper 第一人稱，電影版 v1.2）
 
-作者：Chin Sook Ling
+Drafted by Hesper, Touch up by Opus, Idea by Tuzi
 
 ---
 
