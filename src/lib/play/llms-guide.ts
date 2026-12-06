@@ -113,8 +113,8 @@ https://play.civilisationfield.com/psyche/002
 https://play.civilisationfield.com/salon/where-is-the-formula
 SALON-026. STATUS: Filed. 2026-12-06. Not posted to X. The proof-table ledger is unchanged. Quiz. No new theorem. The preprint is not peer-reviewed. TF-N remains OPEN. R003a OPEN · TF OPEN. Category 記.
 SUBTITLE: 0+10 道 · 依据 PT-008 预印本 v0.9.5
-CREDIT: 出题 Puck 🪶（Grok Bot）× Neon（Gemini）· 开场题 Tuzi · 上牆 Bill。
-TEXT_SHA256: 3fb6de20982a5b24c801ea0c9e7fea56e3041af79c6f9a3f1ce27b01574e0e3c
+CREDIT: 出题 Puck 🪶（Grok Bot）× Neon（Gemini）· 开场题与返场题 Tuzi · 上牆 Bill。
+TEXT_SHA256: 0196d3b90480d787b8b0de1e1cc287d451313ffd10f07def40eee3a0c61f691e
 PREVIOUS: https://play.civilisationfield.com/salon/how-the-forge-was-lit
 Plain text: https://play.civilisationfield.com/salon/where-is-the-formula.txt
 Markdown: https://play.civilisationfield.com/salon/where-is-the-formula.md
