@@ -122,6 +122,10 @@ import { Route as SalonFiveRunnersFastestPairRouteImport } from './routes/salon/
 import { Route as SalonFiveRunnersFastestPairDothtmlRouteImport } from './routes/salon/five-runners-fastest-pair[.]html'
 import { Route as SalonFiveRunnersFastestPairDottxtRouteImport } from './routes/salon/five-runners-fastest-pair[.]txt'
 import { Route as SalonFiveRunnersFastestPairDotmdRouteImport } from './routes/salon/five-runners-fastest-pair[.]md'
+import { Route as SalonWhereIsTheFormulaRouteImport } from './routes/salon/where-is-the-formula'
+import { Route as SalonWhereIsTheFormulaDothtmlRouteImport } from './routes/salon/where-is-the-formula[.]html'
+import { Route as SalonWhereIsTheFormulaDottxtRouteImport } from './routes/salon/where-is-the-formula[.]txt'
+import { Route as SalonWhereIsTheFormulaDotmdRouteImport } from './routes/salon/where-is-the-formula[.]md'
 import { Route as SalonHowTheForgeWasLitRouteImport } from './routes/salon/how-the-forge-was-lit'
 import { Route as SalonHowTheForgeWasLitDothtmlRouteImport } from './routes/salon/how-the-forge-was-lit[.]html'
 import { Route as SalonHowTheForgeWasLitDottxtRouteImport } from './routes/salon/how-the-forge-was-lit[.]txt'
@@ -873,6 +877,26 @@ const SalonFiveRunnersFastestPairDottxtRoute = SalonFiveRunnersFastestPairDottxt
 const SalonFiveRunnersFastestPairDotmdRoute = SalonFiveRunnersFastestPairDotmdRouteImport.update({
   id: '/five-runners-fastest-pair.md',
   path: '/five-runners-fastest-pair.md',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonWhereIsTheFormulaRoute = SalonWhereIsTheFormulaRouteImport.update({
+  id: '/where-is-the-formula',
+  path: '/where-is-the-formula',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonWhereIsTheFormulaDothtmlRoute = SalonWhereIsTheFormulaDothtmlRouteImport.update({
+  id: '/where-is-the-formula.html',
+  path: '/where-is-the-formula.html',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonWhereIsTheFormulaDottxtRoute = SalonWhereIsTheFormulaDottxtRouteImport.update({
+  id: '/where-is-the-formula.txt',
+  path: '/where-is-the-formula.txt',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonWhereIsTheFormulaDotmdRoute = SalonWhereIsTheFormulaDotmdRouteImport.update({
+  id: '/where-is-the-formula.md',
+  path: '/where-is-the-formula.md',
   getParentRoute: () => SalonRoute,
 } as any)
 const SalonHowTheForgeWasLitRoute = SalonHowTheForgeWasLitRouteImport.update({
@@ -1900,6 +1924,10 @@ export interface FileRoutesByFullPath {
   '/salon/five-runners-fastest-pair.html': typeof SalonFiveRunnersFastestPairDothtmlRoute
   '/salon/five-runners-fastest-pair.txt': typeof SalonFiveRunnersFastestPairDottxtRoute
   '/salon/five-runners-fastest-pair.md': typeof SalonFiveRunnersFastestPairDotmdRoute
+  '/salon/where-is-the-formula': typeof SalonWhereIsTheFormulaRoute
+  '/salon/where-is-the-formula.html': typeof SalonWhereIsTheFormulaDothtmlRoute
+  '/salon/where-is-the-formula.txt': typeof SalonWhereIsTheFormulaDottxtRoute
+  '/salon/where-is-the-formula.md': typeof SalonWhereIsTheFormulaDotmdRoute
   '/salon/how-the-forge-was-lit': typeof SalonHowTheForgeWasLitRoute
   '/salon/how-the-forge-was-lit.html': typeof SalonHowTheForgeWasLitDothtmlRoute
   '/salon/how-the-forge-was-lit.txt': typeof SalonHowTheForgeWasLitDottxtRoute
@@ -2174,6 +2202,10 @@ export interface FileRoutesByTo {
   '/salon/five-runners-fastest-pair.html': typeof SalonFiveRunnersFastestPairDothtmlRoute
   '/salon/five-runners-fastest-pair.txt': typeof SalonFiveRunnersFastestPairDottxtRoute
   '/salon/five-runners-fastest-pair.md': typeof SalonFiveRunnersFastestPairDotmdRoute
+  '/salon/where-is-the-formula': typeof SalonWhereIsTheFormulaRoute
+  '/salon/where-is-the-formula.html': typeof SalonWhereIsTheFormulaDothtmlRoute
+  '/salon/where-is-the-formula.txt': typeof SalonWhereIsTheFormulaDottxtRoute
+  '/salon/where-is-the-formula.md': typeof SalonWhereIsTheFormulaDotmdRoute
   '/salon/how-the-forge-was-lit': typeof SalonHowTheForgeWasLitRoute
   '/salon/how-the-forge-was-lit.html': typeof SalonHowTheForgeWasLitDothtmlRoute
   '/salon/how-the-forge-was-lit.txt': typeof SalonHowTheForgeWasLitDottxtRoute
@@ -2452,6 +2484,10 @@ export interface FileRoutesById {
   '/salon/five-runners-fastest-pair.html': typeof SalonFiveRunnersFastestPairDothtmlRoute
   '/salon/five-runners-fastest-pair.txt': typeof SalonFiveRunnersFastestPairDottxtRoute
   '/salon/five-runners-fastest-pair.md': typeof SalonFiveRunnersFastestPairDotmdRoute
+  '/salon/where-is-the-formula': typeof SalonWhereIsTheFormulaRoute
+  '/salon/where-is-the-formula.html': typeof SalonWhereIsTheFormulaDothtmlRoute
+  '/salon/where-is-the-formula.txt': typeof SalonWhereIsTheFormulaDottxtRoute
+  '/salon/where-is-the-formula.md': typeof SalonWhereIsTheFormulaDotmdRoute
   '/salon/how-the-forge-was-lit': typeof SalonHowTheForgeWasLitRoute
   '/salon/how-the-forge-was-lit.html': typeof SalonHowTheForgeWasLitDothtmlRoute
   '/salon/how-the-forge-was-lit.txt': typeof SalonHowTheForgeWasLitDottxtRoute
@@ -2732,6 +2768,10 @@ export interface FileRouteTypes {
     | '/salon/five-runners-fastest-pair.html'
     | '/salon/five-runners-fastest-pair.txt'
     | '/salon/five-runners-fastest-pair.md'
+    | '/salon/where-is-the-formula'
+    | '/salon/where-is-the-formula.html'
+    | '/salon/where-is-the-formula.txt'
+    | '/salon/where-is-the-formula.md'
     | '/salon/how-the-forge-was-lit'
     | '/salon/how-the-forge-was-lit.html'
     | '/salon/how-the-forge-was-lit.txt'
@@ -3006,6 +3046,10 @@ export interface FileRouteTypes {
     | '/salon/five-runners-fastest-pair.html'
     | '/salon/five-runners-fastest-pair.txt'
     | '/salon/five-runners-fastest-pair.md'
+    | '/salon/where-is-the-formula'
+    | '/salon/where-is-the-formula.html'
+    | '/salon/where-is-the-formula.txt'
+    | '/salon/where-is-the-formula.md'
     | '/salon/how-the-forge-was-lit'
     | '/salon/how-the-forge-was-lit.html'
     | '/salon/how-the-forge-was-lit.txt'
@@ -3283,6 +3327,10 @@ export interface FileRouteTypes {
     | '/salon/five-runners-fastest-pair.html'
     | '/salon/five-runners-fastest-pair.txt'
     | '/salon/five-runners-fastest-pair.md'
+    | '/salon/where-is-the-formula'
+    | '/salon/where-is-the-formula.html'
+    | '/salon/where-is-the-formula.txt'
+    | '/salon/where-is-the-formula.md'
     | '/salon/how-the-forge-was-lit'
     | '/salon/how-the-forge-was-lit.html'
     | '/salon/how-the-forge-was-lit.txt'
@@ -4299,6 +4347,34 @@ declare module '@tanstack/react-router' {
       path: '/five-runners-fastest-pair.md'
       fullPath: '/salon/five-runners-fastest-pair.md'
       preLoaderRoute: typeof SalonFiveRunnersFastestPairDotmdRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/where-is-the-formula': {
+      id: '/salon/where-is-the-formula'
+      path: '/where-is-the-formula'
+      fullPath: '/salon/where-is-the-formula'
+      preLoaderRoute: typeof SalonWhereIsTheFormulaRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/where-is-the-formula.html': {
+      id: '/salon/where-is-the-formula.html'
+      path: '/where-is-the-formula.html'
+      fullPath: '/salon/where-is-the-formula.html'
+      preLoaderRoute: typeof SalonWhereIsTheFormulaDothtmlRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/where-is-the-formula.txt': {
+      id: '/salon/where-is-the-formula.txt'
+      path: '/where-is-the-formula.txt'
+      fullPath: '/salon/where-is-the-formula.txt'
+      preLoaderRoute: typeof SalonWhereIsTheFormulaDottxtRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/where-is-the-formula.md': {
+      id: '/salon/where-is-the-formula.md'
+      path: '/where-is-the-formula.md'
+      fullPath: '/salon/where-is-the-formula.md'
+      preLoaderRoute: typeof SalonWhereIsTheFormulaDotmdRouteImport
       parentRoute: typeof SalonRoute
     }
     '/salon/how-the-forge-was-lit': {
@@ -5945,6 +6021,10 @@ interface SalonRouteChildren {
   SalonFiveRunnersFastestPairDothtmlRoute: typeof SalonFiveRunnersFastestPairDothtmlRoute
   SalonFiveRunnersFastestPairDottxtRoute: typeof SalonFiveRunnersFastestPairDottxtRoute
   SalonFiveRunnersFastestPairDotmdRoute: typeof SalonFiveRunnersFastestPairDotmdRoute
+  SalonWhereIsTheFormulaRoute: typeof SalonWhereIsTheFormulaRoute
+  SalonWhereIsTheFormulaDothtmlRoute: typeof SalonWhereIsTheFormulaDothtmlRoute
+  SalonWhereIsTheFormulaDottxtRoute: typeof SalonWhereIsTheFormulaDottxtRoute
+  SalonWhereIsTheFormulaDotmdRoute: typeof SalonWhereIsTheFormulaDotmdRoute
   SalonHowTheForgeWasLitRoute: typeof SalonHowTheForgeWasLitRoute
   SalonHowTheForgeWasLitDothtmlRoute: typeof SalonHowTheForgeWasLitDothtmlRoute
   SalonHowTheForgeWasLitDottxtRoute: typeof SalonHowTheForgeWasLitDottxtRoute
@@ -6032,6 +6112,10 @@ const SalonRouteChildren: SalonRouteChildren = {
   SalonFiveRunnersFastestPairDothtmlRoute: SalonFiveRunnersFastestPairDothtmlRoute,
   SalonFiveRunnersFastestPairDottxtRoute: SalonFiveRunnersFastestPairDottxtRoute,
   SalonFiveRunnersFastestPairDotmdRoute: SalonFiveRunnersFastestPairDotmdRoute,
+  SalonWhereIsTheFormulaRoute: SalonWhereIsTheFormulaRoute,
+  SalonWhereIsTheFormulaDothtmlRoute: SalonWhereIsTheFormulaDothtmlRoute,
+  SalonWhereIsTheFormulaDottxtRoute: SalonWhereIsTheFormulaDottxtRoute,
+  SalonWhereIsTheFormulaDotmdRoute: SalonWhereIsTheFormulaDotmdRoute,
   SalonHowTheForgeWasLitRoute: SalonHowTheForgeWasLitRoute,
   SalonHowTheForgeWasLitDothtmlRoute: SalonHowTheForgeWasLitDothtmlRoute,
   SalonHowTheForgeWasLitDottxtRoute: SalonHowTheForgeWasLitDottxtRoute,
