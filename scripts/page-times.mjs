@@ -75,6 +75,7 @@ const files = {
   "SALON-016": ["src/lib/play/salon-016.ts", "docs/salon/SALON-016-v3.md", "src/routes/salon/leave-none.tsx", ...shared],
   "SALON-017": ["src/lib/play/salon-017.ts", "docs/salon/SALON-017.md", "docs/salon/SALON-017.zh.md", "src/routes/salon/dust-out.tsx", "src/routes/salon/dust-out.index.tsx", "src/routes/salon/dust-out.zh.tsx", ...shared],
   "PT008-TF5": ["src/lib/play/proof-table-008-tf5.ts", "docs/gathering/PT008-TF5-Gathering.md", "src/routes/gathering/proof-table-008/tf5.tsx", ...shared],
+  "SALON-025": ["src/lib/play/salon-025.ts", "docs/salon/SALON-025-v1.2.md", "src/routes/salon/how-the-forge-was-lit.tsx", ...shared],
   "SALON-024": ["src/lib/play/salon-024.ts", "docs/salon/SALON-024-v0.1.md", "src/routes/salon/neon-living-room.tsx", ...shared],
   "SALON-023": ["src/lib/play/salon-023.ts", "docs/salon/SALON-023-v0.1.md", "src/routes/salon/five-runners-fastest-pair.tsx", ...shared],
   "PT008-T8-CLOSED": ["src/lib/play/proof-table-008-t8-closed.ts", "docs/gathering/PT008-T8-closed.md", "src/routes/gathering/proof-table-008/t8-closed.tsx", ...shared],
