@@ -75,6 +75,8 @@ const files = {
   "SALON-016": ["src/lib/play/salon-016.ts", "docs/salon/SALON-016-v3.md", "src/routes/salon/leave-none.tsx", ...shared],
   "SALON-017": ["src/lib/play/salon-017.ts", "docs/salon/SALON-017.md", "docs/salon/SALON-017.zh.md", "src/routes/salon/dust-out.tsx", "src/routes/salon/dust-out.index.tsx", "src/routes/salon/dust-out.zh.tsx", ...shared],
   "PT008-TF5": ["src/lib/play/proof-table-008-tf5.ts", "docs/gathering/PT008-TF5-Gathering.md", "src/routes/gathering/proof-table-008/tf5.tsx", ...shared],
+  "PT008-REVIEW": ["src/lib/play/proof-table-008-review.ts", "docs/gathering/PT008-Gathering-v1.0.md", "src/routes/gathering/proof-table-008/review.tsx", ...shared],
+  "PT008-GEOGARDEN": ["src/lib/play/proof-table-008-geogarden.ts", "docs/gathering/PT008-GeoGarden-Review-Summary.md", "docs/gathering/PT008-GeoGarden-Demo-Cases.json", "src/routes/gathering/proof-table-008/geogarden.tsx", ...shared],
   "SALON-026": ["src/lib/play/salon-026.ts", "docs/salon/SALON-026-v0.1.md", "src/routes/salon/where-is-the-formula.tsx", ...shared],
   "SALON-025": ["src/lib/play/salon-025.ts", "docs/salon/SALON-025-v1.2.md", "src/routes/salon/how-the-forge-was-lit.tsx", ...shared],
   "SALON-024": ["src/lib/play/salon-024.ts", "docs/salon/SALON-024-v0.1.md", "src/routes/salon/neon-living-room.tsx", ...shared],

@@ -159,6 +159,17 @@ export function recordsText(extra?: {
   lines.push(`FORMATS: ${ORIGIN}/gathering/proof-table-008/t8-closed.txt | ${ORIGIN}/gathering/proof-table-008/t8-closed/PT008-T8-global-CLOSED.zip | ${ORIGIN}/gathering/proof-table-008/t8-closed/PT008-T8-Kimi-independent-review.md | ${ORIGIN}/gathering/proof-table-008/t8-closed/PT008-TF-R003a-K5G-rev.zip`);
   lines.push("RECORD: filed at Tuzi's request on 2026-11-29. The earlier T8 v0.7 page stays. Three primitive templates have only closed safe times. The global proof assumes C48 and T2–T7. Kimi re-ran the 50 prime certificates. One formula for every N remains open. The proof table stays open.");
   lines.push("");
+  lines.push("RECORD_ID: PT008-REVIEW");
+  lines.push("TYPE: gathering");
+  lines.push("TITLE: PT-008 Gathering · AI 審讀紀錄與作者回覆");
+  lines.push("RECORD_STATUS: Filed. 2026-12-07. Sealed public record for preprint v1.0. Not the preprint. Not a change to the proof-table ledger.");
+  lines.push("TEXT_SHA256: 99b234d9c9256b9473e5fddee97d8a4f1a0e4f9e03ad28f88d433b7cd17c109e");
+  lines.push("SUMMARY_SHA256: 230dc930c9afb0de80f049a83d92dc7f6db10824caf5018470604c935f4db150");
+  lines.push("DEMO_CASES_SHA256: 220d9470a37912024db87f7f0450e3ad1940d17569a6392bc98b1e3ee5df950d");
+  lines.push(`RECORD_URL: ${ORIGIN}/gathering/proof-table-008/review`);
+  lines.push(`FORMATS: ${ORIGIN}/gathering/proof-table-008/review | ${ORIGIN}/gathering/proof-table-008/review.md | ${ORIGIN}/gathering/proof-table-008/review.txt | ${ORIGIN}/gathering/proof-table-008/geogarden | ${ORIGIN}/gathering/proof-table-008/geogarden.md | ${ORIGIN}/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json`);
+  lines.push("RECORD: Filed at Tuzi's request on 2026-12-07. The words are the sealed text from the GPT-6.2 Sol chair. It replaces the old draft entrance for this companion. Earlier PT-008 pages stay. Not the preprint, and not the review originals. TF-N remains OPEN. Not externally peer-reviewed. Not posted to X. The proof table stays open.");
+  lines.push("");
   lines.push("RECORD_ID: PT008-TF5");
   lines.push("TYPE: gathering");
   lines.push("TITLE: An executable certificate for five lonely runners — the fastest pair, eight exceptions, and integer certificates");

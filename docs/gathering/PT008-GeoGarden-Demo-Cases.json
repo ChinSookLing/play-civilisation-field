@@ -1,0 +1,312 @@
+{
+  "name": "PT008-GeoGarden-Demo-Cases",
+  "version": "v1.0.0",
+  "date": "2026-12-07",
+  "author": "Chin Sook Ling",
+  "description": "Ten independently checkable GeoGarden examples for the six- and seven-runner integer input domains of Time Forge v1.0. N includes the reference runner. Each example tests the supplied time a/D. The eight passing times were chosen by exact search over small denominators (smallest denominator first, then largest minimum gap). The two failing times are negative controls for the checker. The manuscript selectors may return other safe times for these inputs.",
+  "schema": {
+    "N": "total number of runners, including the reference runner (6 or 7)",
+    "speeds": "N-1 nonzero integers, relative to the reference runner; signs and repeats allowed",
+    "a,D": "integers with 0 < a < D; the test time is t=a/D",
+    "threshold": "'1/N'",
+    "b": "b_i = min(r_i, D-r_i), where r_i=(a*speeds[i]) mod D is in [0,D)",
+    "min_gap": "min(b)/D as a reduced fraction string",
+    "safe": "N*b_i >= D for all i",
+    "strict": "N*b_i > D for all i",
+    "time": "a/D as a reduced fraction string",
+    "min_gap_num,min_gap_den": "numerator and positive denominator of the reduced minimum gap"
+  },
+  "cases": [
+    {
+      "id": "N6-01",
+      "note": "Relative speeds 1 through 5; time 1/6 is exactly on the threshold",
+      "N": 6,
+      "speeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "a": 1,
+      "D": 6,
+      "time": "1/6",
+      "threshold": "1/6",
+      "b": [
+        1,
+        2,
+        3,
+        2,
+        1
+      ],
+      "min_gap": "1/6",
+      "min_gap_num": 1,
+      "min_gap_den": 6,
+      "safe": true,
+      "strict": false
+    },
+    {
+      "id": "N6-02",
+      "note": "Mixed signs; negative speed runs the other way",
+      "N": 6,
+      "speeds": [
+        -1,
+        2,
+        3,
+        -5,
+        7
+      ],
+      "a": 1,
+      "D": 4,
+      "time": "1/4",
+      "threshold": "1/6",
+      "b": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "min_gap": "1/4",
+      "min_gap_num": 1,
+      "min_gap_den": 4,
+      "safe": true,
+      "strict": true
+    },
+    {
+      "id": "N6-03",
+      "note": "Repeated relative speeds",
+      "N": 6,
+      "speeds": [
+        2,
+        2,
+        3,
+        3,
+        5
+      ],
+      "a": 1,
+      "D": 4,
+      "time": "1/4",
+      "threshold": "1/6",
+      "b": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "min_gap": "1/4",
+      "min_gap_num": 1,
+      "min_gap_den": 4,
+      "safe": true,
+      "strict": true
+    },
+    {
+      "id": "N6-04",
+      "note": "Larger speeds",
+      "N": 6,
+      "speeds": [
+        3,
+        5,
+        8,
+        13,
+        21
+      ],
+      "a": 1,
+      "D": 6,
+      "time": "1/6",
+      "threshold": "1/6",
+      "b": [
+        3,
+        1,
+        2,
+        1,
+        3
+      ],
+      "min_gap": "1/6",
+      "min_gap_num": 1,
+      "min_gap_den": 6,
+      "safe": true,
+      "strict": false
+    },
+    {
+      "id": "N7-01",
+      "note": "Relative speeds 1 through 6; time 1/7 is exactly on the threshold",
+      "N": 7,
+      "speeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "a": 1,
+      "D": 7,
+      "time": "1/7",
+      "threshold": "1/7",
+      "b": [
+        1,
+        2,
+        3,
+        3,
+        2,
+        1
+      ],
+      "min_gap": "1/7",
+      "min_gap_num": 1,
+      "min_gap_den": 7,
+      "safe": true,
+      "strict": false
+    },
+    {
+      "id": "N7-02",
+      "note": "Mixed signs and a repeated speed",
+      "N": 7,
+      "speeds": [
+        -1,
+        1,
+        2,
+        -3,
+        4,
+        4
+      ],
+      "a": 1,
+      "D": 5,
+      "time": "1/5",
+      "threshold": "1/7",
+      "b": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "min_gap": "1/5",
+      "min_gap_num": 1,
+      "min_gap_den": 5,
+      "safe": true,
+      "strict": true
+    },
+    {
+      "id": "N7-03",
+      "note": "Larger speeds",
+      "N": 7,
+      "speeds": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13
+      ],
+      "a": 1,
+      "D": 4,
+      "time": "1/4",
+      "threshold": "1/7",
+      "b": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "min_gap": "1/4",
+      "min_gap_num": 1,
+      "min_gap_den": 4,
+      "safe": true,
+      "strict": true
+    },
+    {
+      "id": "N7-04",
+      "note": "A strictly safe time: every gap is above 1/7",
+      "N": 7,
+      "speeds": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "a": 1,
+      "D": 5,
+      "time": "1/5",
+      "threshold": "1/7",
+      "b": [
+        1,
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "min_gap": "1/5",
+      "min_gap_num": 1,
+      "min_gap_den": 5,
+      "safe": true,
+      "strict": true
+    },
+    {
+      "id": "N7-05",
+      "note": "Negative control: time 1/8 fails the safety test for these speeds",
+      "N": 7,
+      "speeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "a": 1,
+      "D": 8,
+      "time": "1/8",
+      "threshold": "1/7",
+      "b": [
+        1,
+        2,
+        3,
+        4,
+        3,
+        2
+      ],
+      "min_gap": "1/8",
+      "min_gap_num": 1,
+      "min_gap_den": 8,
+      "safe": false,
+      "strict": false
+    },
+    {
+      "id": "N6-05",
+      "note": "Negative control: time 1/7 fails the safety test for these speeds",
+      "N": 6,
+      "speeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "a": 1,
+      "D": 7,
+      "time": "1/7",
+      "threshold": "1/6",
+      "b": [
+        1,
+        2,
+        3,
+        3,
+        2
+      ],
+      "min_gap": "1/7",
+      "min_gap_num": 1,
+      "min_gap_den": 7,
+      "safe": false,
+      "strict": false
+    }
+  ],
+  "preprint_version": "v1.0"
+}

@@ -211,6 +211,12 @@ import { Route as GatheringProofTable008T8ClosedRouteImport } from './routes/gat
 import { Route as GatheringProofTable008T8ClosedDottxtRouteImport } from './routes/gathering/proof-table-008/t8-closed[.]txt'
 import { Route as GatheringProofTable008Tf5RouteImport } from './routes/gathering/proof-table-008/tf5'
 import { Route as GatheringProofTable008Tf5DottxtRouteImport } from './routes/gathering/proof-table-008/tf5[.]txt'
+import { Route as GatheringProofTable008ReviewRouteImport } from './routes/gathering/proof-table-008/review'
+import { Route as GatheringProofTable008ReviewDottxtRouteImport } from './routes/gathering/proof-table-008/review[.]txt'
+import { Route as GatheringProofTable008ReviewDotmdRouteImport } from './routes/gathering/proof-table-008/review[.]md'
+import { Route as GatheringProofTable008GeogardenRouteImport } from './routes/gathering/proof-table-008/geogarden'
+import { Route as GatheringProofTable008GeogardenDotmdRouteImport } from './routes/gathering/proof-table-008/geogarden[.]md'
+import { Route as GatheringProofTable008DemoCasesDotjsonRouteImport } from './routes/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases[.]json'
 import { Route as GatheringProofTable008T8RouteImport } from './routes/gathering/proof-table-008/t8'
 import { Route as GatheringProofTable008T8DottxtRouteImport } from './routes/gathering/proof-table-008/t8[.]txt'
 import { Route as GatheringProofTable008T6DossierRouteImport } from './routes/gathering/proof-table-008/t6-dossier'
@@ -1377,6 +1383,42 @@ const GatheringProofTable008Tf5DottxtRoute =
     path: '/proof-table-008/tf5.txt',
     getParentRoute: () => GatheringRoute,
   } as any)
+const GatheringProofTable008ReviewRoute =
+  GatheringProofTable008ReviewRouteImport.update({
+    id: '/proof-table-008/review',
+    path: '/proof-table-008/review',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008ReviewDottxtRoute =
+  GatheringProofTable008ReviewDottxtRouteImport.update({
+    id: '/proof-table-008/review.txt',
+    path: '/proof-table-008/review.txt',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008ReviewDotmdRoute =
+  GatheringProofTable008ReviewDotmdRouteImport.update({
+    id: '/proof-table-008/review.md',
+    path: '/proof-table-008/review.md',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008GeogardenRoute =
+  GatheringProofTable008GeogardenRouteImport.update({
+    id: '/proof-table-008/geogarden',
+    path: '/proof-table-008/geogarden',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008GeogardenDotmdRoute =
+  GatheringProofTable008GeogardenDotmdRouteImport.update({
+    id: '/proof-table-008/geogarden.md',
+    path: '/proof-table-008/geogarden.md',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008DemoCasesDotjsonRoute =
+  GatheringProofTable008DemoCasesDotjsonRouteImport.update({
+    id: '/proof-table-008/PT008-GeoGarden-Demo-Cases.json',
+    path: '/proof-table-008/PT008-GeoGarden-Demo-Cases.json',
+    getParentRoute: () => GatheringRoute,
+  } as any)
 const GatheringProofTable008T8Route =
   GatheringProofTable008T8RouteImport.update({
     id: '/proof-table-008/t8',
@@ -2006,6 +2048,12 @@ export interface FileRoutesByFullPath {
   '/gathering/proof-table-008/t8-closed.txt': typeof GatheringProofTable008T8ClosedDottxtRoute
   '/gathering/proof-table-008/tf5': typeof GatheringProofTable008Tf5Route
   '/gathering/proof-table-008/tf5.txt': typeof GatheringProofTable008Tf5DottxtRoute
+  '/gathering/proof-table-008/review': typeof GatheringProofTable008ReviewRoute
+  '/gathering/proof-table-008/review.txt': typeof GatheringProofTable008ReviewDottxtRoute
+  '/gathering/proof-table-008/review.md': typeof GatheringProofTable008ReviewDotmdRoute
+  '/gathering/proof-table-008/geogarden': typeof GatheringProofTable008GeogardenRoute
+  '/gathering/proof-table-008/geogarden.md': typeof GatheringProofTable008GeogardenDotmdRoute
+  '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json': typeof GatheringProofTable008DemoCasesDotjsonRoute
   '/gathering/proof-table-008/t8': typeof GatheringProofTable008T8RouteWithChildren
   '/gathering/proof-table-008/t8.txt': typeof GatheringProofTable008T8DottxtRoute
   '/gathering/proof-table-008/t6-dossier': typeof GatheringProofTable008T6DossierRouteWithChildren
@@ -2283,6 +2331,12 @@ export interface FileRoutesByTo {
   '/gathering/proof-table-008/t8-closed.txt': typeof GatheringProofTable008T8ClosedDottxtRoute
   '/gathering/proof-table-008/tf5': typeof GatheringProofTable008Tf5Route
   '/gathering/proof-table-008/tf5.txt': typeof GatheringProofTable008Tf5DottxtRoute
+  '/gathering/proof-table-008/review': typeof GatheringProofTable008ReviewRoute
+  '/gathering/proof-table-008/review.txt': typeof GatheringProofTable008ReviewDottxtRoute
+  '/gathering/proof-table-008/review.md': typeof GatheringProofTable008ReviewDotmdRoute
+  '/gathering/proof-table-008/geogarden': typeof GatheringProofTable008GeogardenRoute
+  '/gathering/proof-table-008/geogarden.md': typeof GatheringProofTable008GeogardenDotmdRoute
+  '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json': typeof GatheringProofTable008DemoCasesDotjsonRoute
   '/gathering/proof-table-008/t8': typeof GatheringProofTable008T8RouteWithChildren
   '/gathering/proof-table-008/t8.txt': typeof GatheringProofTable008T8DottxtRoute
   '/gathering/proof-table-008/t6-dossier': typeof GatheringProofTable008T6DossierRouteWithChildren
@@ -2566,6 +2620,12 @@ export interface FileRoutesById {
   '/gathering/proof-table-008/t8-closed.txt': typeof GatheringProofTable008T8ClosedDottxtRoute
   '/gathering/proof-table-008/tf5': typeof GatheringProofTable008Tf5Route
   '/gathering/proof-table-008/tf5.txt': typeof GatheringProofTable008Tf5DottxtRoute
+  '/gathering/proof-table-008/review': typeof GatheringProofTable008ReviewRoute
+  '/gathering/proof-table-008/review.txt': typeof GatheringProofTable008ReviewDottxtRoute
+  '/gathering/proof-table-008/review.md': typeof GatheringProofTable008ReviewDotmdRoute
+  '/gathering/proof-table-008/geogarden': typeof GatheringProofTable008GeogardenRoute
+  '/gathering/proof-table-008/geogarden.md': typeof GatheringProofTable008GeogardenDotmdRoute
+  '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json': typeof GatheringProofTable008DemoCasesDotjsonRoute
   '/gathering/proof-table-008/t8': typeof GatheringProofTable008T8RouteWithChildren
   '/gathering/proof-table-008/t8.txt': typeof GatheringProofTable008T8DottxtRoute
   '/gathering/proof-table-008/t6-dossier': typeof GatheringProofTable008T6DossierRouteWithChildren
@@ -2850,6 +2910,12 @@ export interface FileRouteTypes {
     | '/gathering/proof-table-008/t8-closed.txt'
     | '/gathering/proof-table-008/tf5'
     | '/gathering/proof-table-008/tf5.txt'
+    | '/gathering/proof-table-008/review'
+    | '/gathering/proof-table-008/review.txt'
+    | '/gathering/proof-table-008/review.md'
+    | '/gathering/proof-table-008/geogarden'
+    | '/gathering/proof-table-008/geogarden.md'
+    | '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json'
     | '/gathering/proof-table-008/t8'
     | '/gathering/proof-table-008/t8.txt'
     | '/gathering/proof-table-008/t6-dossier'
@@ -3127,6 +3193,12 @@ export interface FileRouteTypes {
     | '/gathering/proof-table-008/t8-closed.txt'
     | '/gathering/proof-table-008/tf5'
     | '/gathering/proof-table-008/tf5.txt'
+    | '/gathering/proof-table-008/review'
+    | '/gathering/proof-table-008/review.txt'
+    | '/gathering/proof-table-008/review.md'
+    | '/gathering/proof-table-008/geogarden'
+    | '/gathering/proof-table-008/geogarden.md'
+    | '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json'
     | '/gathering/proof-table-008/t8'
     | '/gathering/proof-table-008/t8.txt'
     | '/gathering/proof-table-008/t6-dossier'
@@ -3409,6 +3481,12 @@ export interface FileRouteTypes {
     | '/gathering/proof-table-008/t8-closed.txt'
     | '/gathering/proof-table-008/tf5'
     | '/gathering/proof-table-008/tf5.txt'
+    | '/gathering/proof-table-008/review'
+    | '/gathering/proof-table-008/review.txt'
+    | '/gathering/proof-table-008/review.md'
+    | '/gathering/proof-table-008/geogarden'
+    | '/gathering/proof-table-008/geogarden.md'
+    | '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json'
     | '/gathering/proof-table-008/t8'
     | '/gathering/proof-table-008/t8.txt'
     | '/gathering/proof-table-008/t6-dossier'
@@ -4972,6 +5050,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GatheringProofTable008Tf5DottxtRouteImport
       parentRoute: typeof GatheringRoute
     }
+    '/gathering/proof-table-008/review': {
+      id: '/gathering/proof-table-008/review'
+      path: '/proof-table-008/review'
+      fullPath: '/gathering/proof-table-008/review'
+      preLoaderRoute: typeof GatheringProofTable008ReviewRouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/review.txt': {
+      id: '/gathering/proof-table-008/review.txt'
+      path: '/proof-table-008/review.txt'
+      fullPath: '/gathering/proof-table-008/review.txt'
+      preLoaderRoute: typeof GatheringProofTable008ReviewDottxtRouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/review.md': {
+      id: '/gathering/proof-table-008/review.md'
+      path: '/proof-table-008/review.md'
+      fullPath: '/gathering/proof-table-008/review.md'
+      preLoaderRoute: typeof GatheringProofTable008ReviewDotmdRouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/geogarden': {
+      id: '/gathering/proof-table-008/geogarden'
+      path: '/proof-table-008/geogarden'
+      fullPath: '/gathering/proof-table-008/geogarden'
+      preLoaderRoute: typeof GatheringProofTable008GeogardenRouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/geogarden.md': {
+      id: '/gathering/proof-table-008/geogarden.md'
+      path: '/proof-table-008/geogarden.md'
+      fullPath: '/gathering/proof-table-008/geogarden.md'
+      preLoaderRoute: typeof GatheringProofTable008GeogardenDotmdRouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json': {
+      id: '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json'
+      path: '/proof-table-008/PT008-GeoGarden-Demo-Cases.json'
+      fullPath: '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json'
+      preLoaderRoute: typeof GatheringProofTable008DemoCasesDotjsonRouteImport
+      parentRoute: typeof GatheringRoute
+    }
     '/gathering/proof-table-008/t8': {
       id: '/gathering/proof-table-008/t8'
       path: '/proof-table-008/t8'
@@ -5722,6 +5842,12 @@ interface GatheringRouteChildren {
   GatheringProofTable008T8ClosedDottxtRoute: typeof GatheringProofTable008T8ClosedDottxtRoute
   GatheringProofTable008Tf5Route: typeof GatheringProofTable008Tf5Route
   GatheringProofTable008Tf5DottxtRoute: typeof GatheringProofTable008Tf5DottxtRoute
+  GatheringProofTable008ReviewRoute: typeof GatheringProofTable008ReviewRoute
+  GatheringProofTable008ReviewDottxtRoute: typeof GatheringProofTable008ReviewDottxtRoute
+  GatheringProofTable008ReviewDotmdRoute: typeof GatheringProofTable008ReviewDotmdRoute
+  GatheringProofTable008GeogardenRoute: typeof GatheringProofTable008GeogardenRoute
+  GatheringProofTable008GeogardenDotmdRoute: typeof GatheringProofTable008GeogardenDotmdRoute
+  GatheringProofTable008DemoCasesDotjsonRoute: typeof GatheringProofTable008DemoCasesDotjsonRoute
   GatheringProofTable008T8Route: typeof GatheringProofTable008T8RouteWithChildren
   GatheringProofTable008T8DottxtRoute: typeof GatheringProofTable008T8DottxtRoute
   GatheringProofTable008T6DossierRoute: typeof GatheringProofTable008T6DossierRouteWithChildren
@@ -5818,6 +5944,12 @@ const GatheringRouteChildren: GatheringRouteChildren = {
   GatheringProofTable008T8ClosedDottxtRoute: GatheringProofTable008T8ClosedDottxtRoute,
   GatheringProofTable008Tf5Route: GatheringProofTable008Tf5Route,
   GatheringProofTable008Tf5DottxtRoute: GatheringProofTable008Tf5DottxtRoute,
+  GatheringProofTable008ReviewRoute: GatheringProofTable008ReviewRoute,
+  GatheringProofTable008ReviewDottxtRoute: GatheringProofTable008ReviewDottxtRoute,
+  GatheringProofTable008ReviewDotmdRoute: GatheringProofTable008ReviewDotmdRoute,
+  GatheringProofTable008GeogardenRoute: GatheringProofTable008GeogardenRoute,
+  GatheringProofTable008GeogardenDotmdRoute: GatheringProofTable008GeogardenDotmdRoute,
+  GatheringProofTable008DemoCasesDotjsonRoute: GatheringProofTable008DemoCasesDotjsonRoute,
   GatheringProofTable008T8Route: GatheringProofTable008T8RouteWithChildren,
   GatheringProofTable008T8DottxtRoute: GatheringProofTable008T8DottxtRoute,
   GatheringProofTable008T6DossierRoute: GatheringProofTable008T6DossierRouteWithChildren,

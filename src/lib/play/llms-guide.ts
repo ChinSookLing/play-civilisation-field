@@ -364,6 +364,16 @@ MANUSCRIPT_SHA256: ff0d392abc2eef0ea50204f121a42054b7eb9093e6e62fd7fdf1ee74ace2a
 GLOBAL_SHA256: d972f810a5db1c98182cfe4bfadd80b533de57ce57f2c311b453fe220330805b
 K5_SHA256: 903acb0c2a82b687e964d377caf466fa2f6335710dc5634151747237adb570c0
 KIMI_SHA256: 9c954fd58720ba0730a3c0fe6a6da7b1cc870faaeb4f248b81e9a49eb5683cd6
+https://play.civilisationfield.com/gathering/proof-table-008/review
+PT-008 Gathering · AI 審讀紀錄與作者回覆. Filed 2026-12-07. Sealed public record for preprint v1.0. AI review and the author's responses. Not the preprint. Not externally peer-reviewed. TF-N remains OPEN. The proof table stays OPEN.
+Markdown: https://play.civilisationfield.com/gathering/proof-table-008/review.md
+Plain text: https://play.civilisationfield.com/gathering/proof-table-008/review.txt
+GeoGarden note: https://play.civilisationfield.com/gathering/proof-table-008/geogarden
+GeoGarden markdown: https://play.civilisationfield.com/gathering/proof-table-008/geogarden.md
+Demo cases: https://play.civilisationfield.com/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json
+TEXT_SHA256: 99b234d9c9256b9473e5fddee97d8a4f1a0e4f9e03ad28f88d433b7cd17c109e
+SUMMARY_SHA256: 230dc930c9afb0de80f049a83d92dc7f6db10824caf5018470604c935f4db150
+DEMO_CASES_SHA256: 220d9470a37912024db87f7f0450e3ad1940d17569a6392bc98b1e3ee5df950d
 https://play.civilisationfield.com/gathering/proof-table-008/tf5
 PT008-TF5. An executable certificate for five lonely runners — the fastest pair, eight exceptions, and integer certificates. Filed v2.1, 2026-12-03. Five-runner existence is classical. The contribution is the fastest-pair structure and integer certificates anyone can re-run. The conditional Fourier readout is a supplementary remark, not a theorem. TF is not solved. TF-6, TF-7, TF-N remain OPEN. R003a OPEN · TF OPEN. Not externally peer-reviewed. The named archives are not attached to this page. The proof table stays OPEN.
 Plain text: https://play.civilisationfield.com/gathering/proof-table-008/tf5.txt

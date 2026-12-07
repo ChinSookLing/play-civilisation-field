@@ -75,6 +75,13 @@ function GatheringList() {
               light: "/gathering/lunch-007/table.txt",
             },
             {
+              href: "/gathering/proof-table-008/review",
+              title: "PT-008 Gathering · AI 審讀紀錄與作者回覆",
+              status: "Filed. 2026-12-07. Sealed public record for preprint v1.0. Not the preprint. Not externally peer-reviewed. TF-N remains OPEN. The proof table stays OPEN.",
+              note: "Qwen、GLM、Kimi、Puck 的問題，主席裁定，以及作者在 v1.0 定稿中的處理。正文照定稿。不含預印本全文、diff 或審稿原件。同區另有 GeoGarden 說明與可下載的示範 JSON。較早的 T1–T8 頁都留着。",
+              light: "/gathering/proof-table-008/review.txt",
+            },
+            {
               href: "/gathering/proof-table-008/table",
               title: "PT-008 · Time Forge · 寻找孤独跑者的统一时间公式",
               status: "OPEN · Research in Progress",
