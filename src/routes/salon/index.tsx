@@ -48,7 +48,7 @@ function SalonIndex() {
               id: "SALON-026",
               title: SALON_026_TITLE,
               subtitle: SALON_026_SUBTITLE,
-              status: "Filed. 2026-12-08. Replaced in place. Same address. Outsiders ask, then insiders ask. The jokes are in the wrapper. No new theorem. The preprint is not peer-reviewed. TF-N remains OPEN. Not a Gathering proof-wall record. R003a OPEN · TF OPEN. Not posted to X. The proof-table ledger is unchanged.",
+              status: "Filed. 2026-12-08. v1.1. Same address. Added 外11 and 外12 after 外10. The other words are unchanged. No new theorem. The preprint is not peer-reviewed. TF-N remains OPEN. Not a Gathering proof-wall record. R003a OPEN · TF OPEN. Not posted to X. The proof-table ledger is unchanged.",
               note: `記 · CREDIT: ${SALON_026_CREDIT} · ${SALON_026_REVIEW}`,
               light: `/salon/${SALON_026_SLUG}.html`,
             },

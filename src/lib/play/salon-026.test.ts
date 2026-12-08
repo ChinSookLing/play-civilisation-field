@@ -9,11 +9,12 @@ const older = new URL("../../../docs/salon/SALON-025-v1.2.md", import.meta.url);
 
 test("SALON-026 keeps the supplied quiz and leaves the ledger", () => {
   const paper = readFileSync(piece);
-  assert.equal(createHash("sha256").update(paper).digest("hex"), "2e85c1105689ab36c0abedf4dc98fad1290713bb8a40a98b780e52d264c6e030");
-  assert.equal(paper.length, 12680);
+  assert.equal(createHash("sha256").update(paper).digest("hex"), "5c3bb538db2f0b5e6ade7b54d5b73ae80cf215f22630cfed59c8dfeefbf69420");
+  assert.equal(paper.length, 15446);
   const text = paper.toString("utf8");
   assert.equal(text.startsWith("# 孤独跑者问答室：外行人问，内行人问\n"), true);
-  assert.equal(text.includes("**外1.**"), true);
+  assert.equal(text.includes("**外11.**"), true);
+  assert.equal(text.includes("**外12.**"), true);
   assert.equal(text.includes("**内8.**"), true);
   assert.equal(text.endsWith("https://play.civilisationfield.com/salon/how-the-forge-was-lit\n"), true);
   assert.equal(text.includes("TF SOLVED"), false);
