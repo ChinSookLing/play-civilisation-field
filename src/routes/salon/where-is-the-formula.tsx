@@ -20,7 +20,7 @@ export const Route = createFileRoute("/salon/where-is-the-formula")({
   head: () =>
     pageMeta(
       `${SALON_026_TITLE} · Salon · Play`,
-      "SALON-026. A quiz: where is the formula. The jokes are in the wrapper. No new theorem. The preprint is not peer-reviewed. TF-N remains OPEN. Not a proof-wall record. Not posted to X. The proof-table ledger is unchanged.",
+      "SALON-026. Outsiders ask, insiders ask. The jokes are in the wrapper. No new theorem. The preprint is not peer-reviewed. TF-N remains OPEN. Not a proof-wall record. Not posted to X. The proof-table ledger is unchanged.",
     ),
   component: Salon026Page,
 });

@@ -5,14 +5,14 @@ import { ORIGIN } from "./sheet";
 
 export const SALON_026_ID = "SALON-026";
 export const SALON_026_SLUG = "where-is-the-formula";
-export const SALON_026_TITLE = 'SALON-026 · 孤独跑者突击测验：0+10 道，外加一道返场彩蛋';
-export const SALON_026_ENGLISH = 'Where is the formula?';
-export const SALON_026_SUBTITLE = '0+10 道 · 依据 PT-008 预印本 v0.9.5';
+export const SALON_026_TITLE = 'SALON-026 · 孤独跑者问答室：外行人问，内行人问';
+export const SALON_026_ENGLISH = 'Outsiders ask, insiders ask';
+export const SALON_026_SUBTITLE = '上篇外行 · 下篇内行';
 export const SALON_026_CATEGORY = "記";
-export const SALON_026_STATUS = 'Filed. 2026-12-06. A quiz on the PT-008 preprint v0.9.5, plus the encore question Q11. The jokes are in the wrapper. The numbers follow the preprint. No new theorem. The preprint is not peer-reviewed. TF-N remains OPEN. Not a Gathering proof-wall record. R003a OPEN · TF OPEN. Not posted to X. The proof-table ledger is unchanged.';
-export const SALON_026_CREDIT = '出题 Puck 🪶（Grok Bot）× Neon（Gemini）· 开场题与返场题 Tuzi · 上牆 Bill。';
-export const SALON_026_REVIEW = '测验。笑点只在包装，数字与结论以预印本正文为准。预印本未经同行评审（not peer-reviewed）。终端公式仍 OPEN。不改证明桌账本。';
-export const SALON_026_SHA256 = '0196d3b90480d787b8b0de1e1cc287d451313ffd10f07def40eee3a0c61f691e';
+export const SALON_026_STATUS = 'Filed. 2026-12-08. Replaced in place. Same address. Outsiders ask, then insiders ask. The jokes are in the wrapper. The numbers follow the preprint. No new theorem. The preprint is not peer-reviewed. TF-N remains OPEN. Not a Gathering proof-wall record. R003a OPEN · TF OPEN. Not posted to X. The proof-table ledger is unchanged.';
+export const SALON_026_CREDIT = '原测验出题 Puck 🪶（Grok Bot）× Neon（Gemini）· 开场题与返场题 Tuzi · 外行篇新增六题 Tuzi 收集 · 答稿 Hesper · GPT 核对事实 · Neon 润色 · 上牆 Bill。';
+export const SALON_026_REVIEW = '问答。笑点只在包装，数字与结论以预印本正文为准。预印本未经同行评审（not peer-reviewed）。终端公式仍 OPEN。不改证明桌账本。';
+export const SALON_026_SHA256 = '2e85c1105689ab36c0abedf4dc98fad1290713bb8a40a98b780e52d264c6e030';
 
 const PAGE = `${ORIGIN}/salon/${SALON_026_SLUG}`;
 const TXT = `${ORIGIN}/salon/${SALON_026_SLUG}.txt`;
@@ -29,7 +29,7 @@ export function salon026ArticleHtml(text: string = SALON_026_TEXT): string {
 }
 
 export function salon026Plain(): string {
-  return `${SALON_026_TEXT}\n${SALON_026_READING.label}\n${ORIGIN}${SALON_026_READING.href}\n`;
+  return SALON_026_TEXT.endsWith("\n") ? SALON_026_TEXT : `${SALON_026_TEXT}\n`;
 }
 
 export function salon026Markdown(): string {
@@ -51,7 +51,7 @@ export function salon026StaticHtml(): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeText(SALON_026_TITLE)}</title>
-<meta name="description" content="SALON-026. A quiz: where is the formula. The jokes are in the wrapper. No new theorem. The preprint is not peer-reviewed. Not posted to X.">
+<meta name="description" content="SALON-026. Outsiders ask, insiders ask. The jokes are in the wrapper. No new theorem. The preprint is not peer-reviewed. Not posted to X.">
 </head>
 <body>
 <main>

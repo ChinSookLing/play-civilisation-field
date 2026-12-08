@@ -9,12 +9,13 @@ const older = new URL("../../../docs/salon/SALON-025-v1.2.md", import.meta.url);
 
 test("SALON-026 keeps the supplied quiz and leaves the ledger", () => {
   const paper = readFileSync(piece);
-  assert.equal(createHash("sha256").update(paper).digest("hex"), "0196d3b90480d787b8b0de1e1cc287d451313ffd10f07def40eee3a0c61f691e");
-  assert.equal(paper.length, 8356);
+  assert.equal(createHash("sha256").update(paper).digest("hex"), "2e85c1105689ab36c0abedf4dc98fad1290713bb8a40a98b780e52d264c6e030");
+  assert.equal(paper.length, 12680);
   const text = paper.toString("utf8");
-  assert.equal(text.startsWith("# 孤独跑者突击测验：0+10 道，外加一道返场彩蛋\n"), true);
-  assert.equal(text.includes("**Q11.**"), true);
-  assert.equal(text.endsWith("不能把「没证新情形」说成「全文没有证明」。\n"), true);
+  assert.equal(text.startsWith("# 孤独跑者问答室：外行人问，内行人问\n"), true);
+  assert.equal(text.includes("**外1.**"), true);
+  assert.equal(text.includes("**内8.**"), true);
+  assert.equal(text.endsWith("https://play.civilisationfield.com/salon/how-the-forge-was-lit\n"), true);
   assert.equal(text.includes("TF SOLVED"), false);
   assert.equal(text.includes("not peer-reviewed"), true);
   assert.equal(createHash("sha256").update(readFileSync(older)).digest("hex"), "c0a2125a89559c2110f984991f703f0b85de1d320b81d15a2e02af7010347cc9");
