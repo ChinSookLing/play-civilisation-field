@@ -10,6 +10,7 @@ export type RoomItem = {
   status?: string;
   light?: string;
   id?: string;
+  also?: { href: string; label: string };
 };
 
 export function RoomIndex({
@@ -54,6 +55,13 @@ export function RoomIndex({
                     {item.subtitle ? <p className="mt-1 text-sm text-fg">{item.subtitle}</p> : null}
                     {item.status ? <p className="mt-1 text-sm text-fg">{item.status}</p> : null}
                     <p className="mt-1 text-sm text-muted">{item.note}</p>
+                    {item.also ? (
+                      <p className="mt-2 text-sm">
+                        <a href={item.also.href} className="text-fg underline decoration-1 underline-offset-4" rel="noreferrer">
+                          {item.also.label}
+                        </a>
+                      </p>
+                    ) : null}
                     {item.light ? (
                       <p className="mt-2 text-sm">
                         <a href={item.light} className="text-fg underline decoration-1 underline-offset-4">Light reading</a>

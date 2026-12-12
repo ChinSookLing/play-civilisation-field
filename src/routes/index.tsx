@@ -51,6 +51,15 @@ function Index() {
                       Proof Table rules (current v0.5.1)
                     </Link>
                   ) : null}
+                  {door.to === "/salon" ? (
+                    <a
+                      href="https://doi.org/10.5281/zenodo.24935120"
+                      className="mt-1 block text-sm text-fg underline decoration-1 underline-offset-4"
+                      rel="noreferrer"
+                    >
+                      Preprint · Time Forge: Certifiable Time Selection for Six and Seven Lonely Runners · DOI 10.5281/zenodo.24935120
+                    </a>
+                  ) : null}
                 </span>
                 <span className="text-sm text-faint">{door.to.replace("/", "")}</span>
               </div>

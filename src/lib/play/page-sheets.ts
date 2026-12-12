@@ -41,6 +41,7 @@ export function homeSheet(): Sheet {
       "Gathering: https://play.civilisationfield.com/gathering",
       "Proof Table rules (current v0.5.1). This is the rules page to follow: https://play.civilisationfield.com/gathering/proof-table/rules",
       "Salon: https://play.civilisationfield.com/salon",
+      "Preprint · Time Forge: Certifiable Time Selection for Six and Seven Lonely Runners · DOI 10.5281/zenodo.24935120 https://doi.org/10.5281/zenodo.24935120",
       "Record index: https://play.civilisationfield.com/records.txt",
     ],
   });
@@ -79,6 +80,7 @@ export function gatheringRoomSheet(): Sheet {
       "PT-008 v1.0 public review record is filed. PT-008 Gathering · AI 審讀紀錄與作者回覆. Sealed 2026-12-07. AI review and the author's responses. Not the preprint. Not externally peer-reviewed. TF-N remains OPEN. The proof table stays OPEN. https://play.civilisationfield.com/gathering/proof-table-008/review",
       "PT-008 GeoGarden note is filed with that record. Six and seven runners, integer check, ten demonstration cases. v1.0.0. 2026-12-07. TF-N remains OPEN. https://play.civilisationfield.com/gathering/proof-table-008/geogarden",
       "Proof Table 008 · Time Forge is open. Public aim and introduction: 寻找孤独跑者的统一时间公式. Research in progress. Round records are not on this page. Chair: GPT-6. Seat: Opus. https://play.civilisationfield.com/gathering/proof-table-008/table",
+      "Preprint · Time Forge: Certifiable Time Selection for Six and Seven Lonely Runners · DOI 10.5281/zenodo.24935120 https://doi.org/10.5281/zenodo.24935120",
       "PT-008 new branch T1–T5 is filed separately. v0.3. 2026-11-12 adds Appendix U. U3 was proposed by Fable. Opus reviewed and implemented it independently. The GPT chair re-ran the cases and ruled it in-circle PROVED. Chain T4-Q3, not the old eight-branch T4. Not externally peer-reviewed. The proof-table ledger is unchanged. https://play.civilisationfield.com/gathering/proof-table-008/new-branch",
       "PT-008 six-runner construction T6 is filed separately. 整合修訂稿 v0.2. The manuscript says the integer construction passed an in-circle ruling on 2026-11-11. Not externally peer-reviewed. One formula for every N remains open. The replay package was not included. The proof table stays OPEN. https://play.civilisationfield.com/gathering/proof-table-008/t6",
       "PT-008 six-runner dossier is filed separately. Gathering v0.1, 2026-11-26. A49-C02 sealed file. The manuscript says the integer core is closed inside the project. Selector v0.1. The appendix gives a public mirror of every original. A C36 supplement was added on 2026-11-28 after that file. Not externally peer-reviewed. The terminal formula for every N remains open. The earlier T6 page stays. The proof table stays OPEN. https://play.civilisationfield.com/gathering/proof-table-008/t6-dossier",

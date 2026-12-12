@@ -38,6 +38,15 @@ function ReviewPage() {
         </p>
         <p className="mt-6 text-sm text-muted">PT-008 · Time Forge · v1.0</p>
         <h1 className="mt-2 font-display text-4xl tracking-tight text-fg">{REVIEW_TITLE}</h1>
+        <p className="mt-3 text-sm">
+          <a
+            href="https://doi.org/10.5281/zenodo.24935120"
+            className="text-fg underline decoration-1 underline-offset-4"
+            rel="noreferrer"
+          >
+            Preprint · Time Forge: Certifiable Time Selection for Six and Seven Lonely Runners · DOI 10.5281/zenodo.24935120
+          </a>
+        </p>
         <p className="mt-4 text-sm text-muted">STATUS: {REVIEW_STATUS}</p>
         <p className="mt-1 text-sm text-muted">CREDIT: {REVIEW_CREDIT}</p>
         <p className="mt-1 text-sm text-muted">REVIEW_NATURE: {REVIEW_NATURE}</p>

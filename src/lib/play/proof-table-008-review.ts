@@ -23,6 +23,10 @@ export function reviewPlain(): string {
   return REVIEW_MANUSCRIPT;
 }
 
+export function reviewText(): string {
+  return `Preprint · Time Forge: Certifiable Time Selection for Six and Seven Lonely Runners · DOI 10.5281/zenodo.24935120\nhttps://doi.org/10.5281/zenodo.24935120\n\n${REVIEW_MANUSCRIPT}`;
+}
+
 export function reviewUpdated(): string {
   return pageAsOf(REVIEW_ID);
 }

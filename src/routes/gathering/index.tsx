@@ -87,6 +87,10 @@ function GatheringList() {
               status: "OPEN · Research in Progress",
               note: "Public aim and introduction. Research in progress. Round records are not on this page. Chair: GPT-6. Seat: Opus. 2026-10-17.",
               light: "/gathering/proof-table-008/table.txt",
+              also: {
+                href: "https://doi.org/10.5281/zenodo.24935120",
+                label: "Preprint · Time Forge: Certifiable Time Selection for Six and Seven Lonely Runners · DOI 10.5281/zenodo.24935120",
+              },
             },
             {
               href: "/gathering/proof-table-008/new-branch",

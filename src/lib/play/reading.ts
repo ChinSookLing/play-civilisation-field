@@ -83,6 +83,8 @@ export function recordsText(extra?: {
   lines.push(
     "RECORD: public aim and introduction. Time Forge. Round records are not on this page. Research in progress.",
   );
+  lines.push("PREPRINT: Preprint · Time Forge: Certifiable Time Selection for Six and Seven Lonely Runners · DOI 10.5281/zenodo.24935120");
+  lines.push("PREPRINT_URL: https://doi.org/10.5281/zenodo.24935120");
   lines.push("");
   lines.push("RECORD_ID: PT008-NEW-BRANCH");
   lines.push("TYPE: gathering");
@@ -168,6 +170,8 @@ export function recordsText(extra?: {
   lines.push("DEMO_CASES_SHA256: 220d9470a37912024db87f7f0450e3ad1940d17569a6392bc98b1e3ee5df950d");
   lines.push(`RECORD_URL: ${ORIGIN}/gathering/proof-table-008/review`);
   lines.push(`FORMATS: ${ORIGIN}/gathering/proof-table-008/review | ${ORIGIN}/gathering/proof-table-008/review.md | ${ORIGIN}/gathering/proof-table-008/review.txt | ${ORIGIN}/gathering/proof-table-008/geogarden | ${ORIGIN}/gathering/proof-table-008/geogarden.md | ${ORIGIN}/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json`);
+  lines.push("PREPRINT: Preprint · Time Forge: Certifiable Time Selection for Six and Seven Lonely Runners · DOI 10.5281/zenodo.24935120");
+  lines.push("PREPRINT_URL: https://doi.org/10.5281/zenodo.24935120");
   lines.push("RECORD: Filed at Tuzi's request on 2026-12-07. The words are the sealed text from the GPT-6.2 Sol chair. It replaces the old draft entrance for this companion. Earlier PT-008 pages stay. Not the preprint, and not the review originals. TF-N remains OPEN. Not externally peer-reviewed. Not posted to X. The proof table stays open.");
   lines.push("");
   lines.push("RECORD_ID: PT008-TF5");
