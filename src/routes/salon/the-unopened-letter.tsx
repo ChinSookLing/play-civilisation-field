@@ -8,10 +8,13 @@ import {
   SALON_027_READING,
   SALON_027_REVIEW,
   SALON_027_SHA256,
+  SALON_027_SHA_NOTE,
   SALON_027_SLUG,
   SALON_027_STATUS,
   SALON_027_SUBTITLE,
   SALON_027_TITLE,
+  SALON_027_V10_SHA256,
+  SALON_027_VERSION,
   salon027ArticleHtml,
   salon027Updated,
 } from "@/lib/play/salon-027";
@@ -39,9 +42,17 @@ function Salon027Page() {
         <p className="mt-2 text-sm text-fg">SUBTITLE: {SALON_027_SUBTITLE}</p>
         <p className="mt-2 text-sm text-muted">{SALON_027_ENGLISH}</p>
         <p className="mt-4 text-sm text-muted">STATUS: {SALON_027_STATUS}</p>
+        <p className="mt-1 text-sm text-muted">VERSION: {SALON_027_VERSION}</p>
+        <p className="mt-1 text-sm">
+          <a href={`/salon/${SALON_027_SLUG}-v1.0.md`} className="text-fg underline decoration-1 underline-offset-4">
+            v1.0
+          </a>
+          <span className="text-muted"> · TEXT_SHA256: {SALON_027_V10_SHA256}</span>
+        </p>
         <p className="mt-1 text-sm text-muted">CREDIT: {SALON_027_CREDIT}</p>
         <p className="mt-1 text-sm text-muted">REVIEW_NATURE: {SALON_027_REVIEW}</p>
         <p className="mt-1 text-sm text-muted">TEXT_SHA256: {SALON_027_SHA256}</p>
+        <p className="mt-1 text-sm text-muted">{SALON_027_SHA_NOTE}</p>
         <p className="mt-1 text-sm text-muted">Not posted to X. The proof-table ledger is unchanged. R003a OPEN · TF OPEN.</p>
         <article
           className="mt-8 text-sm leading-relaxed [&_h1]:mt-2 [&_h1]:text-2xl [&_h2]:mt-8 [&_h2]:text-xl [&_blockquote]:my-3 [&_blockquote]:border-l [&_blockquote]:border-line [&_blockquote]:pl-3 [&_p]:mt-4 [&_li]:mt-1 [&_ul]:my-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:my-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:underline"

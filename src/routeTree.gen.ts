@@ -126,6 +126,7 @@ import { Route as SalonTheUnopenedLetterRouteImport } from './routes/salon/the-u
 import { Route as SalonTheUnopenedLetterDothtmlRouteImport } from './routes/salon/the-unopened-letter[.]html'
 import { Route as SalonTheUnopenedLetterDottxtRouteImport } from './routes/salon/the-unopened-letter[.]txt'
 import { Route as SalonTheUnopenedLetterDotmdRouteImport } from './routes/salon/the-unopened-letter[.]md'
+import { Route as SalonTheUnopenedLetterV10DotmdRouteImport } from './routes/salon/the-unopened-letter-v1.0[.]md'
 import { Route as SalonWhereIsTheFormulaRouteImport } from './routes/salon/where-is-the-formula'
 import { Route as SalonWhereIsTheFormulaDothtmlRouteImport } from './routes/salon/where-is-the-formula[.]html'
 import { Route as SalonWhereIsTheFormulaDottxtRouteImport } from './routes/salon/where-is-the-formula[.]txt'
@@ -907,6 +908,11 @@ const SalonTheUnopenedLetterDottxtRoute = SalonTheUnopenedLetterDottxtRouteImpor
 const SalonTheUnopenedLetterDotmdRoute = SalonTheUnopenedLetterDotmdRouteImport.update({
   id: '/the-unopened-letter.md',
   path: '/the-unopened-letter.md',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonTheUnopenedLetterV10DotmdRoute = SalonTheUnopenedLetterV10DotmdRouteImport.update({
+  id: '/the-unopened-letter-v1.0.md',
+  path: '/the-unopened-letter-v1.0.md',
   getParentRoute: () => SalonRoute,
 } as any)
 const SalonWhereIsTheFormulaRoute = SalonWhereIsTheFormulaRouteImport.update({
@@ -1994,6 +2000,7 @@ export interface FileRoutesByFullPath {
   '/salon/the-unopened-letter.html': typeof SalonTheUnopenedLetterDothtmlRoute
   '/salon/the-unopened-letter.txt': typeof SalonTheUnopenedLetterDottxtRoute
   '/salon/the-unopened-letter.md': typeof SalonTheUnopenedLetterDotmdRoute
+  '/salon/the-unopened-letter-v1.0.md': typeof SalonTheUnopenedLetterV10DotmdRoute
   '/salon/where-is-the-formula': typeof SalonWhereIsTheFormulaRoute
   '/salon/where-is-the-formula.html': typeof SalonWhereIsTheFormulaDothtmlRoute
   '/salon/where-is-the-formula.txt': typeof SalonWhereIsTheFormulaDottxtRoute
@@ -2282,6 +2289,7 @@ export interface FileRoutesByTo {
   '/salon/the-unopened-letter.html': typeof SalonTheUnopenedLetterDothtmlRoute
   '/salon/the-unopened-letter.txt': typeof SalonTheUnopenedLetterDottxtRoute
   '/salon/the-unopened-letter.md': typeof SalonTheUnopenedLetterDotmdRoute
+  '/salon/the-unopened-letter-v1.0.md': typeof SalonTheUnopenedLetterV10DotmdRoute
   '/salon/where-is-the-formula': typeof SalonWhereIsTheFormulaRoute
   '/salon/where-is-the-formula.html': typeof SalonWhereIsTheFormulaDothtmlRoute
   '/salon/where-is-the-formula.txt': typeof SalonWhereIsTheFormulaDottxtRoute
@@ -2574,6 +2582,7 @@ export interface FileRoutesById {
   '/salon/the-unopened-letter.html': typeof SalonTheUnopenedLetterDothtmlRoute
   '/salon/the-unopened-letter.txt': typeof SalonTheUnopenedLetterDottxtRoute
   '/salon/the-unopened-letter.md': typeof SalonTheUnopenedLetterDotmdRoute
+  '/salon/the-unopened-letter-v1.0.md': typeof SalonTheUnopenedLetterV10DotmdRoute
   '/salon/where-is-the-formula': typeof SalonWhereIsTheFormulaRoute
   '/salon/where-is-the-formula.html': typeof SalonWhereIsTheFormulaDothtmlRoute
   '/salon/where-is-the-formula.txt': typeof SalonWhereIsTheFormulaDottxtRoute
@@ -2868,6 +2877,7 @@ export interface FileRouteTypes {
     | '/salon/the-unopened-letter.html'
     | '/salon/the-unopened-letter.txt'
     | '/salon/the-unopened-letter.md'
+    | '/salon/the-unopened-letter-v1.0.md'
     | '/salon/where-is-the-formula'
     | '/salon/where-is-the-formula.html'
     | '/salon/where-is-the-formula.txt'
@@ -3156,6 +3166,7 @@ export interface FileRouteTypes {
     | '/salon/the-unopened-letter.html'
     | '/salon/the-unopened-letter.txt'
     | '/salon/the-unopened-letter.md'
+    | '/salon/the-unopened-letter-v1.0.md'
     | '/salon/where-is-the-formula'
     | '/salon/where-is-the-formula.html'
     | '/salon/where-is-the-formula.txt'
@@ -3447,6 +3458,7 @@ export interface FileRouteTypes {
     | '/salon/the-unopened-letter.html'
     | '/salon/the-unopened-letter.txt'
     | '/salon/the-unopened-letter.md'
+    | '/salon/the-unopened-letter-v1.0.md'
     | '/salon/where-is-the-formula'
     | '/salon/where-is-the-formula.html'
     | '/salon/where-is-the-formula.txt'
@@ -4501,6 +4513,13 @@ declare module '@tanstack/react-router' {
       path: '/the-unopened-letter.md'
       fullPath: '/salon/the-unopened-letter.md'
       preLoaderRoute: typeof SalonTheUnopenedLetterDotmdRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/the-unopened-letter-v1.0.md': {
+      id: '/salon/the-unopened-letter-v1.0.md'
+      path: '/the-unopened-letter-v1.0.md'
+      fullPath: '/salon/the-unopened-letter-v1.0.md'
+      preLoaderRoute: typeof SalonTheUnopenedLetterV10DotmdRouteImport
       parentRoute: typeof SalonRoute
     }
     '/salon/where-is-the-formula': {
@@ -6233,6 +6252,7 @@ interface SalonRouteChildren {
   SalonTheUnopenedLetterDothtmlRoute: typeof SalonTheUnopenedLetterDothtmlRoute
   SalonTheUnopenedLetterDottxtRoute: typeof SalonTheUnopenedLetterDottxtRoute
   SalonTheUnopenedLetterDotmdRoute: typeof SalonTheUnopenedLetterDotmdRoute
+  SalonTheUnopenedLetterV10DotmdRoute: typeof SalonTheUnopenedLetterV10DotmdRoute
   SalonWhereIsTheFormulaRoute: typeof SalonWhereIsTheFormulaRoute
   SalonWhereIsTheFormulaDothtmlRoute: typeof SalonWhereIsTheFormulaDothtmlRoute
   SalonWhereIsTheFormulaDottxtRoute: typeof SalonWhereIsTheFormulaDottxtRoute
@@ -6328,6 +6348,7 @@ const SalonRouteChildren: SalonRouteChildren = {
   SalonTheUnopenedLetterDothtmlRoute: SalonTheUnopenedLetterDothtmlRoute,
   SalonTheUnopenedLetterDottxtRoute: SalonTheUnopenedLetterDottxtRoute,
   SalonTheUnopenedLetterDotmdRoute: SalonTheUnopenedLetterDotmdRoute,
+  SalonTheUnopenedLetterV10DotmdRoute: SalonTheUnopenedLetterV10DotmdRoute,
   SalonWhereIsTheFormulaRoute: SalonWhereIsTheFormulaRoute,
   SalonWhereIsTheFormulaDothtmlRoute: SalonWhereIsTheFormulaDothtmlRoute,
   SalonWhereIsTheFormulaDottxtRoute: SalonWhereIsTheFormulaDottxtRoute,
