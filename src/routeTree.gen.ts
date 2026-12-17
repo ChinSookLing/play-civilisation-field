@@ -126,7 +126,7 @@ import { Route as SalonTheUnopenedLetterRouteImport } from './routes/salon/the-u
 import { Route as SalonTheUnopenedLetterDothtmlRouteImport } from './routes/salon/the-unopened-letter[.]html'
 import { Route as SalonTheUnopenedLetterDottxtRouteImport } from './routes/salon/the-unopened-letter[.]txt'
 import { Route as SalonTheUnopenedLetterDotmdRouteImport } from './routes/salon/the-unopened-letter[.]md'
-import { Route as SalonTheUnopenedLetterV10DotmdRouteImport } from './routes/salon/the-unopened-letter-v1.0[.]md'
+import { Route as SalonTheUnopenedLetterV10DotmdRouteImport } from './routes/salon/the-unopened-letter-v1[.]0[.]md'
 import { Route as SalonWhereIsTheFormulaRouteImport } from './routes/salon/where-is-the-formula'
 import { Route as SalonWhereIsTheFormulaDothtmlRouteImport } from './routes/salon/where-is-the-formula[.]html'
 import { Route as SalonWhereIsTheFormulaDottxtRouteImport } from './routes/salon/where-is-the-formula[.]txt'
