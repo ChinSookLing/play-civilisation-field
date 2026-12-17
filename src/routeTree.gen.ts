@@ -122,6 +122,10 @@ import { Route as SalonFiveRunnersFastestPairRouteImport } from './routes/salon/
 import { Route as SalonFiveRunnersFastestPairDothtmlRouteImport } from './routes/salon/five-runners-fastest-pair[.]html'
 import { Route as SalonFiveRunnersFastestPairDottxtRouteImport } from './routes/salon/five-runners-fastest-pair[.]txt'
 import { Route as SalonFiveRunnersFastestPairDotmdRouteImport } from './routes/salon/five-runners-fastest-pair[.]md'
+import { Route as SalonTheUnopenedLetterRouteImport } from './routes/salon/the-unopened-letter'
+import { Route as SalonTheUnopenedLetterDothtmlRouteImport } from './routes/salon/the-unopened-letter[.]html'
+import { Route as SalonTheUnopenedLetterDottxtRouteImport } from './routes/salon/the-unopened-letter[.]txt'
+import { Route as SalonTheUnopenedLetterDotmdRouteImport } from './routes/salon/the-unopened-letter[.]md'
 import { Route as SalonWhereIsTheFormulaRouteImport } from './routes/salon/where-is-the-formula'
 import { Route as SalonWhereIsTheFormulaDothtmlRouteImport } from './routes/salon/where-is-the-formula[.]html'
 import { Route as SalonWhereIsTheFormulaDottxtRouteImport } from './routes/salon/where-is-the-formula[.]txt'
@@ -883,6 +887,26 @@ const SalonFiveRunnersFastestPairDottxtRoute = SalonFiveRunnersFastestPairDottxt
 const SalonFiveRunnersFastestPairDotmdRoute = SalonFiveRunnersFastestPairDotmdRouteImport.update({
   id: '/five-runners-fastest-pair.md',
   path: '/five-runners-fastest-pair.md',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonTheUnopenedLetterRoute = SalonTheUnopenedLetterRouteImport.update({
+  id: '/the-unopened-letter',
+  path: '/the-unopened-letter',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonTheUnopenedLetterDothtmlRoute = SalonTheUnopenedLetterDothtmlRouteImport.update({
+  id: '/the-unopened-letter.html',
+  path: '/the-unopened-letter.html',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonTheUnopenedLetterDottxtRoute = SalonTheUnopenedLetterDottxtRouteImport.update({
+  id: '/the-unopened-letter.txt',
+  path: '/the-unopened-letter.txt',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonTheUnopenedLetterDotmdRoute = SalonTheUnopenedLetterDotmdRouteImport.update({
+  id: '/the-unopened-letter.md',
+  path: '/the-unopened-letter.md',
   getParentRoute: () => SalonRoute,
 } as any)
 const SalonWhereIsTheFormulaRoute = SalonWhereIsTheFormulaRouteImport.update({
@@ -1966,6 +1990,10 @@ export interface FileRoutesByFullPath {
   '/salon/five-runners-fastest-pair.html': typeof SalonFiveRunnersFastestPairDothtmlRoute
   '/salon/five-runners-fastest-pair.txt': typeof SalonFiveRunnersFastestPairDottxtRoute
   '/salon/five-runners-fastest-pair.md': typeof SalonFiveRunnersFastestPairDotmdRoute
+  '/salon/the-unopened-letter': typeof SalonTheUnopenedLetterRoute
+  '/salon/the-unopened-letter.html': typeof SalonTheUnopenedLetterDothtmlRoute
+  '/salon/the-unopened-letter.txt': typeof SalonTheUnopenedLetterDottxtRoute
+  '/salon/the-unopened-letter.md': typeof SalonTheUnopenedLetterDotmdRoute
   '/salon/where-is-the-formula': typeof SalonWhereIsTheFormulaRoute
   '/salon/where-is-the-formula.html': typeof SalonWhereIsTheFormulaDothtmlRoute
   '/salon/where-is-the-formula.txt': typeof SalonWhereIsTheFormulaDottxtRoute
@@ -2250,6 +2278,10 @@ export interface FileRoutesByTo {
   '/salon/five-runners-fastest-pair.html': typeof SalonFiveRunnersFastestPairDothtmlRoute
   '/salon/five-runners-fastest-pair.txt': typeof SalonFiveRunnersFastestPairDottxtRoute
   '/salon/five-runners-fastest-pair.md': typeof SalonFiveRunnersFastestPairDotmdRoute
+  '/salon/the-unopened-letter': typeof SalonTheUnopenedLetterRoute
+  '/salon/the-unopened-letter.html': typeof SalonTheUnopenedLetterDothtmlRoute
+  '/salon/the-unopened-letter.txt': typeof SalonTheUnopenedLetterDottxtRoute
+  '/salon/the-unopened-letter.md': typeof SalonTheUnopenedLetterDotmdRoute
   '/salon/where-is-the-formula': typeof SalonWhereIsTheFormulaRoute
   '/salon/where-is-the-formula.html': typeof SalonWhereIsTheFormulaDothtmlRoute
   '/salon/where-is-the-formula.txt': typeof SalonWhereIsTheFormulaDottxtRoute
@@ -2538,6 +2570,10 @@ export interface FileRoutesById {
   '/salon/five-runners-fastest-pair.html': typeof SalonFiveRunnersFastestPairDothtmlRoute
   '/salon/five-runners-fastest-pair.txt': typeof SalonFiveRunnersFastestPairDottxtRoute
   '/salon/five-runners-fastest-pair.md': typeof SalonFiveRunnersFastestPairDotmdRoute
+  '/salon/the-unopened-letter': typeof SalonTheUnopenedLetterRoute
+  '/salon/the-unopened-letter.html': typeof SalonTheUnopenedLetterDothtmlRoute
+  '/salon/the-unopened-letter.txt': typeof SalonTheUnopenedLetterDottxtRoute
+  '/salon/the-unopened-letter.md': typeof SalonTheUnopenedLetterDotmdRoute
   '/salon/where-is-the-formula': typeof SalonWhereIsTheFormulaRoute
   '/salon/where-is-the-formula.html': typeof SalonWhereIsTheFormulaDothtmlRoute
   '/salon/where-is-the-formula.txt': typeof SalonWhereIsTheFormulaDottxtRoute
@@ -2828,6 +2864,10 @@ export interface FileRouteTypes {
     | '/salon/five-runners-fastest-pair.html'
     | '/salon/five-runners-fastest-pair.txt'
     | '/salon/five-runners-fastest-pair.md'
+    | '/salon/the-unopened-letter'
+    | '/salon/the-unopened-letter.html'
+    | '/salon/the-unopened-letter.txt'
+    | '/salon/the-unopened-letter.md'
     | '/salon/where-is-the-formula'
     | '/salon/where-is-the-formula.html'
     | '/salon/where-is-the-formula.txt'
@@ -3112,6 +3152,10 @@ export interface FileRouteTypes {
     | '/salon/five-runners-fastest-pair.html'
     | '/salon/five-runners-fastest-pair.txt'
     | '/salon/five-runners-fastest-pair.md'
+    | '/salon/the-unopened-letter'
+    | '/salon/the-unopened-letter.html'
+    | '/salon/the-unopened-letter.txt'
+    | '/salon/the-unopened-letter.md'
     | '/salon/where-is-the-formula'
     | '/salon/where-is-the-formula.html'
     | '/salon/where-is-the-formula.txt'
@@ -3399,6 +3443,10 @@ export interface FileRouteTypes {
     | '/salon/five-runners-fastest-pair.html'
     | '/salon/five-runners-fastest-pair.txt'
     | '/salon/five-runners-fastest-pair.md'
+    | '/salon/the-unopened-letter'
+    | '/salon/the-unopened-letter.html'
+    | '/salon/the-unopened-letter.txt'
+    | '/salon/the-unopened-letter.md'
     | '/salon/where-is-the-formula'
     | '/salon/where-is-the-formula.html'
     | '/salon/where-is-the-formula.txt'
@@ -4425,6 +4473,34 @@ declare module '@tanstack/react-router' {
       path: '/five-runners-fastest-pair.md'
       fullPath: '/salon/five-runners-fastest-pair.md'
       preLoaderRoute: typeof SalonFiveRunnersFastestPairDotmdRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/the-unopened-letter': {
+      id: '/salon/the-unopened-letter'
+      path: '/the-unopened-letter'
+      fullPath: '/salon/the-unopened-letter'
+      preLoaderRoute: typeof SalonTheUnopenedLetterRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/the-unopened-letter.html': {
+      id: '/salon/the-unopened-letter.html'
+      path: '/the-unopened-letter.html'
+      fullPath: '/salon/the-unopened-letter.html'
+      preLoaderRoute: typeof SalonTheUnopenedLetterDothtmlRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/the-unopened-letter.txt': {
+      id: '/salon/the-unopened-letter.txt'
+      path: '/the-unopened-letter.txt'
+      fullPath: '/salon/the-unopened-letter.txt'
+      preLoaderRoute: typeof SalonTheUnopenedLetterDottxtRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/the-unopened-letter.md': {
+      id: '/salon/the-unopened-letter.md'
+      path: '/the-unopened-letter.md'
+      fullPath: '/salon/the-unopened-letter.md'
+      preLoaderRoute: typeof SalonTheUnopenedLetterDotmdRouteImport
       parentRoute: typeof SalonRoute
     }
     '/salon/where-is-the-formula': {
@@ -6153,6 +6229,10 @@ interface SalonRouteChildren {
   SalonFiveRunnersFastestPairDothtmlRoute: typeof SalonFiveRunnersFastestPairDothtmlRoute
   SalonFiveRunnersFastestPairDottxtRoute: typeof SalonFiveRunnersFastestPairDottxtRoute
   SalonFiveRunnersFastestPairDotmdRoute: typeof SalonFiveRunnersFastestPairDotmdRoute
+  SalonTheUnopenedLetterRoute: typeof SalonTheUnopenedLetterRoute
+  SalonTheUnopenedLetterDothtmlRoute: typeof SalonTheUnopenedLetterDothtmlRoute
+  SalonTheUnopenedLetterDottxtRoute: typeof SalonTheUnopenedLetterDottxtRoute
+  SalonTheUnopenedLetterDotmdRoute: typeof SalonTheUnopenedLetterDotmdRoute
   SalonWhereIsTheFormulaRoute: typeof SalonWhereIsTheFormulaRoute
   SalonWhereIsTheFormulaDothtmlRoute: typeof SalonWhereIsTheFormulaDothtmlRoute
   SalonWhereIsTheFormulaDottxtRoute: typeof SalonWhereIsTheFormulaDottxtRoute
@@ -6244,6 +6324,10 @@ const SalonRouteChildren: SalonRouteChildren = {
   SalonFiveRunnersFastestPairDothtmlRoute: SalonFiveRunnersFastestPairDothtmlRoute,
   SalonFiveRunnersFastestPairDottxtRoute: SalonFiveRunnersFastestPairDottxtRoute,
   SalonFiveRunnersFastestPairDotmdRoute: SalonFiveRunnersFastestPairDotmdRoute,
+  SalonTheUnopenedLetterRoute: SalonTheUnopenedLetterRoute,
+  SalonTheUnopenedLetterDothtmlRoute: SalonTheUnopenedLetterDothtmlRoute,
+  SalonTheUnopenedLetterDottxtRoute: SalonTheUnopenedLetterDottxtRoute,
+  SalonTheUnopenedLetterDotmdRoute: SalonTheUnopenedLetterDotmdRoute,
   SalonWhereIsTheFormulaRoute: SalonWhereIsTheFormulaRoute,
   SalonWhereIsTheFormulaDothtmlRoute: SalonWhereIsTheFormulaDothtmlRoute,
   SalonWhereIsTheFormulaDottxtRoute: SalonWhereIsTheFormulaDottxtRoute,
