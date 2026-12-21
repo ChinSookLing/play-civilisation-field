@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { textResponse } from "@/lib/play/json-response";
+import { NOINDEX, textResponse } from "@/lib/play/json-response";
 import { airlockV2PlayHtml, airlockV2Query } from "@/lib/play/psyche-002-v02-start.server";
 
 export const Route = createFileRoute("/psyche/002/v02/play")({
@@ -7,8 +7,8 @@ export const Route = createFileRoute("/psyche/002/v02/play")({
     handlers: {
       GET: ({ request }) => {
         const query = airlockV2Query(request);
-        if ("error" in query) return textResponse(query.error, "text/plain; charset=utf-8", 400);
-        return textResponse(airlockV2PlayHtml(query), "text/html; charset=utf-8");
+        if ("error" in query) return textResponse(query.error, "text/plain; charset=utf-8", 400, NOINDEX);
+        return textResponse(airlockV2PlayHtml(query), "text/html; charset=utf-8", 200, NOINDEX);
       },
     },
   },

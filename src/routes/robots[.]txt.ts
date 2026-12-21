@@ -5,6 +5,7 @@ const BODY = `User-agent: *
 Allow: /
 Disallow: /courier
 Disallow: /puck
+Disallow: /psyche/
 
 User-agent: ClaudeBot
 Disallow: /courier

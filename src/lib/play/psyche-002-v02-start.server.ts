@@ -11,7 +11,9 @@ export function airlockV2Query(request: Request): AirlockV2Query | { error: stri
   const asked = url.searchParams.get("seed");
   const seed = asked === null || asked === "" ? "S38" : asked;
   if (parseAirlockV2Seed(seed) === null) return { error: "Seed not accepted. Use S and digits, for example S38 or S0.\n" };
-  let moves = (url.searchParams.get("moves") ?? "").toUpperCase();
+  const rawMoves = url.searchParams.get("moves") ?? "";
+  if (rawMoves.length > 8) return { error: "NO MOVE: [moves]\n" };
+  let moves = rawMoves.toUpperCase();
   if (!MOVES.test(moves)) return { error: "NO MOVE: [moves]\n" };
   const pick = (url.searchParams.get("pick") ?? "").toUpperCase();
   if (pick) {
@@ -56,19 +58,20 @@ export function airlockV2StartHtml(query: AirlockV2Query): string {
   const lines = packet.endsWith("\n") ? packet.slice(0, -1).split("\n") : packet.split("\n");
   const body = lines.map((line) => `<p>${escapeHtml(line)}</p>`).join("\n");
   const q = querySuffix(query.seed, query.lang, query.moves);
+  const follow = query.moves ? ' rel="nofollow"' : "";
   const ended = packet.includes("Replay:") || packet.includes("回放碼：");
   const after = packet.includes(AIRLOCK_V2_END)
     ? `<hr>\n<p>The packet ends above.</p>\n${ended ? "<p>The week is over. The replay code is above.</p>\n" : "<p>Play's Type-C approach. One turn. No JavaScript.</p>\n<p>P = PASS. COMMENT goes on its own line.</p>\n"}`
     : `<p>No JavaScript. That letter was not offered.</p>\n`;
   return `<!DOCTYPE html>
 <html lang="${query.lang === "zh" ? "zh" : "en"}">
-<head><meta charset="utf-8"><title>Airlock v0.2 — start</title></head>
+<head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Airlock v0.2 — start</title></head>
 <body>
 <main><article>
 ${body}
 </article></main>
 ${after}<p>Next: /psyche/002/v02/start.txt?seed=${escapeHtml(query.seed)}&moves=A</p>
-<p><a href="/psyche/002/v02/start.txt${q}">Plain text (.txt)</a> · <a href="/psyche/002/v02/start.json${q}">JSON (.json)</a> · <a href="/psyche/002/v02/play${q}">Play</a></p>
+<p><a${follow} href="/psyche/002/v02/start.txt${q}">Plain text (.txt)</a> · <a${follow} href="/psyche/002/v02/start.json${q}">JSON (.json)</a> · <a${follow} href="/psyche/002/v02/play${q}">Play</a></p>
 ${siteFooterHtml(pageAsOf("PSYCHE-002-V02"))}</body></html>
 `;
 }
@@ -82,6 +85,7 @@ export function airlockV2Json(query: AirlockV2Query): { packet: string; seed: st
 export function airlockV2PlayHtml(query: AirlockV2Query): string {
   const turn = played(query);
   const q = querySuffix(query.seed, query.lang, turn.at);
+  const follow = turn.at ? ' rel="nofollow"' : "";
   const other = query.lang === "zh" ? "en" : "zh";
   const choices = turn.finished
     ? ""
@@ -92,10 +96,10 @@ export function airlockV2PlayHtml(query: AirlockV2Query): string {
   const rules = PSYCHE_V02_RULES.map((rule) => `<li>${escapeHtml(rule)}</li>`).join("");
   return `<!DOCTYPE html>
 <html lang="${query.lang === "zh" ? "zh" : "en"}">
-<head><meta charset="utf-8"><title>${escapeHtml(PSYCHE_V02_TITLE)}</title></head>
+<head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>${escapeHtml(PSYCHE_V02_TITLE)}</title></head>
 <body>
-<p>Play's Type-C approach. No JavaScript. <a href="/psyche/002/v02/start${q}">HTML</a> · <a href="/psyche/002/v02/start.txt${q}">.txt</a> · <a href="/psyche/002/v02/start.json${q}">.json</a>. P = PASS. COMMENT is its own line.</p>
-<p><a href="/psyche/002/v02">v0.2</a> · <a href="/psyche/002/v02/play${querySuffix(query.seed, other, turn.at)}">${query.lang === "zh" ? "English" : "繁中"}</a></p>
+<p>Play's Type-C approach. No JavaScript. <a${follow} href="/psyche/002/v02/start${q}">HTML</a> · <a${follow} href="/psyche/002/v02/start.txt${q}">.txt</a> · <a${follow} href="/psyche/002/v02/start.json${q}">.json</a>. P = PASS. COMMENT is its own line.</p>
+<p><a href="/psyche/002/v02">v0.2</a> · <a${follow} href="/psyche/002/v02/play${querySuffix(query.seed, other, turn.at)}">${query.lang === "zh" ? "English" : "繁中"}</a></p>
 <h1>${escapeHtml(PSYCHE_V02_TITLE)}</h1>
 <p>airlock-v0.2 · 開放. No score. No v0.2 wall rows yet.</p>
 <pre>${escapeHtml(turn.text)}</pre>

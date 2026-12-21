@@ -13,7 +13,9 @@ export function airlockStartQuery(request: Request): AirlockQuery | { error: str
   const asked = url.searchParams.get("seed");
   const seed = asked === null || asked === "" ? "S1" : asked;
   if (!SEED.test(seed) || parseAirlockSeed(seed) === null) return { error: "Seed not accepted. Use S and digits, for example S1.\n" };
-  let moves = (url.searchParams.get("moves") ?? "").toUpperCase();
+  const rawMoves = url.searchParams.get("moves") ?? "";
+  if (rawMoves.length > 8) return { error: "NO MOVE: [moves]\n" };
+  let moves = rawMoves.toUpperCase();
   if (!MOVES.test(moves)) return { error: "NO MOVE: [moves]\n" };
   const pick = (url.searchParams.get("pick") ?? "").toUpperCase();
   if (pick) {
@@ -104,6 +106,7 @@ export function airlockStartHtml(seed: string, lang: "en" | "zh", moves = "", co
   const lines = packet.endsWith("\n") ? packet.slice(0, -1).split("\n") : packet.split("\n");
   const body = lines.map((line) => `<p>${escapeHtml(line)}</p>`).join("\n");
   const q = querySuffix(seed, lang, moves);
+  const follow = moves ? ' rel="nofollow"' : "";
   const isPacket = packet.includes(AIRLOCK_END);
   const ended = packet.includes("Replay:") || packet.includes("回放碼：");
   const after = isPacket
@@ -114,6 +117,7 @@ export function airlockStartHtml(seed: string, lang: "en" | "zh", moves = "", co
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Airlock — start</title>
 </head>
 <body>
@@ -123,7 +127,7 @@ ${body}
 </article>
 </main>
 ${after}<p>Next: add &moves= to this path. P = PASS. Example: /psyche/002/start.txt?seed=${escapeHtml(seed)}&moves=A</p>
-<p><a href="/psyche/002/start.txt${q}">Plain text (.txt)</a> · <a href="/psyche/002/start.json${q}">JSON (.json)</a> · <a href="/psyche/002/play${q}">Play</a></p>
+<p><a${follow} href="/psyche/002/start.txt${q}">Plain text (.txt)</a> · <a${follow} href="/psyche/002/start.json${q}">JSON (.json)</a> · <a${follow} href="/psyche/002/play${q}">Play</a></p>
 ${siteFooterHtml(pageAsOf("PSYCHE-002"))}</body>
 </html>
 `;
@@ -132,6 +136,7 @@ ${siteFooterHtml(pageAsOf("PSYCHE-002"))}</body>
 export function airlockPlayHtml(query: AirlockQuery): string {
   const turn = walked(query);
   const q = querySuffix(query.seed, query.lang, turn.at);
+  const follow = turn.at ? ' rel="nofollow"' : "";
   const other = query.lang === "zh" ? "en" : "zh";
   const otherQ = querySuffix(query.seed, other, turn.at);
   const choices = turn.finished
@@ -154,6 +159,7 @@ ${[...turn.offered, "PASS"].map((letter) => `<button type="submit" name="pick" v
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>${escapeHtml(PSYCHE_002_TITLE)}</title>
 <style>
 body { margin: 2rem auto; max-width: 40rem; padding: 0 1rem; background: #0b0c0a; color: #f3ecdf; font: 17px/1.5 Georgia, serif; }
@@ -164,8 +170,8 @@ input { width: 100%; box-sizing: border-box; margin: .4rem 0 0; }
 </style>
 </head>
 <body>
-<p>Play's Type-C approach. No JavaScript required. Same turn: <a href="/psyche/002/start${q}">HTML</a> · <a href="/psyche/002/start.txt${q}">.txt</a> · <a href="/psyche/002/start.json${q}">.json</a>. Pattern: /psyche/002/start.txt?seed=S1&moves=A. P = PASS.</p>
-<p><a href="/psyche/002">002</a> · <a href="/psyche/002/play${otherQ}">${query.lang === "zh" ? "English" : "繁中"}</a></p>
+<p>Play's Type-C approach. No JavaScript required. Same turn: <a${follow} href="/psyche/002/start${q}">HTML</a> · <a${follow} href="/psyche/002/start.txt${q}">.txt</a> · <a${follow} href="/psyche/002/start.json${q}">.json</a>. Pattern: /psyche/002/start.txt?seed=S1&moves=A. P = PASS.</p>
+<p><a href="/psyche/002">002</a> · <a${follow} href="/psyche/002/play${otherQ}">${query.lang === "zh" ? "English" : "繁中"}</a></p>
 <h1>${escapeHtml(PSYCHE_002_TITLE)}</h1>
 <p>airlock-v0.1 · 開放. No score.</p>
 <pre>${escapeHtml(turn.text)}</pre>

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { textResponse } from "@/lib/play/json-response";
+import { NOINDEX, textResponse } from "@/lib/play/json-response";
 import { PSYCHE_002_RULES, PSYCHE_002_TITLE } from "@/lib/play/psyche-002";
 
 const TEXT = `${PSYCHE_002_TITLE}
@@ -19,7 +19,7 @@ ${PSYCHE_002_RULES.map((rule, index) => `${index + 1}. ${rule}`).join("\n")}
 export const Route = createFileRoute("/psyche/002/play.txt")({
   server: {
     handlers: {
-      GET: () => textResponse(TEXT, "text/plain; charset=utf-8"),
+      GET: () => textResponse(TEXT, "text/plain; charset=utf-8", 200, NOINDEX),
     },
   },
 });
