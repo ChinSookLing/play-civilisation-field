@@ -7,7 +7,8 @@ import { solve } from "./route.ts";
 import { chainPoints, verifyCertificate } from "./verify.ts";
 
 function py(args: string[]) {
-  const raw = execFileSync("python3", ["/tmp/route.py", ...args], { encoding: "utf8" });
+  const routePy = process.env.GEOGARDEN_ROUTE_PY ?? "/tmp/route.py";
+  const raw = execFileSync("python3", [routePy, ...args], { encoding: "utf8" });
   return JSON.parse(raw);
 }
 
@@ -112,6 +113,40 @@ if (rel.ok) {
 }
 const abs = readRunner("3", "5, 8, 1", true, "2");
 assert.equal(abs.ok, true);
-if (abs.ok) assert.deepEqual(abs.V.map(String), ["-3", "-7"]);
+if (abs.ok) {
+  assert.deepEqual(abs.V.map(String), ["-3", "-7"]);
+  assert.deepEqual(abs.rows, [1, 3]);
+}
+
+const wide = parseBodies([
+  { id: "A", phase: "0/1", speed: "0" },
+  { id: "B", phase: "0/1", speed: "0" },
+  { id: "C", phase: "0/1", speed: "1073741824" },
+]);
+if (typeof wide === "string") throw new Error(wide);
+const wideHit = alignBodies(wide);
+assert.equal(wideHit.status, "ALIGNED");
+if (wideHit.status === "ALIGNED") {
+  assert.equal(wideHit.t, "1/1073741824");
+  assert.equal(wideHit.phase, "0");
+}
+
+const plain = solve(4, [1n, 11n, 12n]);
+const terminal = solve(4, [1n, 11n, 12n], { terminalOnly: true });
+const snap = { N: 4, V: ["1", "11", "12"], mode: "default" as const };
+assert.equal(verifyCertificate(plain, snap).ok, true);
+const wrongMode = verifyCertificate(terminal, snap);
+assert.equal(wrongMode.ok, false);
+if (!wrongMode.ok) assert.equal(wrongMode.field, "mode");
+const missingMode = structuredClone(plain) as Record<string, unknown>;
+delete missingMode.mode;
+const noMode = verifyCertificate(missingMode, snap);
+assert.equal(noMode.ok, false);
+if (!noMode.ok) assert.equal(noMode.field, "mode");
+const forgedStage = structuredClone(plain) as Record<string, unknown>;
+forgedStage.stage = "R9";
+const badStage = verifyCertificate(forgedStage, snap);
+assert.equal(badStage.ok, false);
+if (!badStage.ok) assert.equal(badStage.field, "stage");
 
 console.log("geogarden checks ok");

@@ -13,7 +13,16 @@ export function phaseAt(b: Body, t: Q): Q {
   return mod1(add(b.phase, mul(q(b.speed), t)));
 }
 
-export function alignBodies(bodies: Body[]): AlignResult {
+function divDiff(num: Q, diff: bigint): Q {
+  return q(num.n, num.d * diff);
+}
+
+/**
+ * Walk meeting times of the closest speed pair from earliest to latest.
+ * Each candidate is checked as it is generated. A cancel hook returns INCOMPLETE,
+ * which is not a "no alignment" answer.
+ */
+export function alignBodies(bodies: Body[], hooks?: { cancelled?: () => boolean }): AlignResult {
   if (bodies.length < 2) return { status: "INCOMPLETE" };
   const ids = bodies.map((b) => b.id);
   if (new Set(ids).size !== ids.length) return { status: "INCOMPLETE" };
@@ -25,21 +34,21 @@ export function alignBodies(bodies: Body[]): AlignResult {
     }
     return { status: "NO_ALIGNMENT_IN_WINDOW" };
   }
-  let bi = 0;
-  let bj = 1;
-  let best = bodies[0].speed > bodies[1].speed ? bodies[0].speed - bodies[1].speed : bodies[1].speed - bodies[0].speed;
-  if (best === 0n) best = 1n << 30n;
+  let bi = -1;
+  let bj = -1;
+  let best: bigint | null = null;
   for (let i = 0; i < bodies.length; i++) {
     for (let j = i + 1; j < bodies.length; j++) {
       const d = bodies[i].speed - bodies[j].speed;
       const ad = d < 0n ? -d : d;
-      if (ad !== 0n && ad < best) {
+      if (ad !== 0n && (best === null || ad < best)) {
         best = ad;
         bi = i;
         bj = j;
       }
     }
   }
+  if (best === null || bi < 0 || bj < 0) return { status: "NO_ALIGNMENT_IN_WINDOW" };
   const i = bodies[bi];
   const j = bodies[bj];
   const diff = i.speed - j.speed;
@@ -53,27 +62,23 @@ export function alignBodies(bodies: Body[]): AlignResult {
   if (cmp(q(k0), lo) < 0) k0 += 1n;
   let k1 = hi.n / hi.d;
   if (hi.n % hi.d !== 0n && hi.n < 0n) k1 -= 1n;
-  const times: Q[] = [];
-  for (let k = k0; k <= k1; k++) {
+  const forward = diff > 0n;
+  let k = forward ? k0 : k1;
+  const end = forward ? k1 : k0;
+  const step = forward ? 1n : -1n;
+  let guard = 0;
+  while (forward ? k <= end : k >= end) {
+    if ((guard++ & 1023) === 0 && hooks?.cancelled?.()) return { status: "INCOMPLETE" };
     const t = divDiff(sub(q(k), delta), diff);
-    if (t.n > 0n && t.n <= t.d) times.push(t);
-  }
-  times.sort((a, b) => cmp(a, b));
-  const seen = new Set<string>();
-  for (const t of times) {
-    const id = `${t.n}/${t.d}`;
-    if (seen.has(id)) continue;
-    seen.add(id);
-    const p0 = phaseAt(bodies[0], t);
-    if (bodies.every((b) => eq(phaseAt(b, t), p0))) {
-      return { status: "ALIGNED", t: qtext(t), phase: qtext(p0), ids };
+    if (t.n > 0n && t.n <= t.d) {
+      const p0 = phaseAt(bodies[0], t);
+      if (bodies.every((b) => eq(phaseAt(b, t), p0))) {
+        return { status: "ALIGNED", t: qtext(t), phase: qtext(p0), ids };
+      }
     }
+    k += step;
   }
   return { status: "NO_ALIGNMENT_IN_WINDOW" };
-}
-
-function divDiff(num: Q, diff: bigint): Q {
-  return q(num.n, num.d * diff);
 }
 
 export function parseBodies(rows: { id: string; phase: string; speed: string }[]): Body[] | string {

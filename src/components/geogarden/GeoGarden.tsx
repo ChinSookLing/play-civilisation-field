@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import { Link } from "@tanstack/react-router";
 import { Check, Download, Minus, Pause, Play, Plus, RotateCcw, SkipForward, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -89,6 +89,7 @@ function Clock({
   const raf = useRef(0);
   const started = useRef(0);
   const origin = useRef(0);
+  const progress = useRef(0);
   const rateRef = useRef(rate);
   const placeRef = useRef(place);
   const timeRef = useRef(time);
@@ -99,84 +100,108 @@ function Clock({
   const targetKey = target ? `${target.n}/${target.d}` : "";
   useEffect(() => {
     cancelAnimationFrame(raf.current);
+    progress.current = 0;
+    origin.current = 0;
   }, [targetKey]);
 
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
+  function along(goal: Q, u: number): Q {
+    if (u <= 0) return ZERO;
+    if (u >= 1) return goal;
+    const scale = 1_000_000n;
+    const num = BigInt(Math.max(0, Math.min(999_999, Math.round(u * 1_000_000))));
+    return q(num * goal.n, scale * goal.d);
+  }
+
+  function fractionAlong(goal: Q, now: Q): number {
+    if (goal.n === 0n) return 1;
+    if (now.n === 0n) return 0;
+    const den = now.d * goal.n;
+    if (den === 0n) return 0;
+    const ratio = Number(now.n * goal.d) / Number(den);
+    if (!Number.isFinite(ratio)) return 0;
+    return Math.min(1, Math.max(0, ratio));
+  }
+
   function snap() {
     if (!target) return;
     cancelAnimationFrame(raf.current);
+    progress.current = 1;
+    origin.current = 1;
     setTime(target);
     setPlace("cert");
   }
 
   function tick(now: number) {
     if (!target) return;
-    const goal = safeUnit(target);
-    if (goal == null) {
+    const remain = 1 - origin.current;
+    const dur = (8000 / rateRef.current) * (remain <= 0 ? 1 : remain);
+    const u = origin.current + remain * ((now - started.current) / dur);
+    if (remain <= 0 || now - started.current >= dur || u >= 1) {
       snap();
       return;
     }
-    const span = goal - origin.current;
-    const dur = ((8000 / rateRef.current) * (goal === 0 ? 1 : span / goal));
-    const u = origin.current + span * ((now - started.current) / dur);
-    if (span <= 0 || now - started.current >= dur || u >= goal) {
-      snap();
-      return;
-    }
-    const stepped = Math.max(0, Math.min(999_999, Math.round(u * 1_000_000)));
-    setTime(q(BigInt(stepped), 1_000_000n));
+    progress.current = u;
+    setTime(along(target, u));
     raf.current = requestAnimationFrame(tick);
   }
 
   function go(fromZero: boolean) {
     if (!target) return;
-    if (reduce || target.n === 0n || safeUnit(target) == null) {
+    if (reduce || target.n === 0n) {
       snap();
       return;
     }
-    const goal = safeUnit(target)!;
-    const here = safeUnit(timeRef.current) ?? 0;
-    let startAt = fromZero || placeRef.current === "cert" || here >= goal ? 0 : here;
-    origin.current = startAt;
+    const here =
+      fromZero || placeRef.current === "cert" || placeRef.current === "start"
+        ? 0
+        : fractionAlong(target, timeRef.current);
+    origin.current = here >= 1 ? 0 : here;
+    progress.current = origin.current;
     started.current = performance.now();
     setPlace("playing");
-    if (startAt === 0) setTime(ZERO);
+    if (here === 0) setTime(ZERO);
     cancelAnimationFrame(raf.current);
     raf.current = requestAnimationFrame(tick);
   }
 
   function pause() {
     cancelAnimationFrame(raf.current);
-    if (placeRef.current === "playing") setPlace("paused");
+    if (placeRef.current === "playing") {
+      origin.current = progress.current;
+      setPlace("paused");
+    }
   }
 
   function drag(step: number) {
     if (!target) return;
     cancelAnimationFrame(raf.current);
-    const goal = safeUnit(target);
-    if (goal == null) {
-      setPlace("free");
+    const u = step / 100000;
+    progress.current = u;
+    origin.current = u;
+    if (step >= 100000) {
+      snap();
       return;
     }
-    const want = Math.round(goal * 100000);
-    if (step === want) {
-      setTime(target);
-      setPlace("cert");
-      return;
-    }
-    setTime(q(BigInt(step), 100000n));
-    setPlace("free");
+    setTime(along(target, u));
+    setPlace(step === 0 ? "start" : "free");
   }
 
-  const stepNow = (() => {
-    const u = safeUnit(time);
-    return u == null ? 0 : Math.round(u * 100000);
-  })();
-  const unsupported = target != null && safeUnit(target) == null;
+  function changeRate(next: Rate) {
+    rateRef.current = next;
+    if (placeRef.current === "playing" && target) {
+      origin.current = fractionAlong(target, timeRef.current);
+      started.current = performance.now();
+    }
+    setRate(next);
+  }
+
+  const stepNow = target ? Math.round(fractionAlong(target, time) * 100000) : 0;
+  const unsupported = false;
 
   return (
-    <div className="mt-4">
+    <div className="sticky top-0 z-10 mt-4 bg-bg pb-2">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-sm text-muted">目前時刻</p>
@@ -219,7 +244,7 @@ function Clock({
           </Button>
         )}
         {([0.25, 1, 4] as const).map((r) => (
-          <Button key={r} type="button" variant={rate === r ? "solid" : "ghost"} onClick={() => setRate(r)}>
+          <Button key={r} type="button" variant={rate === r ? "solid" : "ghost"} onClick={() => changeRate(r)}>
             {r}×
           </Button>
         ))}
@@ -259,6 +284,96 @@ function StageStrip({ cert }: { cert: Cert }) {
   );
 }
 
+function ChainAxis({ chain, n, active }: { chain: string[][]; n: number; active: number }) {
+  const pts = chainPoints(chain, n);
+  const nb = BigInt(n);
+  const xOf = (value: Q) => {
+    const u = safeUnit(value);
+    if (u == null) return null;
+    return 28 + Math.min(1, Math.max(0, u)) * 304;
+  };
+  const half = q(1n, 2n);
+  const final = pts[pts.length - 1];
+  const crossed = final != null && cmpQ(final, half) > 0;
+  const mirror = crossed && final ? q(final.d - final.n, final.d) : null;
+  return (
+    <div className="mt-3">
+      <svg viewBox="0 0 360 108" className="h-auto w-full" role="img" aria-label="正規化時間軸">
+        <line x1="28" y1="64" x2="332" y2="64" className="stroke-line-strong" strokeWidth="1.5" />
+        {[
+          [q(0n), "0"],
+          [half, "1/2"],
+          [q(1n), "1"],
+        ].map(([mark, label]) => {
+          const x = xOf(mark as Q);
+          if (x == null) return null;
+          return (
+            <g key={String(label)}>
+              <line x1={x} y1="58" x2={x} y2="70" className="stroke-fg" strokeWidth="1.5" />
+              <text x={x} y="88" textAnchor="middle" fontSize="12" className="fill-muted font-mono">
+                {label as string}
+              </text>
+            </g>
+          );
+        })}
+        {chain.map((pair, i) => {
+          const w = BigInt(pair[0]);
+          const k = BigInt(pair[1]);
+          const left = q(nb * k - 1n, nb * w);
+          const right = q(nb * k + 1n, nb * w);
+          const a = safeUnit(left);
+          const b = safeUnit(right);
+          if (a == null || b == null) return null;
+          const x1 = 28 + Math.min(1, Math.max(0, a)) * 304;
+          const x2 = 28 + Math.min(1, Math.max(0, b)) * 304;
+          const dir = x2 >= x1 ? 1 : -1;
+          const pad = Math.min(7, Math.abs(x2 - x1) / 3);
+          const on = i === active;
+          return (
+            <g key={`gap-${i}`}>
+              <line
+                x1={x1 + dir * pad}
+                y1="64"
+                x2={x2 - dir * pad}
+                y2="64"
+                className={on ? "stroke-accent" : "stroke-faint"}
+                strokeWidth={on ? 6 : 3}
+                strokeLinecap="butt"
+              />
+              {a >= 0 && a <= 1 && (
+                <circle cx={x1} cy="64" r="4.5" className="fill-bg stroke-fg" strokeWidth="1.5" />
+              )}
+              {b >= 0 && b <= 1 && (
+                <circle cx={x2} cy="64" r="4.5" className="fill-bg stroke-fg" strokeWidth="1.5" />
+              )}
+            </g>
+          );
+        })}
+        {pts.map((p, i) => {
+          const x = xOf(p);
+          if (x == null) return null;
+          const last = i === pts.length - 1;
+          return <circle key={`pt-${i}`} cx={x} cy="64" r={last && crossed ? 5.5 : 4} className={last && crossed ? "fill-accent" : "fill-fg"} />;
+        })}
+        {mirror && (
+          <g>
+            <circle cx={xOf(mirror) ?? 0} cy="28" r="4.5" className="fill-bg stroke-accent" strokeWidth="1.5" />
+            <text x={xOf(mirror) ?? 0} y="18" textAnchor="middle" fontSize="12" className="fill-accent font-mono">
+              鏡射
+            </text>
+          </g>
+        )}
+      </svg>
+      <p className="text-sm text-muted">開區間兩端空心，交接點實心。越過半圈的終點，鏡射回前半圈。</p>
+    </div>
+  );
+}
+
+function cmpQ(a: Q, b: Q) {
+  const d = a.n * b.d - b.n * a.d;
+  return d < 0n ? -1 : d > 0n ? 1 : 0;
+}
+
 function ChainList({
   chain,
   n,
@@ -273,13 +388,13 @@ function ChainList({
   caption?: string;
 }) {
   const pts = chainPoints(chain, n);
-  const chosen = chain[active];
   return (
     <div>
       <p className="font-mono text-sm text-fg">正規化時間 x：{pts.map((p) => qtext(p)).join(" → ")}</p>
+      <ChainAxis chain={chain} n={n} active={active} />
       <ol className="mt-3 grid gap-2">
         {chain.map((pair, i) => {
-          const on = chosen != null && pair[0] === chosen[0];
+          const on = i === active;
           return (
             <li key={`${i}-${pair[0]}-${pair[1]}`}>
               <button
@@ -311,8 +426,7 @@ function ControlBoard({ enabled }: { enabled: boolean }) {
   useEffect(() => {
     if (!enabled) return;
     const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (typingTarget(e.target)) return;
       if (e.code === "ArrowRight") {
         e.preventDefault();
         setBar((i) => Math.min(chain.length - 1, i + 1));
@@ -342,7 +456,7 @@ function ControlBoard({ enabled }: { enabled: boolean }) {
           n={4}
           active={bar}
           onPick={setBar}
-          caption="第四棒：11/28 < 5/12 < 13/28。速度 4 出現兩次，圈號各異，清單不按速度去重。"
+          caption="第四棒：11/28 < 5/12 < 13/28。當前棒次只按棒號標出；速度 4 出現兩次，不會一起亮。"
         />
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -369,31 +483,47 @@ function ControlBoard({ enabled }: { enabled: boolean }) {
   );
 }
 
-function seatsOf(n: number, speeds: bigint[], time: Q): Seat[] {
-  if (time.d === 0n) return [];
-  return atTime(n, speeds, time);
+function openWorker() {
+  return new Worker(new URL("../../lib/geogarden/solve.worker.ts", import.meta.url), { type: "module" });
 }
 
-function StarPanel({ active }: { active: boolean }) {
+function typingTarget(target: EventTarget | null) {
+  const el = target as HTMLElement | null;
+  const tag = el?.tagName;
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON" || el?.getAttribute("role") === "button";
+}
+
+function seatsOf(n: number, speeds: bigint[], time: Q, rows?: number[]): Seat[] {
+  if (time.d === 0n) return [];
+  return atTime(n, speeds, time, rows);
+}
+
+function StarPanel({
+  active,
+  suspendRef,
+}: {
+  active: boolean;
+  suspendRef: MutableRefObject<(() => void) | null>;
+}) {
   const reduce = useReduce();
   const [rows, setRows] = useState(STAR_EXAMPLE);
-  const [hit, setHit] = useState<AlignResult | { status: "BAD"; detail: string } | null>(null);
+  const [hit, setHit] = useState<AlignResult | { status: "BAD"; detail: string } | { status: "PENDING" } | null>(null);
   const [bodies, setBodies] = useState<Body[] | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [place, setPlace] = useState<Place>("start");
   const [time, setTime] = useState<Q>(ZERO);
   const [rate, setRate] = useState<Rate>(1);
   const req = useRef(0);
+  const worker = useRef<Worker | null>(null);
 
-  const target = useMemo(() => {
-    if (!hit) return null;
-    if (hit.status === "ALIGNED") return qstr(hit.t);
-    if (hit.status === "ALWAYS_ALIGNED") return ZERO;
-    return null;
-  }, [hit]);
+  function dropWorker() {
+    worker.current?.terminate();
+    worker.current = null;
+  }
 
   function clearHit() {
     req.current += 1;
+    dropWorker();
     setHit(null);
     setBodies(null);
     setPicked(null);
@@ -401,46 +531,94 @@ function StarPanel({ active }: { active: boolean }) {
     setTime(ZERO);
   }
 
+  const target = useMemo(() => {
+    if (!hit || hit.status === "PENDING" || hit.status === "BAD") return null;
+    if (hit.status === "ALIGNED") return qstr(hit.t);
+    if (hit.status === "ALWAYS_ALIGNED") return ZERO;
+    return null;
+  }, [hit]);
+
+  suspendRef.current = clearHit;
+
   function load(next: typeof STAR_EXAMPLE) {
     clearHit();
     setRows(next);
   }
 
   function forecast() {
-    const id = ++req.current;
     const parsed = parseBodies(rows);
     if (typeof parsed === "string") {
+      req.current += 1;
+      dropWorker();
       setHit({ status: "BAD", detail: parsed });
       setBodies(null);
+      setPlace("start");
+      setTime(ZERO);
       return;
     }
-    const aligned = alignBodies(parsed);
-    if (id !== req.current) return;
-    setBodies(parsed);
-    setHit(aligned);
+    const id = ++req.current;
+    dropWorker();
+    setHit({ status: "PENDING" });
+    setBodies(null);
     setPicked(null);
-    if (aligned.status === "ALWAYS_ALIGNED") {
-      setTime(ZERO);
-      setPlace("cert");
-    } else {
-      setTime(ZERO);
-      setPlace("start");
+    setPlace("start");
+    setTime(ZERO);
+    const finish = (aligned: AlignResult) => {
+      if (id !== req.current) return;
+      setBodies(parsed);
+      setHit(aligned);
+      if (aligned.status === "ALWAYS_ALIGNED") {
+        setTime(ZERO);
+        setPlace("cert");
+      }
+    };
+    try {
+      const w = openWorker();
+      worker.current = w;
+      w.onmessage = (ev: MessageEvent<{ requestId: number; align?: AlignResult; error?: string }>) => {
+        if (ev.data.requestId !== id) return;
+        if (!ev.data.align) {
+          setHit({ status: "BAD", detail: "尚未完成" });
+          return;
+        }
+        finish(ev.data.align);
+      };
+      w.onerror = () => {
+        if (id !== req.current) return;
+        setHit({ status: "BAD", detail: "尚未完成" });
+      };
+      w.postMessage({ kind: "align", requestId: id, rows });
+    } catch {
+      setTimeout(() => {
+        try {
+          finish(alignBodies(parsed, { cancelled: () => id !== req.current }));
+        } catch {
+          if (id === req.current) setHit({ status: "BAD", detail: "尚未完成" });
+        }
+      }, 0);
     }
   }
+
+  const previewBodies = useMemo(() => {
+    const parsed = parseBodies(rows);
+    return typeof parsed === "string" ? null : parsed;
+  }, [rows]);
+  const previewRef = useRef<Body[] | null>(null);
+  previewRef.current = previewBodies;
 
   useEffect(() => {
     if (!active) return;
     const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (typingTarget(e.target)) return;
       if (e.code === "Space") {
         e.preventDefault();
         document.getElementById("star-play")?.click();
       }
-      if (!bodies) return;
+      const shown = bodies ?? previewRef.current;
+      if (!shown) return;
       if (e.code === "ArrowDown" || e.code === "ArrowUp") {
         e.preventDefault();
-        const ids = bodies.map((b) => b.id);
+        const ids = shown.map((b) => b.id);
         const at = Math.max(0, ids.indexOf(picked ?? ids[0]));
         const dir = e.code === "ArrowDown" ? 1 : -1;
         setPicked(ids[(at + dir + ids.length) % ids.length]);
@@ -450,7 +628,8 @@ function StarPanel({ active }: { active: boolean }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [active, bodies, picked]);
 
-  const markers: Marker[] = (bodies ?? []).map((b) => ({
+  const shown = bodies ?? previewBodies;
+  const markers: Marker[] = (shown ?? []).map((b) => ({
     id: b.id,
     label: b.id,
     phase: phaseAt(b, time),
@@ -459,7 +638,7 @@ function StarPanel({ active }: { active: boolean }) {
   const showRay =
     place === "cert" && (hit?.status === "ALIGNED" || hit?.status === "ALWAYS_ALIGNED") && "phase" in (hit ?? {});
   const ray = showRay && hit && "phase" in hit ? safeUnit(qstr(hit.phase)) : null;
-  const chosen = bodies?.find((b) => b.id === picked);
+  const chosen = shown?.find((b) => b.id === picked);
 
   return (
     <div className={active ? "" : "hidden"}>
@@ -559,6 +738,11 @@ function StarPanel({ active }: { active: boolean }) {
             <Button type="button" variant="solid" onClick={forecast}>
               預告連珠
             </Button>
+            {hit?.status === "PENDING" && (
+              <Button type="button" onClick={clearHit}>
+                取消
+              </Button>
+            )}
             <Button type="button" onClick={() => load(STAR_EXAMPLE.map((r) => ({ ...r })))}>
               載入範例
             </Button>
@@ -576,6 +760,7 @@ function StarPanel({ active }: { active: boolean }) {
             </Button>
           </div>
           <div className="mt-4" aria-live="polite">
+            {hit?.status === "PENDING" && <p>計算中。可以取消。</p>}
             {hit?.status === "ALIGNED" && <p className="font-display text-3xl">下一次連珠在 {hit.t}</p>}
             {hit?.status === "ALWAYS_ALIGNED" && <p className="font-display text-3xl">一直連珠</p>}
             {hit?.status === "NO_ALIGNMENT_IN_WINDOW" && <p className="text-base">本時窗內沒有連珠</p>}
@@ -623,9 +808,15 @@ type RunState =
   | { kind: "cancelled" }
   | { kind: "bad"; field: string; detail: string }
   | { kind: "next"; detail: string }
-  | { kind: "held"; cert: Cert; verdict: Verdict; origin: "replay" | "file"; speeds: bigint[] };
+  | { kind: "held"; cert: Cert; verdict: Verdict; origin: "replay" | "file"; speeds: bigint[]; rows: number[] };
 
-function RunPanel({ active }: { active: boolean }) {
+function RunPanel({
+  active,
+  suspendRef,
+}: {
+  active: boolean;
+  suspendRef: MutableRefObject<(() => void) | null>;
+}) {
   const reduce = useReduce();
   const [nText, setNText] = useState("4");
   const [speeds, setSpeeds] = useState("1, 11, 12");
@@ -658,20 +849,20 @@ function RunPanel({ active }: { active: boolean }) {
     setChainAt(0);
   }
 
+  suspendRef.current = clearRun;
+
   const held = run.kind === "held" && run.verdict.ok && run.verdict.kind === "YES" ? run : null;
   const target = held?.cert.t ? qstr(held.cert.t) : null;
   const speedsNow = held?.speeds ?? [];
   const nNow = held?.cert.N ?? 0;
 
-  function accept(cert: Cert, origin: "replay" | "file", speedsIn: bigint[], snapshot: { N: number; V: string[] }) {
-    if (!cert?.checks || typeof cert.checks !== "object" || !Number.isSafeInteger(cert.N)) {
-      setRun({ kind: "bad", field: "checks", detail: "不是這版證書，或此裝置未支援" });
-      return;
-    }
-    if (!Object.values(cert.checks).every((n) => Number.isSafeInteger(n))) {
-      setRun({ kind: "bad", field: "checks", detail: "此裝置未支援" });
-      return;
-    }
+  function accept(
+    cert: Cert,
+    origin: "replay" | "file",
+    speedsIn: bigint[],
+    rowsIn: number[],
+    snapshot: { N: number; V: string[]; mode: string },
+  ) {
     const verdict = verifyCertificate(cert, { ...snapshot, domain: "OMEGA" });
     if (!verdict.ok) {
       setRun({ kind: "bad", field: verdict.field, detail: verdict.detail });
@@ -679,14 +870,8 @@ function RunPanel({ active }: { active: boolean }) {
       setTime(ZERO);
       return;
     }
-    if (cert.status === "YES") {
-      setRun({ kind: "held", cert, verdict, origin, speeds: speedsIn });
-      setPlace("start");
-      setTime(ZERO);
-      return;
-    }
-    if (cert.status === "NO") {
-      setRun({ kind: "held", cert, verdict, origin, speeds: speedsIn });
+    if (cert.status === "YES" || cert.status === "NO") {
+      setRun({ kind: "held", cert, verdict, origin, speeds: speedsIn, rows: rowsIn });
       setPlace("start");
       setTime(ZERO);
       return;
@@ -697,7 +882,7 @@ function RunPanel({ active }: { active: boolean }) {
   onMsg.current = (msg) => {
     if (msg.requestId !== req.current) return;
     if (!msg.cert) {
-      setRun({ kind: "bad", field: "status", detail: msg.error ?? "尚未完成" });
+      setRun({ kind: "bad", field: "status", detail: "尚未完成" });
       return;
     }
     const parsed = readRunner(nText, speeds, absolute, refLine);
@@ -705,7 +890,7 @@ function RunPanel({ active }: { active: boolean }) {
       setRun({ kind: "bad", field: parsed.field, detail: parsed.detail });
       return;
     }
-    accept(msg.cert, "replay", parsed.V, { N: parsed.n, V: parsed.V.map(String) });
+    accept(msg.cert, "replay", parsed.V, parsed.rows, { N: parsed.n, V: parsed.V.map(String), mode });
   };
 
   function compute() {
@@ -724,20 +909,21 @@ function RunPanel({ active }: { active: boolean }) {
     setPlace("start");
     setTime(ZERO);
     const opts: SolveOpts = { terminalOnly: mode === "terminal", mode: mode === "terminal" ? "terminal" : "default" };
-    const job = { requestId: id, n: parsed.n, V: parsed.V.map(String), opts };
+    const job = { kind: "solve" as const, requestId: id, n: parsed.n, V: parsed.V.map(String), opts };
     dropWorker();
     try {
-      const w = new Worker(new URL("../../lib/geogarden/solve.worker.ts", import.meta.url), { type: "module" });
+      const w = openWorker();
       worker.current = w;
       w.onmessage = (ev: MessageEvent<{ requestId: number; cert?: Cert; error?: string }>) => onMsg.current(ev.data);
+      w.onerror = () => onMsg.current({ requestId: id, error: "尚未完成" });
       w.postMessage(job);
     } catch {
       setTimeout(() => {
         try {
           const cert = solve(parsed.n, parsed.V, opts);
           onMsg.current({ requestId: id, cert });
-        } catch (e) {
-          onMsg.current({ requestId: id, error: e instanceof Error ? e.message : "尚未完成" });
+        } catch {
+          onMsg.current({ requestId: id, error: "尚未完成" });
         }
       }, 0);
     }
@@ -768,10 +954,18 @@ function RunPanel({ active }: { active: boolean }) {
           setRun({ kind: "bad", field: parsed.field, detail: "輸入不齊，尚未完成。匯入只核對目前這組快照。" });
           return;
         }
-        accept(data as unknown as Cert, "file", parsed.V, { N: parsed.n, V: parsed.V.map(String) });
+        accept(data as unknown as Cert, "file", parsed.V, parsed.rows, {
+          N: parsed.n,
+          V: parsed.V.map(String),
+          mode,
+        });
       } catch {
-        setRun({ kind: "bad", field: "status", detail: "讀不了這份檔案" });
+        setRun({ kind: "bad", field: "status", detail: "尚未完成" });
       }
+    };
+    reader.onerror = () => {
+      if (id !== req.current) return;
+      setRun({ kind: "bad", field: "status", detail: "尚未完成" });
     };
     reader.readAsText(file);
   }
@@ -781,8 +975,7 @@ function RunPanel({ active }: { active: boolean }) {
   useEffect(() => {
     if (!active) return;
     const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (typingTarget(e.target)) return;
       if (e.code === "Space") {
         e.preventDefault();
         document.getElementById("run-play")?.click();
@@ -790,7 +983,7 @@ function RunPanel({ active }: { active: boolean }) {
       if (!held) return;
       if (e.code === "ArrowDown" || e.code === "ArrowUp") {
         e.preventDefault();
-        const ids = held.speeds.map((_, i) => `r${i + 1}`);
+        const ids = held.rows.map((row) => `r${row}`);
         const at = Math.max(0, ids.indexOf(picked ?? ids[0]));
         const dir = e.code === "ArrowDown" ? 1 : -1;
         setPicked(ids[(at + dir + ids.length) % ids.length]);
@@ -801,7 +994,8 @@ function RunPanel({ active }: { active: boolean }) {
   }, [active, held, picked]);
 
   const dialTime = time;
-  const liveSeats = nNow >= 2 && speedsNow.length ? seatsOf(nNow, speedsNow, dialTime) : [];
+  const rowIds = held?.rows ?? [];
+  const liveSeats = nNow >= 2 && speedsNow.length ? seatsOf(nNow, speedsNow, dialTime, rowIds) : [];
   const certSeats: Seat[] =
     held?.cert.D3 && held.cert.D
       ? held.cert.D3.map((row, i) => {
@@ -809,7 +1003,7 @@ function RunPanel({ active }: { active: boolean }) {
           const r = BigInt(row[1]);
           const z = BigInt(row[2]);
           return {
-            index: i + 1,
+            index: held.rows[i] ?? i + 1,
             v: BigInt(row[0]),
             r,
             z,
@@ -852,7 +1046,11 @@ function RunPanel({ active }: { active: boolean }) {
             marks={marks}
             onPick={setPicked}
           />
-          <p className="text-center text-sm text-muted">參考者 0 固定在 12 點。淡色弧是兩側各不足 1/N 的危險區，空心刻度是邊界，邊界達標。</p>
+          <p className="text-center text-sm text-muted">
+            {nNow === 2
+              ? "兩人時，對面那一點是唯一的安全點，其餘整圈都在危險區。空心刻度標出那個點。"
+              : "參考者 0 固定在 12 點。淡色弧是兩側各不足 1/N 的危險區，空心刻度是邊界，邊界達標。"}
+          </p>
           {held?.cert.status === "YES" && (
             <Clock
               target={target}
@@ -1112,6 +1310,14 @@ function RunPanel({ active }: { active: boolean }) {
 
 export function GeoGarden() {
   const [tab, setTab] = useState<"star" | "run">("star");
+  const starSuspend = useRef<(() => void) | null>(null);
+  const runSuspend = useRef<(() => void) | null>(null);
+  function choose(next: "star" | "run") {
+    if (next === tab) return;
+    starSuspend.current?.();
+    runSuspend.current?.();
+    setTab(next);
+  }
   return (
     <main className="min-h-dvh bg-bg text-fg">
       <div className="mx-auto max-w-5xl px-4 py-8">
@@ -1119,10 +1325,10 @@ export function GeoGarden() {
         <h1 className="mt-2 font-display text-4xl">GeoGarden</h1>
         <p className="mt-3 max-w-2xl text-base text-muted">同一個時鐘，兩個問題。幾何示意，非天文預報。</p>
         <div className="mt-6 flex flex-wrap items-center gap-2">
-          <Button type="button" variant={tab === "star" ? "solid" : "ghost"} onClick={() => setTab("star")}>
+          <Button type="button" variant={tab === "star" ? "solid" : "ghost"} onClick={() => choose("star")}>
             星象
           </Button>
-          <Button type="button" variant={tab === "run" ? "solid" : "ghost"} onClick={() => setTab("run")}>
+          <Button type="button" variant={tab === "run" ? "solid" : "ghost"} onClick={() => choose("run")}>
             跑者
           </Button>
           <Link to="/" className="px-3 text-sm text-muted underline-offset-2 hover:text-fg hover:underline">
@@ -1130,8 +1336,8 @@ export function GeoGarden() {
           </Link>
         </div>
         <div className="mt-6">
-          <StarPanel active={tab === "star"} />
-          <RunPanel active={tab === "run"} />
+          <StarPanel active={tab === "star"} suspendRef={starSuspend} />
+          <RunPanel active={tab === "run"} suspendRef={runSuspend} />
         </div>
         <footer className="mt-10 border-t border-line pt-4 text-sm text-muted">
           <p>幾何示意，非天文預報。跑者頁給出可複核的整數證書，不宣布猜想成立。</p>

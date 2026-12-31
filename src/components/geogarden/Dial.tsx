@@ -63,8 +63,13 @@ export function Dial({
     groups.set(key, slot + 1);
     return { ...m, p, slot };
   });
+  const maxSlot = placed.reduce((m, item) => Math.max(m, item.slot), 0);
+  const outer = R - 28;
+  const inner = 42;
+  const step = maxSlot === 0 ? 0 : Math.min(14, (outer - inner) / maxSlot);
   const chosen = placed.find((m) => m.id === selected && Number.isFinite(m.p));
   const tickCount = ticks > 96 ? 0 : ticks;
+  const edge = (phase: number) => xy(phase, R);
 
   return (
     <svg viewBox="0 0 400 400" className="mx-auto h-auto w-full max-w-md" role="img" aria-label="圓圖">
@@ -79,7 +84,16 @@ export function Dial({
         />
       )}
       {danger === 0.5 && (
-        <circle cx={CX} cy={CY + R} r="5" className="fill-bg stroke-fg" strokeWidth="1.5" />
+        <>
+          <path
+            d={arc(0.52, 0.48, R)}
+            className="fill-none stroke-faint"
+            strokeWidth="18"
+            strokeLinecap="butt"
+            opacity="0.45"
+          />
+          <circle cx={edge(0.5).x} cy={edge(0.5).y} r="4.5" className="fill-bg stroke-fg" strokeWidth="1.5" />
+        </>
       )}
       {Array.from({ length: Math.max(tickCount, 0) }, (_, i) => {
         const p = tickCount <= 1 ? 0 : i / tickCount;
@@ -110,8 +124,8 @@ export function Dial({
       })}
       {danger != null && danger > 0 && danger < 0.5 && (
         <>
-          <circle {...xy(danger, R)} r="4.5" className="fill-bg stroke-fg" strokeWidth="1.5" />
-          <circle {...xy(1 - danger, R)} r="4.5" className="fill-bg stroke-fg" strokeWidth="1.5" />
+          <circle cx={edge(danger).x} cy={edge(danger).y} r="4.5" className="fill-bg stroke-fg" strokeWidth="1.5" />
+          <circle cx={edge(1 - danger).x} cy={edge(1 - danger).y} r="4.5" className="fill-bg stroke-fg" strokeWidth="1.5" />
         </>
       )}
       {ray != null && Number.isFinite(ray) && (
@@ -123,7 +137,7 @@ export function Dial({
       <circle cx={CX} cy={CY} r="3" className="fill-accent" />
       {placed.map((m) => {
         if (!Number.isFinite(m.p)) return null;
-        const at = xy(m.p, R - 28 - m.slot * 14);
+        const at = xy(m.p, outer - m.slot * step);
         const ring =
           m.id === selected ? "stroke-accent" : m.tone === "equal" ? "stroke-accent" : m.tone === "close" ? "stroke-faint" : "stroke-fg";
         return (

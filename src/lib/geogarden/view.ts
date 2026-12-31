@@ -11,13 +11,13 @@ export type Seat = {
   arc: Q;
 };
 
-export function atTime(n: number, speeds: readonly bigint[], t: Q): Seat[] {
+export function atTime(n: number, speeds: readonly bigint[], t: Q, rows?: readonly number[]): Seat[] {
   const nb = BigInt(n);
   return speeds.map((v, i) => {
     const r = mod(t.n * v, t.d);
     const z = r <= t.d - r ? r : t.d - r;
     return {
-      index: i + 1,
+      index: rows?.[i] ?? i + 1,
       v,
       r,
       z,
@@ -33,7 +33,7 @@ export function moved(phase: Q, speed: bigint, t: Q): Q {
 }
 
 export type Read =
-  | { ok: true; n: number; V: bigint[] }
+  | { ok: true; n: number; V: bigint[]; rows: number[] }
   | { ok: false; field: string; detail: string };
 
 function pieces(text: string): string[] {
@@ -71,6 +71,7 @@ export function readRunner(nText: string, speedText: string, absolute: boolean, 
     const refAt = Number(refLine) - 1;
     const ref = speeds[refAt];
     const V: bigint[] = [];
+    const rows: number[] = [];
     for (let i = 0; i < speeds.length; i++) {
       if (i === refAt) continue;
       const rel = speeds[i] - ref;
@@ -78,8 +79,9 @@ export function readRunner(nText: string, speedText: string, absolute: boolean, 
         return { ok: false, field: `V[${i}]`, detail: `第 ${i + 1} 行與參考者同速，相對速度為 0。拒收，沒有 NO。` };
       }
       V.push(rel);
+      rows.push(i + 1);
     }
-    return { ok: true, n, V };
+    return { ok: true, n, V, rows };
   }
   if (speeds.length === n) {
     return { ok: false, field: "V", detail: `正式域要 ${n - 1} 個相對速度，收到 ${n} 個。這不是 NO。` };
@@ -90,5 +92,5 @@ export function readRunner(nText: string, speedText: string, absolute: boolean, 
   for (let i = 0; i < speeds.length; i++) {
     if (speeds[i] === 0n) return { ok: false, field: `V[${i}]`, detail: `第 ${i + 1} 個速度是 0。拒收，沒有 NO。` };
   }
-  return { ok: true, n, V: speeds };
+  return { ok: true, n, V: speeds, rows: speeds.map((_, i) => i + 1) };
 }

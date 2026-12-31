@@ -13,6 +13,34 @@ function dec(x: unknown): bigint | null {
   return BigInt(x);
 }
 
+const STAGES = new Set(["R1", "R2", "R3", "R4", "R5", "C1", "C2", "C3", "C4", "C5", "C6", "G1"]);
+const MODE_STAGES: Record<string, string[]> = {
+  default: ["R1", "R2", "R3", "R4", "C1", "C2", "C3", "C4", "C5", "C6", "R5"],
+  early: ["R1", "R2", "C2", "R3", "R4", "C1", "C3", "C4", "C5", "C6", "R5"],
+  gates: ["G1", "C5", "C6", "R1", "R2", "R3", "R4", "C1", "C2", "C3", "C4", "R5"],
+  classic: ["R1", "R2", "R3", "R4", "R5"],
+  terminal: ["R5"],
+};
+
+function modeStages(mode: string): string[] | null {
+  if (MODE_STAGES[mode]) return MODE_STAGES[mode];
+  if (!mode.startsWith("audit/")) return null;
+  const parts = mode.slice("audit/".length).split(",").filter(Boolean);
+  if (!parts.length || parts.some((p) => !STAGES.has(p))) return null;
+  return parts;
+}
+
+function readChecks(checks: unknown): string | null {
+  if (checks == null || typeof checks !== "object" || Array.isArray(checks)) return "檢查次數格式不對";
+  const entries = Object.entries(checks);
+  if (entries.length === 0) return "檢查次數格式不對";
+  for (const [key, value] of entries) {
+    if (!STAGES.has(key)) return "檢查次數格式不對";
+    if (typeof value !== "number" || !Number.isInteger(value) || value < 0) return "檢查次數格式不對";
+    if (!Number.isSafeInteger(value)) return "此裝置未支援";
+  }
+  return null;
+}
 function fracText(n: bigint, d: bigint): string {
   const g = gcd(n, d);
   const N = n / g;
@@ -22,7 +50,7 @@ function fracText(n: bigint, d: bigint): string {
 
 export function verifyCertificate(
   cert: Record<string, unknown>,
-  snapshot?: { N: number; V: string[]; domain?: "OMEGA" | "CONTROL" },
+  snapshot?: { N: number; V: string[]; domain?: "OMEGA" | "CONTROL"; mode?: string },
 ): Verdict {
   const domain = cert.domain;
   if (domain !== "OMEGA" && domain !== "CONTROL") return { ok: false, field: "domain", detail: "域必須是 OMEGA 或 CONTROL" };
@@ -59,6 +87,25 @@ export function verifyCertificate(
     return { ok: false, field: "normalized", detail: "正規化列與速度不一致" };
   }
   if (cert.version !== "1.1-rc1") return { ok: false, field: "version", detail: "版本不是 1.1-rc1" };
+  if (typeof cert.mode !== "string" || modeStages(cert.mode) === null) {
+    return { ok: false, field: "mode", detail: "缺少或無法辨認的模式" };
+  }
+  if (snapshot?.mode && cert.mode !== snapshot.mode) {
+    return { ok: false, field: "mode", detail: "證書模式與本次頁面不一致" };
+  }
+  if (typeof cert.stage !== "string" || !STAGES.has(cert.stage)) {
+    return { ok: false, field: "stage", detail: "缺少或無法辨認的階段" };
+  }
+  const checksDetail = readChecks(cert.checks);
+  if (checksDetail) return { ok: false, field: "checks", detail: checksDetail };
+  const allowed = modeStages(cert.mode) ?? [];
+  const status = cert.status;
+  if (status !== "YES" && status !== "NO" && status !== "NEXT" && status !== "INCOMPLETE") {
+    return { ok: false, field: "status", detail: "無法辨認的狀態" };
+  }
+  if (status === "NO" || status === "YES") {
+    if (!allowed.includes(cert.stage)) return { ok: false, field: "stage", detail: "這個階段不屬於該模式" };
+  }
 
   if (cert.status === "YES") {
     const a = dec(cert.a);
