@@ -70,6 +70,26 @@ export function Dial({
   const chosen = placed.find((m) => m.id === selected && Number.isFinite(m.p));
   const tickCount = ticks > 96 ? 0 : ticks;
   const edge = (phase: number) => xy(phase, R);
+  const fans = new Map<string, { x: number; y: number; anchor: "start" | "end" }[]>();
+  for (const [key, count] of groups) {
+    if (count < 2) continue;
+    const sample = placed.find((item) => item.phase.n.toString() + "/" + item.phase.d.toString() === key);
+    if (!sample || !Number.isFinite(sample.p)) continue;
+    const base = xy(sample.p, R - 24);
+    const onLeft = base.x >= CX;
+    const colX = onLeft ? 28 : 372;
+    const gap = 16;
+    const block = (count - 1) * gap;
+    const top = Math.max(16, Math.min(384 - block, base.y - block / 2));
+    fans.set(
+      key,
+      Array.from({ length: count }, (_, i) => ({
+        x: colX,
+        y: top + i * gap,
+        anchor: onLeft ? "start" : "end",
+      })),
+    );
+  }
 
   return (
     <svg viewBox="0 0 400 400" className="mx-auto h-auto w-full max-w-md" role="img" aria-label="圓圖">
@@ -85,14 +105,8 @@ export function Dial({
       )}
       {danger === 0.5 && (
         <>
-          <path
-            d={arc(0.52, 0.48, R)}
-            className="fill-none stroke-faint"
-            strokeWidth="18"
-            strokeLinecap="butt"
-            opacity="0.45"
-          />
-          <circle cx={edge(0.5).x} cy={edge(0.5).y} r="4.5" className="fill-bg stroke-fg" strokeWidth="1.5" />
+          <circle cx={CX} cy={CY} r={R} className="fill-none stroke-faint" strokeWidth="18" opacity="0.45" />
+          <circle cx={edge(0.5).x} cy={edge(0.5).y} r="5" className="fill-bg stroke-fg" strokeWidth="1.5" />
         </>
       )}
       {Array.from({ length: Math.max(tickCount, 0) }, (_, i) => {
@@ -137,9 +151,25 @@ export function Dial({
       <circle cx={CX} cy={CY} r="3" className="fill-accent" />
       {placed.map((m) => {
         if (!Number.isFinite(m.p)) return null;
-        const at = xy(m.p, outer - m.slot * step);
+        const key = m.phase.n.toString() + "/" + m.phase.d.toString();
+        const fan = fans.get(key);
         const ring =
           m.id === selected ? "stroke-accent" : m.tone === "equal" ? "stroke-accent" : m.tone === "close" ? "stroke-faint" : "stroke-fg";
+        if (fan) {
+          const at = xy(m.p, Math.max(R - 34 - m.slot * 4, 96));
+          const label = fan[m.slot];
+          if (!label) return null;
+          return (
+            <g key={m.id} onClick={() => onPick(m.id)} className="cursor-pointer">
+              <line x1={at.x} y1={at.y} x2={label.x} y2={label.y - 4} className="stroke-faint" strokeWidth="1" />
+              <circle cx={at.x} cy={at.y} r="3.5" className={`fill-bg ${ring}`} strokeWidth={m.id === selected ? 2.5 : 1.5} />
+              <text x={label.x} y={label.y} textAnchor={label.anchor} fontSize="12" className="fill-fg font-mono">
+                {m.label}
+              </text>
+            </g>
+          );
+        }
+        const at = xy(m.p, outer - m.slot * step);
         return (
           <g key={m.id} onClick={() => onPick(m.id)} className="cursor-pointer">
             <circle cx={at.x} cy={at.y} r={m.tone === "equal" ? 11 : 9} className={`fill-bg ${ring}`} strokeWidth={m.id === selected ? 2.5 : 1.5} />

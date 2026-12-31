@@ -287,88 +287,113 @@ function StageStrip({ cert }: { cert: Cert }) {
 function ChainAxis({ chain, n, active }: { chain: string[][]; n: number; active: number }) {
   const pts = chainPoints(chain, n);
   const nb = BigInt(n);
-  const xOf = (value: Q) => {
-    const u = safeUnit(value);
-    if (u == null) return null;
-    return 28 + Math.min(1, Math.max(0, u)) * 304;
-  };
+  const X = (u: number) => 28 + Math.min(1, Math.max(0, u)) * 304;
+  const unit = (value: Q) => safeUnit(value);
+  const yOpen = 74;
+  const ySolid = 46;
   const half = q(1n, 2n);
   const final = pts[pts.length - 1];
   const crossed = final != null && cmpQ(final, half) > 0;
-  const mirror = crossed && final ? q(final.d - final.n, final.d) : null;
+  const bars = chain.map((pair, i) => {
+    const w = BigInt(pair[0]);
+    const k = BigInt(pair[1]);
+    return { i, a: unit(q(nb * k - 1n, nb * w)), b: unit(q(nb * k + 1n, nb * w)) };
+  });
+  const solids = pts.map((p, i) => ({ i, u: unit(p), last: i === pts.length - 1 }));
+
+  function firstHalf(a: number, b: number): [number, number] | null {
+    const lo = Math.max(0, Math.min(a, b));
+    const hi = Math.min(0.5, Math.max(a, b));
+    if (hi - lo < 0.004) return null;
+    return [lo, hi];
+  }
+
+  function segment(lo: number, hi: number, y: number, accent: boolean, dashed: boolean, key: string) {
+    const x1 = X(lo);
+    const x2 = X(hi);
+    const pad = Math.min(8, Math.max(0, (x2 - x1) / 3));
+    if (x2 - x1 <= pad * 2) return null;
+    return (
+      <line
+        key={key}
+        x1={x1 + pad}
+        y1={y}
+        x2={x2 - pad}
+        y2={y}
+        className={accent ? "stroke-accent" : dashed ? "stroke-accent" : "stroke-faint"}
+        strokeWidth={accent ? 6 : 3}
+        strokeLinecap="butt"
+        strokeDasharray={dashed ? "3 3" : undefined}
+        opacity={dashed ? 0.9 : 1}
+      />
+    );
+  }
+
   return (
     <div className="mt-3">
-      <svg viewBox="0 0 360 108" className="h-auto w-full" role="img" aria-label="正規化時間軸">
-        <line x1="28" y1="64" x2="332" y2="64" className="stroke-line-strong" strokeWidth="1.5" />
+      <svg viewBox="0 0 360 112" className="h-auto w-full" role="img" aria-label="正規化時間軸">
+        <line x1="28" y1={yOpen} x2="332" y2={yOpen} className="stroke-line-strong" strokeWidth="1.5" />
         {[
-          [q(0n), "0"],
-          [half, "1/2"],
-          [q(1n), "1"],
+          [0, "0"],
+          [0.5, "1/2"],
+          [1, "1"],
         ].map(([mark, label]) => {
-          const x = xOf(mark as Q);
-          if (x == null) return null;
+          const x = X(Number(mark));
           return (
             <g key={String(label)}>
-              <line x1={x} y1="58" x2={x} y2="70" className="stroke-fg" strokeWidth="1.5" />
-              <text x={x} y="88" textAnchor="middle" fontSize="12" className="fill-muted font-mono">
-                {label as string}
+              <line x1={x} y1={yOpen - 6} x2={x} y2={yOpen + 6} className="stroke-fg" strokeWidth="1.5" />
+              <text x={x} y="100" textAnchor="middle" fontSize="12" className="fill-muted font-mono">
+                {label}
               </text>
             </g>
           );
         })}
-        {chain.map((pair, i) => {
-          const w = BigInt(pair[0]);
-          const k = BigInt(pair[1]);
-          const left = q(nb * k - 1n, nb * w);
-          const right = q(nb * k + 1n, nb * w);
-          const a = safeUnit(left);
-          const b = safeUnit(right);
-          if (a == null || b == null) return null;
-          const x1 = 28 + Math.min(1, Math.max(0, a)) * 304;
-          const x2 = 28 + Math.min(1, Math.max(0, b)) * 304;
-          const dir = x2 >= x1 ? 1 : -1;
-          const pad = Math.min(7, Math.abs(x2 - x1) / 3);
-          const on = i === active;
+        <text x={X(0.75)} y="18" textAnchor="middle" fontSize="12" className="fill-accent font-mono">
+          鏡射
+        </text>
+        {bars.map((bar) => {
+          if (bar.a == null || bar.b == null) return null;
+          const on = bar.i === active;
+          const lo = Math.max(0, Math.min(bar.a, bar.b));
+          const hi = Math.min(1, Math.max(bar.a, bar.b));
+          const front = firstHalf(bar.a, bar.b);
+          const ends = [bar.a, bar.b].filter((end) => end >= 0 && end <= 1);
           return (
-            <g key={`gap-${i}`}>
-              <line
-                x1={x1 + dir * pad}
-                y1="64"
-                x2={x2 - dir * pad}
-                y2="64"
-                className={on ? "stroke-accent" : "stroke-faint"}
-                strokeWidth={on ? 6 : 3}
-                strokeLinecap="butt"
-              />
-              {a >= 0 && a <= 1 && (
-                <circle cx={x1} cy="64" r="4.5" className="fill-bg stroke-fg" strokeWidth="1.5" />
-              )}
-              {b >= 0 && b <= 1 && (
-                <circle cx={x2} cy="64" r="4.5" className="fill-bg stroke-fg" strokeWidth="1.5" />
+            <g key={`gap-${bar.i}`}>
+              {hi - lo >= 0.004 && segment(lo, hi, yOpen, on, false, `real-${bar.i}`)}
+              {front && segment(1 - front[1], 1 - front[0], yOpen, false, true, `mir-${bar.i}`)}
+              {ends.map((end, j) => (
+                <circle key={`h-${j}`} cx={X(end)} cy={yOpen} r="5" className="fill-bg stroke-fg" strokeWidth="1.5" />
+              ))}
+              {ends.map((end, j) =>
+                end <= 0.5 ? (
+                  <circle key={`mh-${j}`} cx={X(1 - end)} cy={yOpen} r="5" className="fill-bg stroke-accent" strokeWidth="1.5" />
+                ) : null,
               )}
             </g>
           );
         })}
-        {pts.map((p, i) => {
-          const x = xOf(p);
-          if (x == null) return null;
-          const last = i === pts.length - 1;
-          return <circle key={`pt-${i}`} cx={x} cy="64" r={last && crossed ? 5.5 : 4} className={last && crossed ? "fill-accent" : "fill-fg"} />;
+        {solids.map((pt) => {
+          if (pt.u == null) return null;
+          const x = X(pt.u);
+          return (
+            <g key={`pt-${pt.i}`}>
+              <line x1={x} y1={ySolid} x2={x} y2={yOpen - 8} className="stroke-faint" strokeWidth="1" />
+              <circle cx={x} cy={ySolid} r={pt.last && crossed ? 5.5 : 4.5} className={pt.last && crossed ? "fill-accent" : "fill-fg"} />
+              {pt.u <= 0.5 && (
+                <>
+                  <line x1={X(1 - pt.u)} y1={ySolid} x2={X(1 - pt.u)} y2={yOpen - 8} className="stroke-accent" strokeWidth="1" />
+                  <circle cx={X(1 - pt.u)} cy={ySolid} r="4.5" className="fill-bg stroke-accent" strokeWidth="1.5" />
+                </>
+              )}
+            </g>
+          );
         })}
-        {mirror && (
-          <g>
-            <circle cx={xOf(mirror) ?? 0} cy="28" r="4.5" className="fill-bg stroke-accent" strokeWidth="1.5" />
-            <text x={xOf(mirror) ?? 0} y="18" textAnchor="middle" fontSize="12" className="fill-accent font-mono">
-              鏡射
-            </text>
-          </g>
-        )}
       </svg>
-      <p className="text-sm text-muted">開區間兩端空心，交接點實心。越過半圈的終點，鏡射回前半圈。</p>
+      <p className="text-sm text-muted">下層是開區間，端點空心。上層是交接點，實心，不蓋住空心端點。前半圈整段鏡射到後半圈。</p>
     </div>
   );
 }
-
 function cmpQ(a: Q, b: Q) {
   const d = a.n * b.d - b.n * a.d;
   return d < 0n ? -1 : d > 0n ? 1 : 0;
@@ -525,6 +550,16 @@ function StarPanel({
     req.current += 1;
     dropWorker();
     setHit(null);
+    setBodies(null);
+    setPicked(null);
+    setPlace("start");
+    setTime(ZERO);
+  }
+
+  function cancelAlign() {
+    req.current += 1;
+    dropWorker();
+    setHit({ status: "INCOMPLETE" });
     setBodies(null);
     setPicked(null);
     setPlace("start");
@@ -739,7 +774,7 @@ function StarPanel({
               預告連珠
             </Button>
             {hit?.status === "PENDING" && (
-              <Button type="button" onClick={clearHit}>
+              <Button type="button" onClick={cancelAlign}>
                 取消
               </Button>
             )}
