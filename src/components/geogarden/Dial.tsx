@@ -194,7 +194,14 @@ export function Dial({
       })}
     </svg>
     {compact && (
-      <ul className="mx-auto mt-3 max-h-60 max-w-md overflow-x-hidden overflow-y-auto rounded-sm border border-line text-sm" aria-label="編號列表">
+      <ul
+        className={
+          placed.length <= 24
+            ? "mx-auto mt-3 mb-4 max-w-md rounded-sm border border-line px-1 pt-1 pb-3 text-sm"
+            : "mx-auto mt-3 mb-4 max-h-96 max-w-md overflow-x-hidden overflow-y-auto rounded-sm border border-line px-1 pt-1 pb-3 text-sm"
+        }
+        aria-label="編號列表"
+      >
         {placed.map((m) =>
           Number.isFinite(m.p) ? (
             <li key={m.id}>
