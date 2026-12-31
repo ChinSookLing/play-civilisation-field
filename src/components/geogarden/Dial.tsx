@@ -1,0 +1,141 @@
+import { unitFloat, type Q } from "@/lib/geogarden/rational";
+
+export type Marker = {
+  id: string;
+  phase: Q;
+  label: string;
+  tone: "pass" | "equal" | "close" | "star" | "ref";
+};
+
+const CX = 200;
+const CY = 200;
+const R = 148;
+
+function xy(phase: number, radius: number) {
+  const a = 2 * Math.PI * phase;
+  return { x: CX + radius * Math.sin(a), y: CY - radius * Math.cos(a) };
+}
+
+function arc(from: number, to: number, radius: number) {
+  const a = xy(from, radius);
+  const b = xy(((to % 1) + 1) % 1, radius);
+  let sweep = to - from;
+  while (sweep < 0) sweep += 1;
+  while (sweep >= 1) sweep -= 1;
+  const large = sweep > 0.5 ? 1 : 0;
+  return `M ${a.x} ${a.y} A ${radius} ${radius} 0 ${large} 1 ${b.x} ${b.y}`;
+}
+
+/** Short arc from a runner back to 0. Length is the position distance, not the time. */
+function minorToZero(p: number, radius: number) {
+  if (p <= 0 || p >= 1) return "";
+  if (p <= 0.5) return arc(0, p, radius);
+  return arc(p, 1, radius);
+}
+
+export function Dial({
+  markers,
+  ray,
+  danger,
+  selected,
+  ticks,
+  marks = [],
+  onPick,
+}: {
+  markers: Marker[];
+  ray: number | null;
+  danger: number | null;
+  selected: string | null;
+  ticks: number;
+  marks?: number[];
+  onPick: (id: string) => void;
+}) {
+  const groups = new Map<string, number>();
+  const placed = markers.map((m) => {
+    let p = 0;
+    try {
+      p = unitFloat(m.phase);
+    } catch {
+      p = Number.NaN;
+    }
+    const key = m.phase.n.toString() + "/" + m.phase.d.toString();
+    const slot = groups.get(key) ?? 0;
+    groups.set(key, slot + 1);
+    return { ...m, p, slot };
+  });
+  const chosen = placed.find((m) => m.id === selected && Number.isFinite(m.p));
+  const tickCount = ticks > 96 ? 0 : ticks;
+
+  return (
+    <svg viewBox="0 0 400 400" className="mx-auto h-auto w-full max-w-md" role="img" aria-label="圓圖">
+      <circle cx={CX} cy={CY} r={R} className="fill-surface stroke-line-strong" strokeWidth="1.5" />
+      {danger != null && danger > 0 && danger < 0.5 && (
+        <path
+          d={arc(1 - danger, danger, R)}
+          className="fill-none stroke-faint"
+          strokeWidth="18"
+          strokeLinecap="butt"
+          opacity="0.45"
+        />
+      )}
+      {danger === 0.5 && (
+        <circle cx={CX} cy={CY + R} r="5" className="fill-bg stroke-fg" strokeWidth="1.5" />
+      )}
+      {Array.from({ length: Math.max(tickCount, 0) }, (_, i) => {
+        const p = tickCount <= 1 ? 0 : i / tickCount;
+        const outer = xy(p, R);
+        const inner = xy(p, R - (i === 0 ? 16 : 8));
+        return (
+          <line
+            key={i}
+            x1={inner.x}
+            y1={inner.y}
+            x2={outer.x}
+            y2={outer.y}
+            className="stroke-line-strong"
+            strokeWidth={i === 0 ? 2 : 1}
+          />
+        );
+      })}
+      {tickCount === 0 &&
+        (() => {
+          const outer = xy(0, R);
+          const inner = xy(0, R - 16);
+          return <line x1={inner.x} y1={inner.y} x2={outer.x} y2={outer.y} className="stroke-line-strong" strokeWidth="2" />;
+        })()}
+      {marks.map((p, i) => {
+        const outer = xy(p, R);
+        const inner = xy(p, R - 14);
+        return <line key={`m${i}`} x1={inner.x} y1={inner.y} x2={outer.x} y2={outer.y} className="stroke-accent" strokeWidth="2" />;
+      })}
+      {danger != null && danger > 0 && danger < 0.5 && (
+        <>
+          <circle {...xy(danger, R)} r="4.5" className="fill-bg stroke-fg" strokeWidth="1.5" />
+          <circle {...xy(1 - danger, R)} r="4.5" className="fill-bg stroke-fg" strokeWidth="1.5" />
+        </>
+      )}
+      {ray != null && Number.isFinite(ray) && (
+        <line x1={CX} y1={CY} x2={xy(ray, R).x} y2={xy(ray, R).y} className="stroke-accent" strokeWidth="1.5" />
+      )}
+      {chosen && chosen.tone !== "ref" && chosen.tone !== "star" && (
+        <path d={minorToZero(chosen.p, R - 18)} className="fill-none stroke-accent" strokeWidth="3" />
+      )}
+      <circle cx={CX} cy={CY} r="3" className="fill-accent" />
+      {placed.map((m) => {
+        if (!Number.isFinite(m.p)) return null;
+        const at = xy(m.p, R - 28 - m.slot * 14);
+        const ring =
+          m.id === selected ? "stroke-accent" : m.tone === "equal" ? "stroke-accent" : m.tone === "close" ? "stroke-faint" : "stroke-fg";
+        return (
+          <g key={m.id} onClick={() => onPick(m.id)} className="cursor-pointer">
+            <circle cx={at.x} cy={at.y} r={m.tone === "equal" ? 11 : 9} className={`fill-bg ${ring}`} strokeWidth={m.id === selected ? 2.5 : 1.5} />
+            {m.tone === "equal" && <circle cx={at.x} cy={at.y} r="6" className="fill-none stroke-accent" strokeWidth="1.5" />}
+            <text x={at.x} y={at.y + 4} textAnchor="middle" fontSize="12" className="fill-fg font-mono">
+              {m.label}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}

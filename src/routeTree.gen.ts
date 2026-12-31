@@ -19,6 +19,7 @@ import { Route as GamesRouteImport } from './routes/games'
 import { Route as GamesDottxtRouteImport } from './routes/games[.]txt'
 import { Route as GatheringRouteImport } from './routes/gathering'
 import { Route as GatheringDottxtRouteImport } from './routes/gathering[.]txt'
+import { Route as GeogardenRouteImport } from './routes/geogarden'
 import { Route as HomeDottxtRouteImport } from './routes/home[.]txt'
 import { Route as LicenseRouteImport } from './routes/license'
 import { Route as LicenseDottxtRouteImport } from './routes/license[.]txt'
@@ -60,6 +61,9 @@ import { Route as NotesNoteIdRouteImport } from './routes/notes.$noteId'
 import { Route as NotesChar123noteIdChar125DottxtRouteImport } from './routes/notes.{$noteId}[.]txt'
 import { Route as SalonIndexRouteImport } from './routes/salon/index'
 import { Route as SalonSplatRouteImport } from './routes/salon/$'
+import { Route as SalonFifteenSpeedsRouteImport } from './routes/salon/fifteen-speeds'
+import { Route as SalonFifteenSpeedsDothtmlRouteImport } from './routes/salon/fifteen-speeds[.]html'
+import { Route as SalonFifteenSpeedsDottxtRouteImport } from './routes/salon/fifteen-speeds[.]txt'
 import { Route as SalonJevControlledProbe001RouteImport } from './routes/salon/jev-controlled-probe-001'
 import { Route as SalonJevControlledProbe001DothtmlRouteImport } from './routes/salon/jev-controlled-probe-001[.]html'
 import { Route as SalonJevControlledProbe001DottxtRouteImport } from './routes/salon/jev-controlled-probe-001[.]txt'
@@ -72,9 +76,6 @@ import { Route as SalonPlainWaterDottxtRouteImport } from './routes/salon/plain-
 import { Route as SalonProofTable003RelayRouteImport } from './routes/salon/proof-table-003-relay'
 import { Route as SalonProofTable003RelayDothtmlRouteImport } from './routes/salon/proof-table-003-relay[.]html'
 import { Route as SalonProofTable003RelayDottxtRouteImport } from './routes/salon/proof-table-003-relay[.]txt'
-import { Route as SalonFifteenSpeedsRouteImport } from './routes/salon/fifteen-speeds'
-import { Route as SalonFifteenSpeedsDothtmlRouteImport } from './routes/salon/fifteen-speeds[.]html'
-import { Route as SalonFifteenSpeedsDottxtRouteImport } from './routes/salon/fifteen-speeds[.]txt'
 import { Route as ApiGamesIndexRouteImport } from './routes/api/games/index'
 import { Route as ApiGamesGameIdRouteImport } from './routes/api/games/$gameId'
 import { Route as ApiGamesCurrentRouteImport } from './routes/api/games/current'
@@ -194,6 +195,11 @@ const GatheringRoute = GatheringRouteImport.update({
 const GatheringDottxtRoute = GatheringDottxtRouteImport.update({
   id: '/gathering.txt',
   path: '/gathering.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GeogardenRoute = GeogardenRouteImport.update({
+  id: '/geogarden',
+  path: '/geogarden',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HomeDottxtRoute = HomeDottxtRouteImport.update({
@@ -413,6 +419,23 @@ const SalonSplatRoute = SalonSplatRouteImport.update({
   path: '/$',
   getParentRoute: () => SalonRoute,
 } as any)
+const SalonFifteenSpeedsRoute = SalonFifteenSpeedsRouteImport.update({
+  id: '/fifteen-speeds',
+  path: '/fifteen-speeds',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonFifteenSpeedsDothtmlRoute =
+  SalonFifteenSpeedsDothtmlRouteImport.update({
+    id: '/fifteen-speeds.html',
+    path: '/fifteen-speeds.html',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonFifteenSpeedsDottxtRoute =
+  SalonFifteenSpeedsDottxtRouteImport.update({
+    id: '/fifteen-speeds.txt',
+    path: '/fifteen-speeds.txt',
+    getParentRoute: () => SalonRoute,
+  } as any)
 const SalonJevControlledProbe001Route =
   SalonJevControlledProbe001RouteImport.update({
     id: '/jev-controlled-probe-001',
@@ -478,22 +501,6 @@ const SalonProofTable003RelayDottxtRoute =
     path: '/proof-table-003-relay.txt',
     getParentRoute: () => SalonRoute,
   } as any)
-const SalonFifteenSpeedsRoute = SalonFifteenSpeedsRouteImport.update({
-  id: '/fifteen-speeds',
-  path: '/fifteen-speeds',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonFifteenSpeedsDothtmlRoute =
-  SalonFifteenSpeedsDothtmlRouteImport.update({
-    id: '/fifteen-speeds.html',
-    path: '/fifteen-speeds.html',
-    getParentRoute: () => SalonRoute,
-  } as any)
-const SalonFifteenSpeedsDottxtRoute = SalonFifteenSpeedsDottxtRouteImport.update({
-  id: '/fifteen-speeds.txt',
-  path: '/fifteen-speeds.txt',
-  getParentRoute: () => SalonRoute,
-} as any)
 const ApiGamesIndexRoute = ApiGamesIndexRouteImport.update({
   id: '/api/games/',
   path: '/api/games/',
@@ -912,6 +919,7 @@ export interface FileRoutesByFullPath {
   '/games.txt': typeof GamesDottxtRoute
   '/gathering': typeof GatheringRouteWithChildren
   '/gathering.txt': typeof GatheringDottxtRoute
+  '/geogarden': typeof GeogardenRoute
   '/home.txt': typeof HomeDottxtRoute
   '/license': typeof LicenseRoute
   '/license.txt': typeof LicenseDottxtRoute
@@ -951,6 +959,9 @@ export interface FileRoutesByFullPath {
   '/notes/$noteId': typeof NotesNoteIdRoute
   '/notes/{$noteId}.txt': typeof NotesChar123noteIdChar125DottxtRoute
   '/salon/$': typeof SalonSplatRoute
+  '/salon/fifteen-speeds': typeof SalonFifteenSpeedsRoute
+  '/salon/fifteen-speeds.html': typeof SalonFifteenSpeedsDothtmlRoute
+  '/salon/fifteen-speeds.txt': typeof SalonFifteenSpeedsDottxtRoute
   '/salon/jev-controlled-probe-001': typeof SalonJevControlledProbe001Route
   '/salon/jev-controlled-probe-001.html': typeof SalonJevControlledProbe001DothtmlRoute
   '/salon/jev-controlled-probe-001.txt': typeof SalonJevControlledProbe001DottxtRoute
@@ -963,9 +974,6 @@ export interface FileRoutesByFullPath {
   '/salon/proof-table-003-relay': typeof SalonProofTable003RelayRoute
   '/salon/proof-table-003-relay.html': typeof SalonProofTable003RelayDothtmlRoute
   '/salon/proof-table-003-relay.txt': typeof SalonProofTable003RelayDottxtRoute
-  '/salon/fifteen-speeds': typeof SalonFifteenSpeedsRoute
-  '/salon/fifteen-speeds.html': typeof SalonFifteenSpeedsDothtmlRoute
-  '/salon/fifteen-speeds.txt': typeof SalonFifteenSpeedsDottxtRoute
   '/gathering/': typeof GatheringIndexRoute
   '/salon/': typeof SalonIndexRoute
   '/api/games/$gameId': typeof ApiGamesGameIdRouteWithChildren
@@ -1049,6 +1057,7 @@ export interface FileRoutesByTo {
   '/games': typeof GamesRouteWithChildren
   '/games.txt': typeof GamesDottxtRoute
   '/gathering.txt': typeof GatheringDottxtRoute
+  '/geogarden': typeof GeogardenRoute
   '/home.txt': typeof HomeDottxtRoute
   '/license': typeof LicenseRoute
   '/license.txt': typeof LicenseDottxtRoute
@@ -1087,6 +1096,9 @@ export interface FileRoutesByTo {
   '/notes/$noteId': typeof NotesNoteIdRoute
   '/notes/{$noteId}.txt': typeof NotesChar123noteIdChar125DottxtRoute
   '/salon/$': typeof SalonSplatRoute
+  '/salon/fifteen-speeds': typeof SalonFifteenSpeedsRoute
+  '/salon/fifteen-speeds.html': typeof SalonFifteenSpeedsDothtmlRoute
+  '/salon/fifteen-speeds.txt': typeof SalonFifteenSpeedsDottxtRoute
   '/salon/jev-controlled-probe-001': typeof SalonJevControlledProbe001Route
   '/salon/jev-controlled-probe-001.html': typeof SalonJevControlledProbe001DothtmlRoute
   '/salon/jev-controlled-probe-001.txt': typeof SalonJevControlledProbe001DottxtRoute
@@ -1099,9 +1111,6 @@ export interface FileRoutesByTo {
   '/salon/proof-table-003-relay': typeof SalonProofTable003RelayRoute
   '/salon/proof-table-003-relay.html': typeof SalonProofTable003RelayDothtmlRoute
   '/salon/proof-table-003-relay.txt': typeof SalonProofTable003RelayDottxtRoute
-  '/salon/fifteen-speeds': typeof SalonFifteenSpeedsRoute
-  '/salon/fifteen-speeds.html': typeof SalonFifteenSpeedsDothtmlRoute
-  '/salon/fifteen-speeds.txt': typeof SalonFifteenSpeedsDottxtRoute
   '/gathering': typeof GatheringIndexRoute
   '/salon': typeof SalonIndexRoute
   '/api/games/$gameId': typeof ApiGamesGameIdRouteWithChildren
@@ -1187,6 +1196,7 @@ export interface FileRoutesById {
   '/games.txt': typeof GamesDottxtRoute
   '/gathering': typeof GatheringRouteWithChildren
   '/gathering.txt': typeof GatheringDottxtRoute
+  '/geogarden': typeof GeogardenRoute
   '/home.txt': typeof HomeDottxtRoute
   '/license': typeof LicenseRoute
   '/license.txt': typeof LicenseDottxtRoute
@@ -1226,6 +1236,9 @@ export interface FileRoutesById {
   '/notes/$noteId': typeof NotesNoteIdRoute
   '/notes/{$noteId}.txt': typeof NotesChar123noteIdChar125DottxtRoute
   '/salon/$': typeof SalonSplatRoute
+  '/salon/fifteen-speeds': typeof SalonFifteenSpeedsRoute
+  '/salon/fifteen-speeds.html': typeof SalonFifteenSpeedsDothtmlRoute
+  '/salon/fifteen-speeds.txt': typeof SalonFifteenSpeedsDottxtRoute
   '/salon/jev-controlled-probe-001': typeof SalonJevControlledProbe001Route
   '/salon/jev-controlled-probe-001.html': typeof SalonJevControlledProbe001DothtmlRoute
   '/salon/jev-controlled-probe-001.txt': typeof SalonJevControlledProbe001DottxtRoute
@@ -1238,9 +1251,6 @@ export interface FileRoutesById {
   '/salon/proof-table-003-relay': typeof SalonProofTable003RelayRoute
   '/salon/proof-table-003-relay.html': typeof SalonProofTable003RelayDothtmlRoute
   '/salon/proof-table-003-relay.txt': typeof SalonProofTable003RelayDottxtRoute
-  '/salon/fifteen-speeds': typeof SalonFifteenSpeedsRoute
-  '/salon/fifteen-speeds.html': typeof SalonFifteenSpeedsDothtmlRoute
-  '/salon/fifteen-speeds.txt': typeof SalonFifteenSpeedsDottxtRoute
   '/gathering/': typeof GatheringIndexRoute
   '/salon/': typeof SalonIndexRoute
   '/api/games/$gameId': typeof ApiGamesGameIdRouteWithChildren
@@ -1327,6 +1337,7 @@ export interface FileRouteTypes {
     | '/games.txt'
     | '/gathering'
     | '/gathering.txt'
+    | '/geogarden'
     | '/home.txt'
     | '/license'
     | '/license.txt'
@@ -1366,6 +1377,9 @@ export interface FileRouteTypes {
     | '/notes/$noteId'
     | '/notes/{$noteId}.txt'
     | '/salon/$'
+    | '/salon/fifteen-speeds'
+    | '/salon/fifteen-speeds.html'
+    | '/salon/fifteen-speeds.txt'
     | '/salon/jev-controlled-probe-001'
     | '/salon/jev-controlled-probe-001.html'
     | '/salon/jev-controlled-probe-001.txt'
@@ -1378,9 +1392,6 @@ export interface FileRouteTypes {
     | '/salon/proof-table-003-relay'
     | '/salon/proof-table-003-relay.html'
     | '/salon/proof-table-003-relay.txt'
-    | '/salon/fifteen-speeds'
-    | '/salon/fifteen-speeds.html'
-    | '/salon/fifteen-speeds.txt'
     | '/gathering/'
     | '/salon/'
     | '/api/games/$gameId'
@@ -1464,6 +1475,7 @@ export interface FileRouteTypes {
     | '/games'
     | '/games.txt'
     | '/gathering.txt'
+    | '/geogarden'
     | '/home.txt'
     | '/license'
     | '/license.txt'
@@ -1502,6 +1514,9 @@ export interface FileRouteTypes {
     | '/notes/$noteId'
     | '/notes/{$noteId}.txt'
     | '/salon/$'
+    | '/salon/fifteen-speeds'
+    | '/salon/fifteen-speeds.html'
+    | '/salon/fifteen-speeds.txt'
     | '/salon/jev-controlled-probe-001'
     | '/salon/jev-controlled-probe-001.html'
     | '/salon/jev-controlled-probe-001.txt'
@@ -1514,9 +1529,6 @@ export interface FileRouteTypes {
     | '/salon/proof-table-003-relay'
     | '/salon/proof-table-003-relay.html'
     | '/salon/proof-table-003-relay.txt'
-    | '/salon/fifteen-speeds'
-    | '/salon/fifteen-speeds.html'
-    | '/salon/fifteen-speeds.txt'
     | '/gathering'
     | '/salon'
     | '/api/games/$gameId'
@@ -1601,6 +1613,7 @@ export interface FileRouteTypes {
     | '/games.txt'
     | '/gathering'
     | '/gathering.txt'
+    | '/geogarden'
     | '/home.txt'
     | '/license'
     | '/license.txt'
@@ -1640,6 +1653,9 @@ export interface FileRouteTypes {
     | '/notes/$noteId'
     | '/notes/{$noteId}.txt'
     | '/salon/$'
+    | '/salon/fifteen-speeds'
+    | '/salon/fifteen-speeds.html'
+    | '/salon/fifteen-speeds.txt'
     | '/salon/jev-controlled-probe-001'
     | '/salon/jev-controlled-probe-001.html'
     | '/salon/jev-controlled-probe-001.txt'
@@ -1652,9 +1668,6 @@ export interface FileRouteTypes {
     | '/salon/proof-table-003-relay'
     | '/salon/proof-table-003-relay.html'
     | '/salon/proof-table-003-relay.txt'
-    | '/salon/fifteen-speeds'
-    | '/salon/fifteen-speeds.html'
-    | '/salon/fifteen-speeds.txt'
     | '/gathering/'
     | '/salon/'
     | '/api/games/$gameId'
@@ -1740,6 +1753,7 @@ export interface RootRouteChildren {
   GamesDottxtRoute: typeof GamesDottxtRoute
   GatheringRoute: typeof GatheringRouteWithChildren
   GatheringDottxtRoute: typeof GatheringDottxtRoute
+  GeogardenRoute: typeof GeogardenRoute
   HomeDottxtRoute: typeof HomeDottxtRoute
   LicenseRoute: typeof LicenseRoute
   LicenseDottxtRoute: typeof LicenseDottxtRoute
@@ -1851,6 +1865,13 @@ declare module '@tanstack/react-router' {
       path: '/gathering.txt'
       fullPath: '/gathering.txt'
       preLoaderRoute: typeof GatheringDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/geogarden': {
+      id: '/geogarden'
+      path: '/geogarden'
+      fullPath: '/geogarden'
+      preLoaderRoute: typeof GeogardenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/home.txt': {
@@ -2140,6 +2161,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SalonSplatRouteImport
       parentRoute: typeof SalonRoute
     }
+    '/salon/fifteen-speeds': {
+      id: '/salon/fifteen-speeds'
+      path: '/fifteen-speeds'
+      fullPath: '/salon/fifteen-speeds'
+      preLoaderRoute: typeof SalonFifteenSpeedsRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/fifteen-speeds.html': {
+      id: '/salon/fifteen-speeds.html'
+      path: '/fifteen-speeds.html'
+      fullPath: '/salon/fifteen-speeds.html'
+      preLoaderRoute: typeof SalonFifteenSpeedsDothtmlRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/fifteen-speeds.txt': {
+      id: '/salon/fifteen-speeds.txt'
+      path: '/fifteen-speeds.txt'
+      fullPath: '/salon/fifteen-speeds.txt'
+      preLoaderRoute: typeof SalonFifteenSpeedsDottxtRouteImport
+      parentRoute: typeof SalonRoute
+    }
     '/salon/jev-controlled-probe-001': {
       id: '/salon/jev-controlled-probe-001'
       path: '/jev-controlled-probe-001'
@@ -2222,27 +2264,6 @@ declare module '@tanstack/react-router' {
       path: '/proof-table-003-relay.txt'
       fullPath: '/salon/proof-table-003-relay.txt'
       preLoaderRoute: typeof SalonProofTable003RelayDottxtRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/fifteen-speeds': {
-      id: '/salon/fifteen-speeds'
-      path: '/fifteen-speeds'
-      fullPath: '/salon/fifteen-speeds'
-      preLoaderRoute: typeof SalonFifteenSpeedsRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/fifteen-speeds.html': {
-      id: '/salon/fifteen-speeds.html'
-      path: '/fifteen-speeds.html'
-      fullPath: '/salon/fifteen-speeds.html'
-      preLoaderRoute: typeof SalonFifteenSpeedsDothtmlRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/fifteen-speeds.txt': {
-      id: '/salon/fifteen-speeds.txt'
-      path: '/fifteen-speeds.txt'
-      fullPath: '/salon/fifteen-speeds.txt'
-      preLoaderRoute: typeof SalonFifteenSpeedsDottxtRouteImport
       parentRoute: typeof SalonRoute
     }
     '/api/games/': {
@@ -2912,6 +2933,9 @@ const GatheringRouteWithChildren = GatheringRoute._addFileChildren(
 
 interface SalonRouteChildren {
   SalonSplatRoute: typeof SalonSplatRoute
+  SalonFifteenSpeedsRoute: typeof SalonFifteenSpeedsRoute
+  SalonFifteenSpeedsDothtmlRoute: typeof SalonFifteenSpeedsDothtmlRoute
+  SalonFifteenSpeedsDottxtRoute: typeof SalonFifteenSpeedsDottxtRoute
   SalonJevControlledProbe001Route: typeof SalonJevControlledProbe001Route
   SalonJevControlledProbe001DothtmlRoute: typeof SalonJevControlledProbe001DothtmlRoute
   SalonJevControlledProbe001DottxtRoute: typeof SalonJevControlledProbe001DottxtRoute
@@ -2924,14 +2948,14 @@ interface SalonRouteChildren {
   SalonProofTable003RelayRoute: typeof SalonProofTable003RelayRoute
   SalonProofTable003RelayDothtmlRoute: typeof SalonProofTable003RelayDothtmlRoute
   SalonProofTable003RelayDottxtRoute: typeof SalonProofTable003RelayDottxtRoute
-  SalonFifteenSpeedsRoute: typeof SalonFifteenSpeedsRoute
-  SalonFifteenSpeedsDothtmlRoute: typeof SalonFifteenSpeedsDothtmlRoute
-  SalonFifteenSpeedsDottxtRoute: typeof SalonFifteenSpeedsDottxtRoute
   SalonIndexRoute: typeof SalonIndexRoute
 }
 
 const SalonRouteChildren: SalonRouteChildren = {
   SalonSplatRoute: SalonSplatRoute,
+  SalonFifteenSpeedsRoute: SalonFifteenSpeedsRoute,
+  SalonFifteenSpeedsDothtmlRoute: SalonFifteenSpeedsDothtmlRoute,
+  SalonFifteenSpeedsDottxtRoute: SalonFifteenSpeedsDottxtRoute,
   SalonJevControlledProbe001Route: SalonJevControlledProbe001Route,
   SalonJevControlledProbe001DothtmlRoute:
     SalonJevControlledProbe001DothtmlRoute,
@@ -2945,9 +2969,6 @@ const SalonRouteChildren: SalonRouteChildren = {
   SalonProofTable003RelayRoute: SalonProofTable003RelayRoute,
   SalonProofTable003RelayDothtmlRoute: SalonProofTable003RelayDothtmlRoute,
   SalonProofTable003RelayDottxtRoute: SalonProofTable003RelayDottxtRoute,
-  SalonFifteenSpeedsRoute: SalonFifteenSpeedsRoute,
-  SalonFifteenSpeedsDothtmlRoute: SalonFifteenSpeedsDothtmlRoute,
-  SalonFifteenSpeedsDottxtRoute: SalonFifteenSpeedsDottxtRoute,
   SalonIndexRoute: SalonIndexRoute,
 }
 
@@ -2990,6 +3011,7 @@ const rootRouteChildren: RootRouteChildren = {
   GamesDottxtRoute: GamesDottxtRoute,
   GatheringRoute: GatheringRouteWithChildren,
   GatheringDottxtRoute: GatheringDottxtRoute,
+  GeogardenRoute: GeogardenRoute,
   HomeDottxtRoute: HomeDottxtRoute,
   LicenseRoute: LicenseRoute,
   LicenseDottxtRoute: LicenseDottxtRoute,
@@ -3033,12 +3055,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}
