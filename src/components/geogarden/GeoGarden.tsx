@@ -18,7 +18,7 @@ const REASON: Record<string, string> = {
   limit: "額度用盡，下傳",
   inapplicable: "不適用，下傳",
 };
-const FIELD = "mt-1 h-11 w-full rounded-sm border border-line bg-bg px-3 font-mono text-sm text-fg";
+const FIELD = "mt-1 h-11 w-full min-w-0 max-w-full rounded-sm border border-line bg-bg px-3 font-mono text-sm text-fg";
 
 type Place = "start" | "playing" | "paused" | "cert" | "free";
 type Rate = 0.25 | 1 | 4;
@@ -31,6 +31,22 @@ const STAR_EXAMPLE = [
 
 function reasonText(reason: unknown) {
   return typeof reason === "string" ? (REASON[reason] ?? "下傳") : "下傳";
+}
+
+function fieldLine(field: string, detail: string) {
+  if (!field || detail.startsWith(field)) return detail;
+  return `${field}：${detail}`;
+}
+
+function mergedSpeeds(V: readonly bigint[]): string | null {
+  const tally = new Map<string, number>();
+  for (const v of V) {
+    const key = (v < 0n ? -v : v).toString();
+    tally.set(key, (tally.get(key) ?? 0) + 1);
+  }
+  const repeated = [...tally.entries()].filter(([, n]) => n > 1);
+  if (repeated.length === 0) return null;
+  return `速度 ${repeated.map(([k, n]) => `${k} 出現 ${n} 次`).join("，")}。正規化時已合併成一項。圓圖和表仍按原來的每一行顯示。`;
 }
 
 function useReduce() {
@@ -270,7 +286,7 @@ function StageStrip({ cert }: { cert: Cert }) {
   const supported = Object.values(cert.checks).every((n) => Number.isSafeInteger(n));
   if (!supported) return <p>此裝置未支援</p>;
   return (
-    <ol className="mt-3 flex flex-wrap gap-2">
+    <ol className="mt-3 flex min-w-0 flex-wrap gap-2">
       {order.map((stage) => {
         const tried = Object.prototype.hasOwnProperty.call(cert.checks, stage);
         return (
@@ -676,9 +692,9 @@ function StarPanel({
   const chosen = shown?.find((b) => b.id === picked);
 
   return (
-    <div className={active ? "" : "hidden"}>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-        <section>
+    <div className={active ? "min-w-0" : "hidden"}>
+      <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+        <section className="min-w-0">
           <Dial markers={markers} ray={ray} danger={null} selected={picked} ticks={0} onPick={setPicked} />
           <p className="text-center text-sm text-muted">12 點為 0，順時針。射線只在停格連珠時畫出。</p>
           <Clock
@@ -700,8 +716,8 @@ function StarPanel({
             </p>
           )}
         </section>
-        <section>
-          <details open className="rounded-md border border-line bg-surface">
+        <section className="min-w-0">
+          <details open className="min-w-0 rounded-md border border-line bg-surface">
             <summary className="flex h-11 cursor-pointer items-center px-4 text-sm">輸入</summary>
             <div className="grid gap-3 px-4 pb-4">
               {rows.map((row, i) => (
@@ -769,7 +785,7 @@ function StarPanel({
               </div>
             </div>
           </details>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex w-full min-w-0 flex-wrap gap-2">
             <Button type="button" variant="solid" onClick={forecast}>
               預告連珠
             </Button>
@@ -781,16 +797,7 @@ function StarPanel({
             <Button type="button" onClick={() => load(STAR_EXAMPLE.map((r) => ({ ...r })))}>
               載入範例
             </Button>
-            <Button
-              type="button"
-              onClick={() =>
-                load([
-                  { id: "A", phase: "", speed: "" },
-                  { id: "B", phase: "", speed: "" },
-                  { id: "C", phase: "", speed: "" },
-                ])
-              }
-            >
+            <Button type="button" onClick={() => load(STAR_EXAMPLE.map((r) => ({ ...r })))}>
               重設
             </Button>
           </div>
@@ -1067,11 +1074,19 @@ function RunPanel({
   ];
 
   const snapshotOk = readRunner(nText, speeds, absolute, refLine);
+  const speedNote = run.kind === "held" ? mergedSpeeds(run.speeds) : null;
 
   return (
-    <div className={active ? "" : "hidden"}>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-        <section>
+    <div className={active ? "min-w-0" : "hidden"}>
+      <div className="mb-4 max-w-2xl text-sm text-muted">
+        <p>這一頁在找一個時刻。參考者停在 12 點，其餘每個人用短弧量過去，都要至少隔開整圈的 1/N。</p>
+        <p className="mt-2">預告後面的分數是時刻，不是門檻。N = 4 時若寫「預告 1/4」，是說在一圈的四分之一這個時刻，每個人都夠遠。門檻另寫成 1/N，剛好也是四分之一圈，兩件事數字相同，不是同一件事。</p>
+        <p className="mt-2">R1 到 R4 用速度組合提候選時刻。C1 到 C6 是前面沒過時補上的候選。R5 是最後一段，走到這裡仍沒有合格時刻，才寫 NO。</p>
+        <p className="mt-2">NO 只表示這一條路線沒找到。它是待複核的候選，不公告，也不代表猜想結束。</p>
+        <p className="mt-2">差額是短弧減去 1/N。正數通過，零是剛好達標，負數太近。</p>
+      </div>
+      <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+        <section className="min-w-0">
           <Dial
             markers={markers}
             ray={null}
@@ -1107,8 +1122,8 @@ function RunPanel({
             </p>
           )}
         </section>
-        <section>
-          <details open className="rounded-md border border-line bg-surface">
+        <section className="min-w-0">
+          <details open className="min-w-0 rounded-md border border-line bg-surface">
             <summary className="flex h-11 cursor-pointer items-center px-4 text-sm">輸入</summary>
             <div className="grid gap-3 px-4 pb-4">
               <label className="text-sm text-muted">
@@ -1151,7 +1166,7 @@ function RunPanel({
               <label className="text-sm text-muted">
                 {absolute ? "絕對速度，行數等於 N" : "相對速度，恰好 N−1 個，不要再填 0"}
                 <textarea
-                  className="mt-1 min-h-24 w-full rounded-sm border border-line bg-bg px-3 py-2 font-mono text-sm text-fg"
+                  className="mt-1 min-h-24 w-full min-w-0 max-w-full rounded-sm border border-line bg-bg px-3 py-2 font-mono text-sm text-fg"
                   value={speeds}
                   onChange={(e) => {
                     clearRun();
@@ -1176,7 +1191,7 @@ function RunPanel({
               <p className="text-sm text-muted">第一個通過的候選，未必是最早時刻。</p>
             </div>
           </details>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex w-full min-w-0 flex-wrap gap-2">
             <Button id="run-go" type="button" variant="solid" onClick={compute}>
               算出時刻
             </Button>
@@ -1255,22 +1270,22 @@ function RunPanel({
               />
             </label>
           </div>
+          <p className="mt-2 text-sm text-muted">匯出請求只保存這一組人數、速度和順序，方便用同一組輸入重算，裡面沒有答案。</p>
+          <p className="mt-1 text-sm text-muted">匯出證書保存這一輪算出的整數結果，給別人獨立複核。不是公告。</p>
           <div className="mt-4" aria-live="polite">
             {run.kind === "pending" && <p>計算中。舊畫面已停下。</p>}
             {run.kind === "cancelled" && <p>已取消。沒有 NO。</p>}
-            {run.kind === "bad" && (
-              <p>
-                {run.field}：{run.detail}
-              </p>
-            )}
+            {run.kind === "bad" && <p>{fieldLine(run.field, run.detail)}</p>}
             {run.kind === "next" && <p>{run.detail}</p>}
             {run.kind === "held" && run.verdict.ok && run.cert.status === "YES" && (
               <>
                 <p className="font-display text-3xl">預告 {run.cert.t}</p>
+                <p className="mt-1 text-sm text-muted">上面這個分數是時刻。門檻是整圈的 1/{run.cert.N}，寫在表上，不跟時刻混。</p>
                 <p className="mt-1 text-sm text-muted">
                   {run.cert.stage}　版本 {run.cert.version}　g = {run.cert.gcd}　U = {run.cert.normalized.join(", ")}　·{" "}
                   {run.origin === "file" ? "檔案所載" : "已重播"}
                 </p>
+                {speedNote && <p className="mt-2 text-sm text-fg">{speedNote}</p>}
                 <StageStrip cert={run.cert} />
               </>
             )}
@@ -1280,6 +1295,7 @@ function RunPanel({
                 <p className="mt-1 text-sm text-muted">
                   不自動公告。版本 {run.cert.version}。{run.origin === "file" ? "檔案所載" : "已重播"}
                 </p>
+                {speedNote && <p className="mt-2 text-sm text-fg">{speedNote}</p>}
                 <StageStrip cert={run.cert} />
                 <div className="mt-3">
                   <ChainList chain={run.cert.chain ?? []} n={run.cert.N} active={chainAt} onPick={setChainAt} />
@@ -1288,47 +1304,42 @@ function RunPanel({
             )}
           </div>
           {held && (
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-xl text-left text-sm">
-                <caption className="mb-2 text-left text-muted">
-                  {place === "cert" ? "證書停格，與圓圖同一組整數。" : previewing ? "目前時刻，不是證書停格。" : "證書上的差額。圓圖還在起點。"}
-                  門檻 1/{held.cert.N}。
-                </caption>
-                <thead>
-                  <tr className="text-muted">
-                    <th className="py-2 pr-2 font-medium">編號</th>
-                    <th className="py-2 pr-2 font-medium">速度</th>
-                    <th className="py-2 pr-2 font-medium">落點</th>
-                    <th className="py-2 pr-2 font-medium">短弧</th>
-                    <th className="py-2 pr-2 font-medium">門檻</th>
-                    <th className="py-2 pr-2 font-medium">差額</th>
-                    <th className="py-2 font-medium">結果</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {seats.map((s) => (
-                    <tr
-                      key={s.index}
-                      className={picked === `r${s.index}` ? "bg-raised" : undefined}
+            <div className="mt-4 min-w-0">
+              <p className="mb-2 text-sm text-muted">
+                {place === "cert" ? "證書停格，與圓圖同一組整數。" : previewing ? "目前時刻，不是證書停格。" : "證書上的差額。圓圖還在起點。"}
+                門檻 1/{held.cert.N}。差額是短弧減去這個門檻。
+              </p>
+              <ul className="grid min-w-0 gap-2">
+                {seats.map((s) => (
+                  <li key={s.index}>
+                    <button
+                      type="button"
+                      className={
+                        picked === `r${s.index}`
+                          ? "w-full min-w-0 rounded-sm border border-line-strong px-3 py-2 text-left text-sm"
+                          : "w-full min-w-0 rounded-sm border border-line px-3 py-2 text-left text-sm"
+                      }
                       onClick={() => setPicked(`r${s.index}`)}
                     >
-                      <td className="py-2 pr-2 font-mono">{s.index}</td>
-                      <td className="py-2 pr-2 font-mono">{s.v.toString()}</td>
-                      <td className="py-2 pr-2 font-mono">
-                        {s.r.toString()}/{denom.toString()}
-                      </td>
-                      <td className="py-2 pr-2 font-mono">
-                        {s.z.toString()}/{denom.toString()}
-                      </td>
-                      <td className="py-2 pr-2 font-mono">1/{held.cert.N}</td>
-                      <td className="py-2 pr-2 font-mono">{s.delta.toString()}</td>
-                      <td className="py-2">
-                        <Outcome delta={s.delta} />
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                      <span className="grid grid-cols-2 gap-x-3 gap-y-1 font-mono sm:grid-cols-3">
+                        <span className="break-all">編號 {s.index}</span>
+                        <span className="break-all">速度 {s.v.toString()}</span>
+                        <span className="break-all">
+                          落點 {s.r.toString()}/{denom.toString()}
+                        </span>
+                        <span className="break-all">
+                          短弧 {s.z.toString()}/{denom.toString()}
+                        </span>
+                        <span className="break-all">門檻 1/{held.cert.N}</span>
+                        <span className="break-all">差額 {s.delta.toString()}</span>
+                        <span className="col-span-2 sm:col-span-3">
+                          結果 <Outcome delta={s.delta} />
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
         </section>
@@ -1355,7 +1366,7 @@ export function GeoGarden() {
   }
   return (
     <main className="min-h-dvh bg-bg text-fg">
-      <div className="mx-auto max-w-5xl px-4 py-8">
+      <div className="mx-auto min-w-0 max-w-5xl overflow-x-clip px-4 py-8">
         <p className="text-xs tracking-widest text-muted uppercase">Civilisation Field</p>
         <h1 className="mt-2 font-display text-4xl">GeoGarden</h1>
         <p className="mt-3 max-w-2xl text-base text-muted">同一個時鐘，兩個問題。幾何示意，非天文預報。</p>

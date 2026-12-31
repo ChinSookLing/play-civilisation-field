@@ -70,29 +70,33 @@ export function Dial({
   const chosen = placed.find((m) => m.id === selected && Number.isFinite(m.p));
   const tickCount = ticks > 96 ? 0 : ticks;
   const edge = (phase: number) => xy(phase, R);
+  const compact = placed.length > 12;
   const fans = new Map<string, { x: number; y: number; anchor: "start" | "end" }[]>();
-  for (const [key, count] of groups) {
-    if (count < 2) continue;
-    const sample = placed.find((item) => item.phase.n.toString() + "/" + item.phase.d.toString() === key);
-    if (!sample || !Number.isFinite(sample.p)) continue;
-    const base = xy(sample.p, R - 24);
-    const onLeft = base.x >= CX;
-    const colX = onLeft ? 28 : 372;
-    const gap = 16;
-    const block = (count - 1) * gap;
-    const top = Math.max(16, Math.min(384 - block, base.y - block / 2));
-    fans.set(
-      key,
-      Array.from({ length: count }, (_, i) => ({
-        x: colX,
-        y: top + i * gap,
-        anchor: onLeft ? "start" : "end",
-      })),
-    );
+  if (!compact) {
+    for (const [key, count] of groups) {
+      if (count < 2) continue;
+      const sample = placed.find((item) => item.phase.n.toString() + "/" + item.phase.d.toString() === key);
+      if (!sample || !Number.isFinite(sample.p)) continue;
+      const base = xy(sample.p, R - 24);
+      const onLeft = base.x >= CX;
+      const colX = onLeft ? 28 : 372;
+      const gap = 16;
+      const block = (count - 1) * gap;
+      const top = Math.max(16, Math.min(384 - block, base.y - block / 2));
+      fans.set(
+        key,
+        Array.from({ length: count }, (_, i) => ({
+          x: colX,
+          y: top + i * gap,
+          anchor: onLeft ? "start" : "end",
+        })),
+      );
+    }
   }
 
   return (
-    <svg viewBox="0 0 400 400" className="mx-auto h-auto w-full max-w-md" role="img" aria-label="圓圖">
+    <div className="min-w-0">
+    <svg viewBox="0 0 400 400" className="mx-auto block h-auto w-full max-w-md overflow-hidden" role="img" aria-label="圓圖">
       <circle cx={CX} cy={CY} r={R} className="fill-surface stroke-line-strong" strokeWidth="1.5" />
       {danger != null && danger > 0 && danger < 0.5 && (
         <path
@@ -155,6 +159,14 @@ export function Dial({
         const fan = fans.get(key);
         const ring =
           m.id === selected ? "stroke-accent" : m.tone === "equal" ? "stroke-accent" : m.tone === "close" ? "stroke-faint" : "stroke-fg";
+        if (compact) {
+          const at = xy(m.p, Math.max(96, R - 30 - Math.min(m.slot, 8) * 4));
+          return (
+            <g key={m.id} onClick={() => onPick(m.id)} className="cursor-pointer">
+              <circle cx={at.x} cy={at.y} r="4" className={`fill-bg ${ring}`} strokeWidth={m.id === selected ? 2.5 : 1.5} />
+            </g>
+          );
+        }
         if (fan) {
           const at = xy(m.p, Math.max(R - 34 - m.slot * 4, 96));
           const label = fan[m.slot];
@@ -181,5 +193,23 @@ export function Dial({
         );
       })}
     </svg>
+    {compact && (
+      <ul className="mx-auto mt-3 max-h-60 max-w-md overflow-x-hidden overflow-y-auto rounded-sm border border-line text-sm" aria-label="編號列表">
+        {placed.map((m) =>
+          Number.isFinite(m.p) ? (
+            <li key={m.id}>
+              <button
+                type="button"
+                className={m.id === selected ? "w-full px-3 py-2 text-left font-mono text-fg" : "w-full px-3 py-2 text-left font-mono text-muted"}
+                onClick={() => onPick(m.id)}
+              >
+                {m.label}　{m.phase.n.toString()}/{m.phase.d.toString()}
+              </button>
+            </li>
+          ) : null,
+        )}
+      </ul>
+    )}
+    </div>
   );
 }
