@@ -7,9 +7,11 @@ import { SALON_PIECE } from "@/lib/play/salon-piece";
 import { JEV_ENGLISH, JEV_SLUG, JEV_TITLE } from "@/lib/play/salon-jev";
 import { SALON_004_ENGLISH, SALON_004_SLUG, SALON_004_TITLE } from "@/lib/play/salon-004";
 import { SALON_005_SLUG, SALON_005_TITLE } from "@/lib/play/salon-005";
+import { SALON_006_BY, SALON_006_DATE, SALON_006_SLUG, SALON_006_STATUS, SALON_006_TITLE } from "@/lib/play/salon-006";
+import { SALON_007_BY, SALON_007_DATE, SALON_007_SLUG, SALON_007_STATUS, SALON_007_TITLE } from "@/lib/play/salon-007";
 
 export const Route = createFileRoute("/salon/")({
-  head: () => pageMeta("Salon · Play · Civilisation Field", "Five pieces. SALON-005 is published. SALON-004 is published. The research note is published."),
+  head: () => pageMeta("Salon · Play · Civilisation Field", "Seven pieces. SALON-006 and SALON-007 are not published. TF-N OPEN. WHY OPEN. D12a OPEN. SALON-005 is published. SALON-004 is published. The research note is published."),
   component: SalonIndex,
 });
 
@@ -22,6 +24,22 @@ function SalonIndex() {
       sections={[
         {
           items: [
+            {
+              href: `/salon/${SALON_006_SLUG}`,
+              id: "SALON-006",
+              title: SALON_006_TITLE,
+              status: SALON_006_STATUS,
+              note: `${SALON_006_BY} · ${SALON_006_DATE}`,
+              light: `/salon/${SALON_006_SLUG}.html`,
+            },
+            {
+              href: `/salon/${SALON_007_SLUG}`,
+              id: "SALON-007",
+              title: SALON_007_TITLE,
+              status: SALON_007_STATUS,
+              note: `${SALON_007_BY} · ${SALON_007_DATE}`,
+              light: `/salon/${SALON_007_SLUG}.html`,
+            },
             {
               href: `/salon/${SALON_005_SLUG}`,
               id: "SALON-005",

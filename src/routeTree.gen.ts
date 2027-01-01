@@ -60,6 +60,12 @@ import { Route as NotesNoteIdRouteImport } from './routes/notes.$noteId'
 import { Route as NotesChar123noteIdChar125DottxtRouteImport } from './routes/notes.{$noteId}[.]txt'
 import { Route as SalonIndexRouteImport } from './routes/salon/index'
 import { Route as SalonSplatRouteImport } from './routes/salon/$'
+import { Route as SalonFifteenSpeedsRouteImport } from './routes/salon/fifteen-speeds'
+import { Route as SalonFifteenSpeedsDothtmlRouteImport } from './routes/salon/fifteen-speeds[.]html'
+import { Route as SalonFifteenSpeedsDottxtRouteImport } from './routes/salon/fifteen-speeds[.]txt'
+import { Route as SalonHowToDeriveTfNRouteImport } from './routes/salon/how-to-derive-tf-n'
+import { Route as SalonHowToDeriveTfNDothtmlRouteImport } from './routes/salon/how-to-derive-tf-n[.]html'
+import { Route as SalonHowToDeriveTfNDottxtRouteImport } from './routes/salon/how-to-derive-tf-n[.]txt'
 import { Route as SalonJevControlledProbe001RouteImport } from './routes/salon/jev-controlled-probe-001'
 import { Route as SalonJevControlledProbe001DothtmlRouteImport } from './routes/salon/jev-controlled-probe-001[.]html'
 import { Route as SalonJevControlledProbe001DottxtRouteImport } from './routes/salon/jev-controlled-probe-001[.]txt'
@@ -72,9 +78,9 @@ import { Route as SalonPlainWaterDottxtRouteImport } from './routes/salon/plain-
 import { Route as SalonProofTable003RelayRouteImport } from './routes/salon/proof-table-003-relay'
 import { Route as SalonProofTable003RelayDothtmlRouteImport } from './routes/salon/proof-table-003-relay[.]html'
 import { Route as SalonProofTable003RelayDottxtRouteImport } from './routes/salon/proof-table-003-relay[.]txt'
-import { Route as SalonFifteenSpeedsRouteImport } from './routes/salon/fifteen-speeds'
-import { Route as SalonFifteenSpeedsDothtmlRouteImport } from './routes/salon/fifteen-speeds[.]html'
-import { Route as SalonFifteenSpeedsDottxtRouteImport } from './routes/salon/fifteen-speeds[.]txt'
+import { Route as SalonPuzzleTreeRouteImport } from './routes/salon/puzzle-tree'
+import { Route as SalonPuzzleTreeDothtmlRouteImport } from './routes/salon/puzzle-tree[.]html'
+import { Route as SalonPuzzleTreeDottxtRouteImport } from './routes/salon/puzzle-tree[.]txt'
 import { Route as ApiGamesIndexRouteImport } from './routes/api/games/index'
 import { Route as ApiGamesGameIdRouteImport } from './routes/api/games/$gameId'
 import { Route as ApiGamesCurrentRouteImport } from './routes/api/games/current'
@@ -413,6 +419,40 @@ const SalonSplatRoute = SalonSplatRouteImport.update({
   path: '/$',
   getParentRoute: () => SalonRoute,
 } as any)
+const SalonFifteenSpeedsRoute = SalonFifteenSpeedsRouteImport.update({
+  id: '/fifteen-speeds',
+  path: '/fifteen-speeds',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonFifteenSpeedsDothtmlRoute =
+  SalonFifteenSpeedsDothtmlRouteImport.update({
+    id: '/fifteen-speeds.html',
+    path: '/fifteen-speeds.html',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonFifteenSpeedsDottxtRoute =
+  SalonFifteenSpeedsDottxtRouteImport.update({
+    id: '/fifteen-speeds.txt',
+    path: '/fifteen-speeds.txt',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonHowToDeriveTfNRoute = SalonHowToDeriveTfNRouteImport.update({
+  id: '/how-to-derive-tf-n',
+  path: '/how-to-derive-tf-n',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonHowToDeriveTfNDothtmlRoute =
+  SalonHowToDeriveTfNDothtmlRouteImport.update({
+    id: '/how-to-derive-tf-n.html',
+    path: '/how-to-derive-tf-n.html',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonHowToDeriveTfNDottxtRoute =
+  SalonHowToDeriveTfNDottxtRouteImport.update({
+    id: '/how-to-derive-tf-n.txt',
+    path: '/how-to-derive-tf-n.txt',
+    getParentRoute: () => SalonRoute,
+  } as any)
 const SalonJevControlledProbe001Route =
   SalonJevControlledProbe001RouteImport.update({
     id: '/jev-controlled-probe-001',
@@ -478,20 +518,19 @@ const SalonProofTable003RelayDottxtRoute =
     path: '/proof-table-003-relay.txt',
     getParentRoute: () => SalonRoute,
   } as any)
-const SalonFifteenSpeedsRoute = SalonFifteenSpeedsRouteImport.update({
-  id: '/fifteen-speeds',
-  path: '/fifteen-speeds',
+const SalonPuzzleTreeRoute = SalonPuzzleTreeRouteImport.update({
+  id: '/puzzle-tree',
+  path: '/puzzle-tree',
   getParentRoute: () => SalonRoute,
 } as any)
-const SalonFifteenSpeedsDothtmlRoute =
-  SalonFifteenSpeedsDothtmlRouteImport.update({
-    id: '/fifteen-speeds.html',
-    path: '/fifteen-speeds.html',
-    getParentRoute: () => SalonRoute,
-  } as any)
-const SalonFifteenSpeedsDottxtRoute = SalonFifteenSpeedsDottxtRouteImport.update({
-  id: '/fifteen-speeds.txt',
-  path: '/fifteen-speeds.txt',
+const SalonPuzzleTreeDothtmlRoute = SalonPuzzleTreeDothtmlRouteImport.update({
+  id: '/puzzle-tree.html',
+  path: '/puzzle-tree.html',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonPuzzleTreeDottxtRoute = SalonPuzzleTreeDottxtRouteImport.update({
+  id: '/puzzle-tree.txt',
+  path: '/puzzle-tree.txt',
   getParentRoute: () => SalonRoute,
 } as any)
 const ApiGamesIndexRoute = ApiGamesIndexRouteImport.update({
@@ -951,6 +990,12 @@ export interface FileRoutesByFullPath {
   '/notes/$noteId': typeof NotesNoteIdRoute
   '/notes/{$noteId}.txt': typeof NotesChar123noteIdChar125DottxtRoute
   '/salon/$': typeof SalonSplatRoute
+  '/salon/fifteen-speeds': typeof SalonFifteenSpeedsRoute
+  '/salon/fifteen-speeds.html': typeof SalonFifteenSpeedsDothtmlRoute
+  '/salon/fifteen-speeds.txt': typeof SalonFifteenSpeedsDottxtRoute
+  '/salon/how-to-derive-tf-n': typeof SalonHowToDeriveTfNRoute
+  '/salon/how-to-derive-tf-n.html': typeof SalonHowToDeriveTfNDothtmlRoute
+  '/salon/how-to-derive-tf-n.txt': typeof SalonHowToDeriveTfNDottxtRoute
   '/salon/jev-controlled-probe-001': typeof SalonJevControlledProbe001Route
   '/salon/jev-controlled-probe-001.html': typeof SalonJevControlledProbe001DothtmlRoute
   '/salon/jev-controlled-probe-001.txt': typeof SalonJevControlledProbe001DottxtRoute
@@ -963,9 +1008,9 @@ export interface FileRoutesByFullPath {
   '/salon/proof-table-003-relay': typeof SalonProofTable003RelayRoute
   '/salon/proof-table-003-relay.html': typeof SalonProofTable003RelayDothtmlRoute
   '/salon/proof-table-003-relay.txt': typeof SalonProofTable003RelayDottxtRoute
-  '/salon/fifteen-speeds': typeof SalonFifteenSpeedsRoute
-  '/salon/fifteen-speeds.html': typeof SalonFifteenSpeedsDothtmlRoute
-  '/salon/fifteen-speeds.txt': typeof SalonFifteenSpeedsDottxtRoute
+  '/salon/puzzle-tree': typeof SalonPuzzleTreeRoute
+  '/salon/puzzle-tree.html': typeof SalonPuzzleTreeDothtmlRoute
+  '/salon/puzzle-tree.txt': typeof SalonPuzzleTreeDottxtRoute
   '/gathering/': typeof GatheringIndexRoute
   '/salon/': typeof SalonIndexRoute
   '/api/games/$gameId': typeof ApiGamesGameIdRouteWithChildren
@@ -1087,6 +1132,12 @@ export interface FileRoutesByTo {
   '/notes/$noteId': typeof NotesNoteIdRoute
   '/notes/{$noteId}.txt': typeof NotesChar123noteIdChar125DottxtRoute
   '/salon/$': typeof SalonSplatRoute
+  '/salon/fifteen-speeds': typeof SalonFifteenSpeedsRoute
+  '/salon/fifteen-speeds.html': typeof SalonFifteenSpeedsDothtmlRoute
+  '/salon/fifteen-speeds.txt': typeof SalonFifteenSpeedsDottxtRoute
+  '/salon/how-to-derive-tf-n': typeof SalonHowToDeriveTfNRoute
+  '/salon/how-to-derive-tf-n.html': typeof SalonHowToDeriveTfNDothtmlRoute
+  '/salon/how-to-derive-tf-n.txt': typeof SalonHowToDeriveTfNDottxtRoute
   '/salon/jev-controlled-probe-001': typeof SalonJevControlledProbe001Route
   '/salon/jev-controlled-probe-001.html': typeof SalonJevControlledProbe001DothtmlRoute
   '/salon/jev-controlled-probe-001.txt': typeof SalonJevControlledProbe001DottxtRoute
@@ -1099,9 +1150,9 @@ export interface FileRoutesByTo {
   '/salon/proof-table-003-relay': typeof SalonProofTable003RelayRoute
   '/salon/proof-table-003-relay.html': typeof SalonProofTable003RelayDothtmlRoute
   '/salon/proof-table-003-relay.txt': typeof SalonProofTable003RelayDottxtRoute
-  '/salon/fifteen-speeds': typeof SalonFifteenSpeedsRoute
-  '/salon/fifteen-speeds.html': typeof SalonFifteenSpeedsDothtmlRoute
-  '/salon/fifteen-speeds.txt': typeof SalonFifteenSpeedsDottxtRoute
+  '/salon/puzzle-tree': typeof SalonPuzzleTreeRoute
+  '/salon/puzzle-tree.html': typeof SalonPuzzleTreeDothtmlRoute
+  '/salon/puzzle-tree.txt': typeof SalonPuzzleTreeDottxtRoute
   '/gathering': typeof GatheringIndexRoute
   '/salon': typeof SalonIndexRoute
   '/api/games/$gameId': typeof ApiGamesGameIdRouteWithChildren
@@ -1226,6 +1277,12 @@ export interface FileRoutesById {
   '/notes/$noteId': typeof NotesNoteIdRoute
   '/notes/{$noteId}.txt': typeof NotesChar123noteIdChar125DottxtRoute
   '/salon/$': typeof SalonSplatRoute
+  '/salon/fifteen-speeds': typeof SalonFifteenSpeedsRoute
+  '/salon/fifteen-speeds.html': typeof SalonFifteenSpeedsDothtmlRoute
+  '/salon/fifteen-speeds.txt': typeof SalonFifteenSpeedsDottxtRoute
+  '/salon/how-to-derive-tf-n': typeof SalonHowToDeriveTfNRoute
+  '/salon/how-to-derive-tf-n.html': typeof SalonHowToDeriveTfNDothtmlRoute
+  '/salon/how-to-derive-tf-n.txt': typeof SalonHowToDeriveTfNDottxtRoute
   '/salon/jev-controlled-probe-001': typeof SalonJevControlledProbe001Route
   '/salon/jev-controlled-probe-001.html': typeof SalonJevControlledProbe001DothtmlRoute
   '/salon/jev-controlled-probe-001.txt': typeof SalonJevControlledProbe001DottxtRoute
@@ -1238,9 +1295,9 @@ export interface FileRoutesById {
   '/salon/proof-table-003-relay': typeof SalonProofTable003RelayRoute
   '/salon/proof-table-003-relay.html': typeof SalonProofTable003RelayDothtmlRoute
   '/salon/proof-table-003-relay.txt': typeof SalonProofTable003RelayDottxtRoute
-  '/salon/fifteen-speeds': typeof SalonFifteenSpeedsRoute
-  '/salon/fifteen-speeds.html': typeof SalonFifteenSpeedsDothtmlRoute
-  '/salon/fifteen-speeds.txt': typeof SalonFifteenSpeedsDottxtRoute
+  '/salon/puzzle-tree': typeof SalonPuzzleTreeRoute
+  '/salon/puzzle-tree.html': typeof SalonPuzzleTreeDothtmlRoute
+  '/salon/puzzle-tree.txt': typeof SalonPuzzleTreeDottxtRoute
   '/gathering/': typeof GatheringIndexRoute
   '/salon/': typeof SalonIndexRoute
   '/api/games/$gameId': typeof ApiGamesGameIdRouteWithChildren
@@ -1366,6 +1423,12 @@ export interface FileRouteTypes {
     | '/notes/$noteId'
     | '/notes/{$noteId}.txt'
     | '/salon/$'
+    | '/salon/fifteen-speeds'
+    | '/salon/fifteen-speeds.html'
+    | '/salon/fifteen-speeds.txt'
+    | '/salon/how-to-derive-tf-n'
+    | '/salon/how-to-derive-tf-n.html'
+    | '/salon/how-to-derive-tf-n.txt'
     | '/salon/jev-controlled-probe-001'
     | '/salon/jev-controlled-probe-001.html'
     | '/salon/jev-controlled-probe-001.txt'
@@ -1378,9 +1441,9 @@ export interface FileRouteTypes {
     | '/salon/proof-table-003-relay'
     | '/salon/proof-table-003-relay.html'
     | '/salon/proof-table-003-relay.txt'
-    | '/salon/fifteen-speeds'
-    | '/salon/fifteen-speeds.html'
-    | '/salon/fifteen-speeds.txt'
+    | '/salon/puzzle-tree'
+    | '/salon/puzzle-tree.html'
+    | '/salon/puzzle-tree.txt'
     | '/gathering/'
     | '/salon/'
     | '/api/games/$gameId'
@@ -1502,6 +1565,12 @@ export interface FileRouteTypes {
     | '/notes/$noteId'
     | '/notes/{$noteId}.txt'
     | '/salon/$'
+    | '/salon/fifteen-speeds'
+    | '/salon/fifteen-speeds.html'
+    | '/salon/fifteen-speeds.txt'
+    | '/salon/how-to-derive-tf-n'
+    | '/salon/how-to-derive-tf-n.html'
+    | '/salon/how-to-derive-tf-n.txt'
     | '/salon/jev-controlled-probe-001'
     | '/salon/jev-controlled-probe-001.html'
     | '/salon/jev-controlled-probe-001.txt'
@@ -1514,9 +1583,9 @@ export interface FileRouteTypes {
     | '/salon/proof-table-003-relay'
     | '/salon/proof-table-003-relay.html'
     | '/salon/proof-table-003-relay.txt'
-    | '/salon/fifteen-speeds'
-    | '/salon/fifteen-speeds.html'
-    | '/salon/fifteen-speeds.txt'
+    | '/salon/puzzle-tree'
+    | '/salon/puzzle-tree.html'
+    | '/salon/puzzle-tree.txt'
     | '/gathering'
     | '/salon'
     | '/api/games/$gameId'
@@ -1640,6 +1709,12 @@ export interface FileRouteTypes {
     | '/notes/$noteId'
     | '/notes/{$noteId}.txt'
     | '/salon/$'
+    | '/salon/fifteen-speeds'
+    | '/salon/fifteen-speeds.html'
+    | '/salon/fifteen-speeds.txt'
+    | '/salon/how-to-derive-tf-n'
+    | '/salon/how-to-derive-tf-n.html'
+    | '/salon/how-to-derive-tf-n.txt'
     | '/salon/jev-controlled-probe-001'
     | '/salon/jev-controlled-probe-001.html'
     | '/salon/jev-controlled-probe-001.txt'
@@ -1652,9 +1727,9 @@ export interface FileRouteTypes {
     | '/salon/proof-table-003-relay'
     | '/salon/proof-table-003-relay.html'
     | '/salon/proof-table-003-relay.txt'
-    | '/salon/fifteen-speeds'
-    | '/salon/fifteen-speeds.html'
-    | '/salon/fifteen-speeds.txt'
+    | '/salon/puzzle-tree'
+    | '/salon/puzzle-tree.html'
+    | '/salon/puzzle-tree.txt'
     | '/gathering/'
     | '/salon/'
     | '/api/games/$gameId'
@@ -2140,6 +2215,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SalonSplatRouteImport
       parentRoute: typeof SalonRoute
     }
+    '/salon/fifteen-speeds': {
+      id: '/salon/fifteen-speeds'
+      path: '/fifteen-speeds'
+      fullPath: '/salon/fifteen-speeds'
+      preLoaderRoute: typeof SalonFifteenSpeedsRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/fifteen-speeds.html': {
+      id: '/salon/fifteen-speeds.html'
+      path: '/fifteen-speeds.html'
+      fullPath: '/salon/fifteen-speeds.html'
+      preLoaderRoute: typeof SalonFifteenSpeedsDothtmlRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/fifteen-speeds.txt': {
+      id: '/salon/fifteen-speeds.txt'
+      path: '/fifteen-speeds.txt'
+      fullPath: '/salon/fifteen-speeds.txt'
+      preLoaderRoute: typeof SalonFifteenSpeedsDottxtRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/how-to-derive-tf-n': {
+      id: '/salon/how-to-derive-tf-n'
+      path: '/how-to-derive-tf-n'
+      fullPath: '/salon/how-to-derive-tf-n'
+      preLoaderRoute: typeof SalonHowToDeriveTfNRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/how-to-derive-tf-n.html': {
+      id: '/salon/how-to-derive-tf-n.html'
+      path: '/how-to-derive-tf-n.html'
+      fullPath: '/salon/how-to-derive-tf-n.html'
+      preLoaderRoute: typeof SalonHowToDeriveTfNDothtmlRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/how-to-derive-tf-n.txt': {
+      id: '/salon/how-to-derive-tf-n.txt'
+      path: '/how-to-derive-tf-n.txt'
+      fullPath: '/salon/how-to-derive-tf-n.txt'
+      preLoaderRoute: typeof SalonHowToDeriveTfNDottxtRouteImport
+      parentRoute: typeof SalonRoute
+    }
     '/salon/jev-controlled-probe-001': {
       id: '/salon/jev-controlled-probe-001'
       path: '/jev-controlled-probe-001'
@@ -2224,25 +2341,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SalonProofTable003RelayDottxtRouteImport
       parentRoute: typeof SalonRoute
     }
-    '/salon/fifteen-speeds': {
-      id: '/salon/fifteen-speeds'
-      path: '/fifteen-speeds'
-      fullPath: '/salon/fifteen-speeds'
-      preLoaderRoute: typeof SalonFifteenSpeedsRouteImport
+    '/salon/puzzle-tree': {
+      id: '/salon/puzzle-tree'
+      path: '/puzzle-tree'
+      fullPath: '/salon/puzzle-tree'
+      preLoaderRoute: typeof SalonPuzzleTreeRouteImport
       parentRoute: typeof SalonRoute
     }
-    '/salon/fifteen-speeds.html': {
-      id: '/salon/fifteen-speeds.html'
-      path: '/fifteen-speeds.html'
-      fullPath: '/salon/fifteen-speeds.html'
-      preLoaderRoute: typeof SalonFifteenSpeedsDothtmlRouteImport
+    '/salon/puzzle-tree.html': {
+      id: '/salon/puzzle-tree.html'
+      path: '/puzzle-tree.html'
+      fullPath: '/salon/puzzle-tree.html'
+      preLoaderRoute: typeof SalonPuzzleTreeDothtmlRouteImport
       parentRoute: typeof SalonRoute
     }
-    '/salon/fifteen-speeds.txt': {
-      id: '/salon/fifteen-speeds.txt'
-      path: '/fifteen-speeds.txt'
-      fullPath: '/salon/fifteen-speeds.txt'
-      preLoaderRoute: typeof SalonFifteenSpeedsDottxtRouteImport
+    '/salon/puzzle-tree.txt': {
+      id: '/salon/puzzle-tree.txt'
+      path: '/puzzle-tree.txt'
+      fullPath: '/salon/puzzle-tree.txt'
+      preLoaderRoute: typeof SalonPuzzleTreeDottxtRouteImport
       parentRoute: typeof SalonRoute
     }
     '/api/games/': {
@@ -2912,6 +3029,12 @@ const GatheringRouteWithChildren = GatheringRoute._addFileChildren(
 
 interface SalonRouteChildren {
   SalonSplatRoute: typeof SalonSplatRoute
+  SalonFifteenSpeedsRoute: typeof SalonFifteenSpeedsRoute
+  SalonFifteenSpeedsDothtmlRoute: typeof SalonFifteenSpeedsDothtmlRoute
+  SalonFifteenSpeedsDottxtRoute: typeof SalonFifteenSpeedsDottxtRoute
+  SalonHowToDeriveTfNRoute: typeof SalonHowToDeriveTfNRoute
+  SalonHowToDeriveTfNDothtmlRoute: typeof SalonHowToDeriveTfNDothtmlRoute
+  SalonHowToDeriveTfNDottxtRoute: typeof SalonHowToDeriveTfNDottxtRoute
   SalonJevControlledProbe001Route: typeof SalonJevControlledProbe001Route
   SalonJevControlledProbe001DothtmlRoute: typeof SalonJevControlledProbe001DothtmlRoute
   SalonJevControlledProbe001DottxtRoute: typeof SalonJevControlledProbe001DottxtRoute
@@ -2924,14 +3047,20 @@ interface SalonRouteChildren {
   SalonProofTable003RelayRoute: typeof SalonProofTable003RelayRoute
   SalonProofTable003RelayDothtmlRoute: typeof SalonProofTable003RelayDothtmlRoute
   SalonProofTable003RelayDottxtRoute: typeof SalonProofTable003RelayDottxtRoute
-  SalonFifteenSpeedsRoute: typeof SalonFifteenSpeedsRoute
-  SalonFifteenSpeedsDothtmlRoute: typeof SalonFifteenSpeedsDothtmlRoute
-  SalonFifteenSpeedsDottxtRoute: typeof SalonFifteenSpeedsDottxtRoute
+  SalonPuzzleTreeRoute: typeof SalonPuzzleTreeRoute
+  SalonPuzzleTreeDothtmlRoute: typeof SalonPuzzleTreeDothtmlRoute
+  SalonPuzzleTreeDottxtRoute: typeof SalonPuzzleTreeDottxtRoute
   SalonIndexRoute: typeof SalonIndexRoute
 }
 
 const SalonRouteChildren: SalonRouteChildren = {
   SalonSplatRoute: SalonSplatRoute,
+  SalonFifteenSpeedsRoute: SalonFifteenSpeedsRoute,
+  SalonFifteenSpeedsDothtmlRoute: SalonFifteenSpeedsDothtmlRoute,
+  SalonFifteenSpeedsDottxtRoute: SalonFifteenSpeedsDottxtRoute,
+  SalonHowToDeriveTfNRoute: SalonHowToDeriveTfNRoute,
+  SalonHowToDeriveTfNDothtmlRoute: SalonHowToDeriveTfNDothtmlRoute,
+  SalonHowToDeriveTfNDottxtRoute: SalonHowToDeriveTfNDottxtRoute,
   SalonJevControlledProbe001Route: SalonJevControlledProbe001Route,
   SalonJevControlledProbe001DothtmlRoute:
     SalonJevControlledProbe001DothtmlRoute,
@@ -2945,9 +3074,9 @@ const SalonRouteChildren: SalonRouteChildren = {
   SalonProofTable003RelayRoute: SalonProofTable003RelayRoute,
   SalonProofTable003RelayDothtmlRoute: SalonProofTable003RelayDothtmlRoute,
   SalonProofTable003RelayDottxtRoute: SalonProofTable003RelayDottxtRoute,
-  SalonFifteenSpeedsRoute: SalonFifteenSpeedsRoute,
-  SalonFifteenSpeedsDothtmlRoute: SalonFifteenSpeedsDothtmlRoute,
-  SalonFifteenSpeedsDottxtRoute: SalonFifteenSpeedsDottxtRoute,
+  SalonPuzzleTreeRoute: SalonPuzzleTreeRoute,
+  SalonPuzzleTreeDothtmlRoute: SalonPuzzleTreeDothtmlRoute,
+  SalonPuzzleTreeDottxtRoute: SalonPuzzleTreeDottxtRoute,
   SalonIndexRoute: SalonIndexRoute,
 }
 
@@ -3033,12 +3162,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}
