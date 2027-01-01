@@ -19,6 +19,7 @@ import { Route as GamesRouteImport } from './routes/games'
 import { Route as GamesDottxtRouteImport } from './routes/games[.]txt'
 import { Route as GatheringRouteImport } from './routes/gathering'
 import { Route as GatheringDottxtRouteImport } from './routes/gathering[.]txt'
+import { Route as GeogardenRouteImport } from './routes/geogarden'
 import { Route as HomeDottxtRouteImport } from './routes/home[.]txt'
 import { Route as LicenseRouteImport } from './routes/license'
 import { Route as LicenseDottxtRouteImport } from './routes/license[.]txt'
@@ -200,6 +201,11 @@ const GatheringRoute = GatheringRouteImport.update({
 const GatheringDottxtRoute = GatheringDottxtRouteImport.update({
   id: '/gathering.txt',
   path: '/gathering.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GeogardenRoute = GeogardenRouteImport.update({
+  id: '/geogarden',
+  path: '/geogarden',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HomeDottxtRoute = HomeDottxtRouteImport.update({
@@ -951,6 +957,7 @@ export interface FileRoutesByFullPath {
   '/games.txt': typeof GamesDottxtRoute
   '/gathering': typeof GatheringRouteWithChildren
   '/gathering.txt': typeof GatheringDottxtRoute
+  '/geogarden': typeof GeogardenRoute
   '/home.txt': typeof HomeDottxtRoute
   '/license': typeof LicenseRoute
   '/license.txt': typeof LicenseDottxtRoute
@@ -1094,6 +1101,7 @@ export interface FileRoutesByTo {
   '/games': typeof GamesRouteWithChildren
   '/games.txt': typeof GamesDottxtRoute
   '/gathering.txt': typeof GatheringDottxtRoute
+  '/geogarden': typeof GeogardenRoute
   '/home.txt': typeof HomeDottxtRoute
   '/license': typeof LicenseRoute
   '/license.txt': typeof LicenseDottxtRoute
@@ -1238,6 +1246,7 @@ export interface FileRoutesById {
   '/games.txt': typeof GamesDottxtRoute
   '/gathering': typeof GatheringRouteWithChildren
   '/gathering.txt': typeof GatheringDottxtRoute
+  '/geogarden': typeof GeogardenRoute
   '/home.txt': typeof HomeDottxtRoute
   '/license': typeof LicenseRoute
   '/license.txt': typeof LicenseDottxtRoute
@@ -1384,6 +1393,7 @@ export interface FileRouteTypes {
     | '/games.txt'
     | '/gathering'
     | '/gathering.txt'
+    | '/geogarden'
     | '/home.txt'
     | '/license'
     | '/license.txt'
@@ -1527,6 +1537,7 @@ export interface FileRouteTypes {
     | '/games'
     | '/games.txt'
     | '/gathering.txt'
+    | '/geogarden'
     | '/home.txt'
     | '/license'
     | '/license.txt'
@@ -1670,6 +1681,7 @@ export interface FileRouteTypes {
     | '/games.txt'
     | '/gathering'
     | '/gathering.txt'
+    | '/geogarden'
     | '/home.txt'
     | '/license'
     | '/license.txt'
@@ -1815,6 +1827,7 @@ export interface RootRouteChildren {
   GamesDottxtRoute: typeof GamesDottxtRoute
   GatheringRoute: typeof GatheringRouteWithChildren
   GatheringDottxtRoute: typeof GatheringDottxtRoute
+  GeogardenRoute: typeof GeogardenRoute
   HomeDottxtRoute: typeof HomeDottxtRoute
   LicenseRoute: typeof LicenseRoute
   LicenseDottxtRoute: typeof LicenseDottxtRoute
@@ -1926,6 +1939,13 @@ declare module '@tanstack/react-router' {
       path: '/gathering.txt'
       fullPath: '/gathering.txt'
       preLoaderRoute: typeof GatheringDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/geogarden': {
+      id: '/geogarden'
+      path: '/geogarden'
+      fullPath: '/geogarden'
+      preLoaderRoute: typeof GeogardenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/home.txt': {
@@ -3119,6 +3139,7 @@ const rootRouteChildren: RootRouteChildren = {
   GamesDottxtRoute: GamesDottxtRoute,
   GatheringRoute: GatheringRouteWithChildren,
   GatheringDottxtRoute: GatheringDottxtRoute,
+  GeogardenRoute: GeogardenRoute,
   HomeDottxtRoute: HomeDottxtRoute,
   LicenseRoute: LicenseRoute,
   LicenseDottxtRoute: LicenseDottxtRoute,

@@ -59,6 +59,7 @@ function Index() {
         </ul>
         <p className="mt-8 flex flex-wrap gap-x-4 gap-y-2 text-sm">
           <Link to="/start" className="text-fg underline-offset-2 hover:underline">Start</Link>
+          <Link to="/geogarden" className="text-fg underline-offset-2 hover:underline">GeoGarden</Link>
           <Link to="/for-ai" className="text-fg underline-offset-2 hover:underline">For AI</Link>
           <Link to="/license" className="text-fg underline-offset-2 hover:underline">License</Link>
         </p>
