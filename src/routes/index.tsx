@@ -52,13 +52,22 @@ function Index() {
                     </Link>
                   ) : null}
                   {door.to === "/salon" ? (
-                    <a
-                      href="https://doi.org/10.5281/zenodo.24935119"
-                      className="mt-1 block text-sm text-fg underline decoration-1 underline-offset-4"
-                      rel="noreferrer"
-                    >
-                      Preprint · Time Forge: Certifiable Time Selection for Six and Seven Lonely Runners · DOI 10.5281/zenodo.24935119
-                    </a>
+                    <>
+                      <a
+                        href="https://doi.org/10.5281/zenodo.24935119"
+                        className="mt-1 block text-sm text-fg underline decoration-1 underline-offset-4"
+                        rel="noreferrer"
+                      >
+                        Preprint · Time Forge: Certifiable Time Selection for Six and Seven Lonely Runners · DOI 10.5281/zenodo.24935119
+                      </a>
+                      <a
+                        href="https://doi.org/10.5281/zenodo.25844557"
+                        className="mt-1 block text-sm text-fg underline decoration-1 underline-offset-4"
+                        rel="noreferrer"
+                      >
+                        Preprint · PT-019 · concept DOI 10.5281/zenodo.25844557
+                      </a>
+                    </>
                   ) : null}
                 </span>
                 <span className="text-sm text-faint">{door.to.replace("/", "")}</span>
@@ -68,6 +77,7 @@ function Index() {
         </ul>
         <p className="mt-8 flex flex-wrap gap-x-4 gap-y-2 text-sm">
           <Link to="/start" className="text-fg underline-offset-2 hover:underline">Start</Link>
+          <Link to="/geogarden" className="text-fg underline-offset-2 hover:underline">GeoGarden</Link>
           <Link to="/for-ai" className="text-fg underline-offset-2 hover:underline">For AI</Link>
           <Link to="/license" className="text-fg underline-offset-2 hover:underline">License</Link>
         </p>

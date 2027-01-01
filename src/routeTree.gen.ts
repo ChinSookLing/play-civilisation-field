@@ -19,6 +19,7 @@ import { Route as GamesRouteImport } from './routes/games'
 import { Route as GamesDottxtRouteImport } from './routes/games[.]txt'
 import { Route as GatheringRouteImport } from './routes/gathering'
 import { Route as GatheringDottxtRouteImport } from './routes/gathering[.]txt'
+import { Route as GeogardenRouteImport } from './routes/geogarden'
 import { Route as HomeDottxtRouteImport } from './routes/home[.]txt'
 import { Route as LicenseRouteImport } from './routes/license'
 import { Route as LicenseDottxtRouteImport } from './routes/license[.]txt'
@@ -76,9 +77,16 @@ import { Route as SalonBeforeThe16thDottxtRouteImport } from './routes/salon/bef
 import { Route as SalonChangedShiftsRouteImport } from './routes/salon/changed-shifts'
 import { Route as SalonChangedShiftsDothtmlRouteImport } from './routes/salon/changed-shifts[.]html'
 import { Route as SalonChangedShiftsDottxtRouteImport } from './routes/salon/changed-shifts[.]txt'
+import { Route as SalonCloseTheDrawerRouteImport } from './routes/salon/close-the-drawer'
+import { Route as SalonCloseTheDrawerDothtmlRouteImport } from './routes/salon/close-the-drawer[.]html'
+import { Route as SalonCloseTheDrawerDottxtRouteImport } from './routes/salon/close-the-drawer[.]txt'
 import { Route as SalonDustOutRouteImport } from './routes/salon/dust-out'
 import { Route as SalonDustOutDothtmlRouteImport } from './routes/salon/dust-out[.]html'
 import { Route as SalonDustOutDottxtRouteImport } from './routes/salon/dust-out[.]txt'
+import { Route as SalonEightRunnersK5RouteImport } from './routes/salon/eight-runners-k5'
+import { Route as SalonEightRunnersK5DothtmlRouteImport } from './routes/salon/eight-runners-k5[.]html'
+import { Route as SalonEightRunnersK5DotmdRouteImport } from './routes/salon/eight-runners-k5[.]md'
+import { Route as SalonEightRunnersK5DottxtRouteImport } from './routes/salon/eight-runners-k5[.]txt'
 import { Route as SalonFifteenSpeedsRouteImport } from './routes/salon/fifteen-speeds'
 import { Route as SalonFifteenSpeedsDothtmlRouteImport } from './routes/salon/fifteen-speeds[.]html'
 import { Route as SalonFifteenSpeedsDottxtRouteImport } from './routes/salon/fifteen-speeds[.]txt'
@@ -88,69 +96,59 @@ import { Route as SalonFifthRunnerDottxtRouteImport } from './routes/salon/fifth
 import { Route as SalonFinalGateRouteImport } from './routes/salon/final-gate'
 import { Route as SalonFinalGateDothtmlRouteImport } from './routes/salon/final-gate[.]html'
 import { Route as SalonFinalGateDottxtRouteImport } from './routes/salon/final-gate[.]txt'
+import { Route as SalonFiveRunnersFastestPairRouteImport } from './routes/salon/five-runners-fastest-pair'
+import { Route as SalonFiveRunnersFastestPairDothtmlRouteImport } from './routes/salon/five-runners-fastest-pair[.]html'
+import { Route as SalonFiveRunnersFastestPairDotmdRouteImport } from './routes/salon/five-runners-fastest-pair[.]md'
+import { Route as SalonFiveRunnersFastestPairDottxtRouteImport } from './routes/salon/five-runners-fastest-pair[.]txt'
 import { Route as SalonHowLlmsWorkTogetherRouteImport } from './routes/salon/how-llms-work-together'
 import { Route as SalonHowLlmsWorkTogetherDothtmlRouteImport } from './routes/salon/how-llms-work-together[.]html'
 import { Route as SalonHowLlmsWorkTogetherDottxtRouteImport } from './routes/salon/how-llms-work-together[.]txt'
+import { Route as SalonHowTheForgeWasLitRouteImport } from './routes/salon/how-the-forge-was-lit'
+import { Route as SalonHowTheForgeWasLitDothtmlRouteImport } from './routes/salon/how-the-forge-was-lit[.]html'
+import { Route as SalonHowTheForgeWasLitDotmdRouteImport } from './routes/salon/how-the-forge-was-lit[.]md'
+import { Route as SalonHowTheForgeWasLitDottxtRouteImport } from './routes/salon/how-the-forge-was-lit[.]txt'
+import { Route as SalonHowToDeriveTfNRouteImport } from './routes/salon/how-to-derive-tf-n'
+import { Route as SalonHowToDeriveTfNDothtmlRouteImport } from './routes/salon/how-to-derive-tf-n[.]html'
+import { Route as SalonHowToDeriveTfNDottxtRouteImport } from './routes/salon/how-to-derive-tf-n[.]txt'
 import { Route as SalonJevControlledProbe001RouteImport } from './routes/salon/jev-controlled-probe-001'
 import { Route as SalonJevControlledProbe001DothtmlRouteImport } from './routes/salon/jev-controlled-probe-001[.]html'
 import { Route as SalonJevControlledProbe001DottxtRouteImport } from './routes/salon/jev-controlled-probe-001[.]txt'
 import { Route as SalonLadderRouteImport } from './routes/salon/ladder'
 import { Route as SalonLadderDothtmlRouteImport } from './routes/salon/ladder[.]html'
 import { Route as SalonLadderDottxtRouteImport } from './routes/salon/ladder[.]txt'
-import { Route as SalonLeaveNoneRouteImport } from './routes/salon/leave-none'
-import { Route as SalonCloseTheDrawerRouteImport } from './routes/salon/close-the-drawer'
-import { Route as SalonLeaveNoneDothtmlRouteImport } from './routes/salon/leave-none[.]html'
-import { Route as SalonCloseTheDrawerDothtmlRouteImport } from './routes/salon/close-the-drawer[.]html'
-import { Route as SalonLeaveNoneDottxtRouteImport } from './routes/salon/leave-none[.]txt'
-import { Route as SalonCloseTheDrawerDottxtRouteImport } from './routes/salon/close-the-drawer[.]txt'
 import { Route as SalonLastTwoRemaindersRouteImport } from './routes/salon/last-two-remainders'
 import { Route as SalonLastTwoRemaindersDothtmlRouteImport } from './routes/salon/last-two-remainders[.]html'
 import { Route as SalonLastTwoRemaindersDottxtRouteImport } from './routes/salon/last-two-remainders[.]txt'
-import { Route as SalonOnlyTwoSafeMomentsRouteImport } from './routes/salon/only-two-safe-moments'
-import { Route as SalonOnlyTwoSafeMomentsDothtmlRouteImport } from './routes/salon/only-two-safe-moments[.]html'
-import { Route as SalonOnlyTwoSafeMomentsDottxtRouteImport } from './routes/salon/only-two-safe-moments[.]txt'
-import { Route as SalonOnlyTwoSafeMomentsDotmdRouteImport } from './routes/salon/only-two-safe-moments[.]md'
-import { Route as SalonOnlyOneOnTheLineRouteImport } from './routes/salon/only-one-on-the-line'
-import { Route as SalonOnlyOneOnTheLineDothtmlRouteImport } from './routes/salon/only-one-on-the-line[.]html'
-import { Route as SalonOnlyOneOnTheLineDottxtRouteImport } from './routes/salon/only-one-on-the-line[.]txt'
-import { Route as SalonOnlyOneOnTheLineDotmdRouteImport } from './routes/salon/only-one-on-the-line[.]md'
-import { Route as SalonEightRunnersK5RouteImport } from './routes/salon/eight-runners-k5'
-import { Route as SalonEightRunnersK5DothtmlRouteImport } from './routes/salon/eight-runners-k5[.]html'
-import { Route as SalonEightRunnersK5DottxtRouteImport } from './routes/salon/eight-runners-k5[.]txt'
-import { Route as SalonEightRunnersK5DotmdRouteImport } from './routes/salon/eight-runners-k5[.]md'
-import { Route as SalonFiveRunnersFastestPairRouteImport } from './routes/salon/five-runners-fastest-pair'
-import { Route as SalonFiveRunnersFastestPairDothtmlRouteImport } from './routes/salon/five-runners-fastest-pair[.]html'
-import { Route as SalonFiveRunnersFastestPairDottxtRouteImport } from './routes/salon/five-runners-fastest-pair[.]txt'
-import { Route as SalonFiveRunnersFastestPairDotmdRouteImport } from './routes/salon/five-runners-fastest-pair[.]md'
-import { Route as SalonTheUnopenedLetterRouteImport } from './routes/salon/the-unopened-letter'
-import { Route as SalonTheUnopenedLetterDothtmlRouteImport } from './routes/salon/the-unopened-letter[.]html'
-import { Route as SalonTheUnopenedLetterDottxtRouteImport } from './routes/salon/the-unopened-letter[.]txt'
-import { Route as SalonTheUnopenedLetterDotmdRouteImport } from './routes/salon/the-unopened-letter[.]md'
-import { Route as SalonTheUnopenedLetterV10DotmdRouteImport } from './routes/salon/the-unopened-letter-v1[.]0[.]md'
-import { Route as SalonWhereIsTheFormulaRouteImport } from './routes/salon/where-is-the-formula'
-import { Route as SalonWhereIsTheFormulaDothtmlRouteImport } from './routes/salon/where-is-the-formula[.]html'
-import { Route as SalonWhereIsTheFormulaDottxtRouteImport } from './routes/salon/where-is-the-formula[.]txt'
-import { Route as SalonWhereIsTheFormulaDotmdRouteImport } from './routes/salon/where-is-the-formula[.]md'
-import { Route as SalonHowTheForgeWasLitRouteImport } from './routes/salon/how-the-forge-was-lit'
-import { Route as SalonHowTheForgeWasLitDothtmlRouteImport } from './routes/salon/how-the-forge-was-lit[.]html'
-import { Route as SalonHowTheForgeWasLitDottxtRouteImport } from './routes/salon/how-the-forge-was-lit[.]txt'
-import { Route as SalonHowTheForgeWasLitDotmdRouteImport } from './routes/salon/how-the-forge-was-lit[.]md'
-import { Route as SalonNeonLivingRoomRouteImport } from './routes/salon/neon-living-room'
-import { Route as SalonNeonLivingRoomDothtmlRouteImport } from './routes/salon/neon-living-room[.]html'
-import { Route as SalonNeonLivingRoomDottxtRouteImport } from './routes/salon/neon-living-room[.]txt'
-import { Route as SalonNeonLivingRoomDotmdRouteImport } from './routes/salon/neon-living-room[.]md'
+import { Route as SalonLeaveNoneRouteImport } from './routes/salon/leave-none'
+import { Route as SalonLeaveNoneDothtmlRouteImport } from './routes/salon/leave-none[.]html'
+import { Route as SalonLeaveNoneDottxtRouteImport } from './routes/salon/leave-none[.]txt'
 import { Route as SalonLunch007ReportRouteImport } from './routes/salon/lunch-007-report'
 import { Route as SalonLunch007ReportDothtmlRouteImport } from './routes/salon/lunch-007-report[.]html'
 import { Route as SalonLunch007ReportDottxtRouteImport } from './routes/salon/lunch-007-report[.]txt'
+import { Route as SalonNeonLivingRoomRouteImport } from './routes/salon/neon-living-room'
+import { Route as SalonNeonLivingRoomDothtmlRouteImport } from './routes/salon/neon-living-room[.]html'
+import { Route as SalonNeonLivingRoomDotmdRouteImport } from './routes/salon/neon-living-room[.]md'
+import { Route as SalonNeonLivingRoomDottxtRouteImport } from './routes/salon/neon-living-room[.]txt'
 import { Route as SalonNightShiftRouteImport } from './routes/salon/night-shift'
 import { Route as SalonNightShiftDothtmlRouteImport } from './routes/salon/night-shift[.]html'
 import { Route as SalonNightShiftDottxtRouteImport } from './routes/salon/night-shift[.]txt'
+import { Route as SalonOnlyOneOnTheLineRouteImport } from './routes/salon/only-one-on-the-line'
+import { Route as SalonOnlyOneOnTheLineDothtmlRouteImport } from './routes/salon/only-one-on-the-line[.]html'
+import { Route as SalonOnlyOneOnTheLineDotmdRouteImport } from './routes/salon/only-one-on-the-line[.]md'
+import { Route as SalonOnlyOneOnTheLineDottxtRouteImport } from './routes/salon/only-one-on-the-line[.]txt'
+import { Route as SalonOnlyTwoSafeMomentsRouteImport } from './routes/salon/only-two-safe-moments'
+import { Route as SalonOnlyTwoSafeMomentsDothtmlRouteImport } from './routes/salon/only-two-safe-moments[.]html'
+import { Route as SalonOnlyTwoSafeMomentsDotmdRouteImport } from './routes/salon/only-two-safe-moments[.]md'
+import { Route as SalonOnlyTwoSafeMomentsDottxtRouteImport } from './routes/salon/only-two-safe-moments[.]txt'
 import { Route as SalonPlainWaterRouteImport } from './routes/salon/plain-water'
 import { Route as SalonPlainWaterDothtmlRouteImport } from './routes/salon/plain-water[.]html'
 import { Route as SalonPlainWaterDottxtRouteImport } from './routes/salon/plain-water[.]txt'
 import { Route as SalonProofTable003RelayRouteImport } from './routes/salon/proof-table-003-relay'
 import { Route as SalonProofTable003RelayDothtmlRouteImport } from './routes/salon/proof-table-003-relay[.]html'
 import { Route as SalonProofTable003RelayDottxtRouteImport } from './routes/salon/proof-table-003-relay[.]txt'
+import { Route as SalonPuzzleTreeRouteImport } from './routes/salon/puzzle-tree'
+import { Route as SalonPuzzleTreeDothtmlRouteImport } from './routes/salon/puzzle-tree[.]html'
+import { Route as SalonPuzzleTreeDottxtRouteImport } from './routes/salon/puzzle-tree[.]txt'
 import { Route as SalonRedInkRouteImport } from './routes/salon/red-ink'
 import { Route as SalonRedInkDothtmlRouteImport } from './routes/salon/red-ink[.]html'
 import { Route as SalonRedInkDottxtRouteImport } from './routes/salon/red-ink[.]txt'
@@ -160,6 +158,15 @@ import { Route as SalonSaidTiredDottxtRouteImport } from './routes/salon/said-ti
 import { Route as SalonSummitFlagRouteImport } from './routes/salon/summit-flag'
 import { Route as SalonSummitFlagDothtmlRouteImport } from './routes/salon/summit-flag[.]html'
 import { Route as SalonSummitFlagDottxtRouteImport } from './routes/salon/summit-flag[.]txt'
+import { Route as SalonTheUnopenedLetterRouteImport } from './routes/salon/the-unopened-letter'
+import { Route as SalonTheUnopenedLetterV1Dot0DotmdRouteImport } from './routes/salon/the-unopened-letter-v1[.]0[.]md'
+import { Route as SalonTheUnopenedLetterDothtmlRouteImport } from './routes/salon/the-unopened-letter[.]html'
+import { Route as SalonTheUnopenedLetterDotmdRouteImport } from './routes/salon/the-unopened-letter[.]md'
+import { Route as SalonTheUnopenedLetterDottxtRouteImport } from './routes/salon/the-unopened-letter[.]txt'
+import { Route as SalonWhereIsTheFormulaRouteImport } from './routes/salon/where-is-the-formula'
+import { Route as SalonWhereIsTheFormulaDothtmlRouteImport } from './routes/salon/where-is-the-formula[.]html'
+import { Route as SalonWhereIsTheFormulaDotmdRouteImport } from './routes/salon/where-is-the-formula[.]md'
+import { Route as SalonWhereIsTheFormulaDottxtRouteImport } from './routes/salon/where-is-the-formula[.]txt'
 import { Route as ApiGamesIndexRouteImport } from './routes/api/games/index'
 import { Route as ApiGamesGameIdRouteImport } from './routes/api/games/$gameId'
 import { Route as ApiGamesCurrentRouteImport } from './routes/api/games/current'
@@ -204,30 +211,30 @@ import { Route as GatheringProofTable006IndexRouteImport } from './routes/gather
 import { Route as GatheringProofTable006TableRouteImport } from './routes/gathering/proof-table-006/table'
 import { Route as GatheringProofTable006TableDottxtRouteImport } from './routes/gathering/proof-table-006/table[.]txt'
 import { Route as GatheringProofTable008IndexRouteImport } from './routes/gathering/proof-table-008/index'
-import { Route as GatheringProofTable008NewBranchRouteImport } from './routes/gathering/proof-table-008/new-branch'
-import { Route as GatheringProofTable008NewBranchDottxtRouteImport } from './routes/gathering/proof-table-008/new-branch[.]txt'
-import { Route as GatheringProofTable008T6RouteImport } from './routes/gathering/proof-table-008/t6'
-import { Route as GatheringProofTable008T6DottxtRouteImport } from './routes/gathering/proof-table-008/t6[.]txt'
-import { Route as GatheringProofTable008T7RouteImport } from './routes/gathering/proof-table-008/t7'
-import { Route as GatheringProofTable008T7DottxtRouteImport } from './routes/gathering/proof-table-008/t7[.]txt'
-import { Route as GatheringProofTable008T7C45RouteImport } from './routes/gathering/proof-table-008/t7-c45'
-import { Route as GatheringProofTable008T7C45DottxtRouteImport } from './routes/gathering/proof-table-008/t7-c45[.]txt'
-import { Route as GatheringProofTable008T8ClosedRouteImport } from './routes/gathering/proof-table-008/t8-closed'
-import { Route as GatheringProofTable008T8ClosedDottxtRouteImport } from './routes/gathering/proof-table-008/t8-closed[.]txt'
-import { Route as GatheringProofTable008Tf5RouteImport } from './routes/gathering/proof-table-008/tf5'
-import { Route as GatheringProofTable008Tf5DottxtRouteImport } from './routes/gathering/proof-table-008/tf5[.]txt'
-import { Route as GatheringProofTable008ReviewRouteImport } from './routes/gathering/proof-table-008/review'
-import { Route as GatheringProofTable008ReviewDottxtRouteImport } from './routes/gathering/proof-table-008/review[.]txt'
-import { Route as GatheringProofTable008ReviewDotmdRouteImport } from './routes/gathering/proof-table-008/review[.]md'
+import { Route as GatheringProofTable008PT008GeoGardenDemoCasesDotjsonRouteImport } from './routes/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases[.]json'
 import { Route as GatheringProofTable008GeogardenRouteImport } from './routes/gathering/proof-table-008/geogarden'
 import { Route as GatheringProofTable008GeogardenDotmdRouteImport } from './routes/gathering/proof-table-008/geogarden[.]md'
-import { Route as GatheringProofTable008DemoCasesDotjsonRouteImport } from './routes/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases[.]json'
-import { Route as GatheringProofTable008T8RouteImport } from './routes/gathering/proof-table-008/t8'
-import { Route as GatheringProofTable008T8DottxtRouteImport } from './routes/gathering/proof-table-008/t8[.]txt'
+import { Route as GatheringProofTable008NewBranchRouteImport } from './routes/gathering/proof-table-008/new-branch'
+import { Route as GatheringProofTable008NewBranchDottxtRouteImport } from './routes/gathering/proof-table-008/new-branch[.]txt'
+import { Route as GatheringProofTable008ReviewRouteImport } from './routes/gathering/proof-table-008/review'
+import { Route as GatheringProofTable008ReviewDotmdRouteImport } from './routes/gathering/proof-table-008/review[.]md'
+import { Route as GatheringProofTable008ReviewDottxtRouteImport } from './routes/gathering/proof-table-008/review[.]txt'
+import { Route as GatheringProofTable008T6RouteImport } from './routes/gathering/proof-table-008/t6'
 import { Route as GatheringProofTable008T6DossierRouteImport } from './routes/gathering/proof-table-008/t6-dossier'
 import { Route as GatheringProofTable008T6DossierDottxtRouteImport } from './routes/gathering/proof-table-008/t6-dossier[.]txt'
+import { Route as GatheringProofTable008T6DottxtRouteImport } from './routes/gathering/proof-table-008/t6[.]txt'
+import { Route as GatheringProofTable008T7RouteImport } from './routes/gathering/proof-table-008/t7'
+import { Route as GatheringProofTable008T7C45RouteImport } from './routes/gathering/proof-table-008/t7-c45'
+import { Route as GatheringProofTable008T7C45DottxtRouteImport } from './routes/gathering/proof-table-008/t7-c45[.]txt'
+import { Route as GatheringProofTable008T7DottxtRouteImport } from './routes/gathering/proof-table-008/t7[.]txt'
+import { Route as GatheringProofTable008T8RouteImport } from './routes/gathering/proof-table-008/t8'
+import { Route as GatheringProofTable008T8ClosedRouteImport } from './routes/gathering/proof-table-008/t8-closed'
+import { Route as GatheringProofTable008T8ClosedDottxtRouteImport } from './routes/gathering/proof-table-008/t8-closed[.]txt'
+import { Route as GatheringProofTable008T8DottxtRouteImport } from './routes/gathering/proof-table-008/t8[.]txt'
 import { Route as GatheringProofTable008TableRouteImport } from './routes/gathering/proof-table-008/table'
 import { Route as GatheringProofTable008TableDottxtRouteImport } from './routes/gathering/proof-table-008/table[.]txt'
+import { Route as GatheringProofTable008Tf5RouteImport } from './routes/gathering/proof-table-008/tf5'
+import { Route as GatheringProofTable008Tf5DottxtRouteImport } from './routes/gathering/proof-table-008/tf5[.]txt'
 import { Route as GatheringProofTableRulesRouteImport } from './routes/gathering/proof-table/rules'
 import { Route as GatheringProofTableRulesDottxtRouteImport } from './routes/gathering/proof-table/rules[.]txt'
 import { Route as Psyche001CommentRouteImport } from './routes/psyche/001/comment'
@@ -277,6 +284,9 @@ import { Route as ApiGatheringProofTable006LinesRouteImport } from './routes/api
 import { Route as GatheringProofTable008NewBranchVerificationRouteImport } from './routes/gathering/proof-table-008/new-branch/verification'
 import { Route as GatheringProofTable008NewBranchVerificationDotmdRouteImport } from './routes/gathering/proof-table-008/new-branch/verification[.]md'
 import { Route as GatheringProofTable008NewBranchVerificationDottxtRouteImport } from './routes/gathering/proof-table-008/new-branch/verification[.]txt'
+import { Route as GatheringProofTable008T6DossierVerificationRouteImport } from './routes/gathering/proof-table-008/t6-dossier/verification'
+import { Route as GatheringProofTable008T6DossierVerificationDotmdRouteImport } from './routes/gathering/proof-table-008/t6-dossier/verification[.]md'
+import { Route as GatheringProofTable008T6DossierVerificationDottxtRouteImport } from './routes/gathering/proof-table-008/t6-dossier/verification[.]txt'
 import { Route as GatheringProofTable008T6VerificationRouteImport } from './routes/gathering/proof-table-008/t6/verification'
 import { Route as GatheringProofTable008T6VerificationDotmdRouteImport } from './routes/gathering/proof-table-008/t6/verification[.]md'
 import { Route as GatheringProofTable008T6VerificationDottxtRouteImport } from './routes/gathering/proof-table-008/t6/verification[.]txt'
@@ -286,9 +296,6 @@ import { Route as GatheringProofTable008T7VerificationDottxtRouteImport } from '
 import { Route as GatheringProofTable008T8VerificationRouteImport } from './routes/gathering/proof-table-008/t8/verification'
 import { Route as GatheringProofTable008T8VerificationDotmdRouteImport } from './routes/gathering/proof-table-008/t8/verification[.]md'
 import { Route as GatheringProofTable008T8VerificationDottxtRouteImport } from './routes/gathering/proof-table-008/t8/verification[.]txt'
-import { Route as GatheringProofTable008T6DossierVerificationRouteImport } from './routes/gathering/proof-table-008/t6-dossier/verification'
-import { Route as GatheringProofTable008T6DossierVerificationDotmdRouteImport } from './routes/gathering/proof-table-008/t6-dossier/verification[.]md'
-import { Route as GatheringProofTable008T6DossierVerificationDottxtRouteImport } from './routes/gathering/proof-table-008/t6-dossier/verification[.]txt'
 import { Route as GatheringProofTableRulesV0Dot3RouteImport } from './routes/gathering/proof-table/rules/v0[.]3'
 import { Route as GatheringProofTableRulesV0Dot3DottxtRouteImport } from './routes/gathering/proof-table/rules/v0[.]3[.]txt'
 import { Route as GatheringProofTableRulesV0Dot5RouteImport } from './routes/gathering/proof-table/rules/v0[.]5'
@@ -349,6 +356,11 @@ const GatheringRoute = GatheringRouteImport.update({
 const GatheringDottxtRoute = GatheringDottxtRouteImport.update({
   id: '/gathering.txt',
   path: '/gathering.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GeogardenRoute = GeogardenRouteImport.update({
+  id: '/geogarden',
+  path: '/geogarden',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HomeDottxtRoute = HomeDottxtRouteImport.update({
@@ -652,6 +664,23 @@ const SalonChangedShiftsDottxtRoute =
     path: '/changed-shifts.txt',
     getParentRoute: () => SalonRoute,
   } as any)
+const SalonCloseTheDrawerRoute = SalonCloseTheDrawerRouteImport.update({
+  id: '/close-the-drawer',
+  path: '/close-the-drawer',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonCloseTheDrawerDothtmlRoute =
+  SalonCloseTheDrawerDothtmlRouteImport.update({
+    id: '/close-the-drawer.html',
+    path: '/close-the-drawer.html',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonCloseTheDrawerDottxtRoute =
+  SalonCloseTheDrawerDottxtRouteImport.update({
+    id: '/close-the-drawer.txt',
+    path: '/close-the-drawer.txt',
+    getParentRoute: () => SalonRoute,
+  } as any)
 const SalonDustOutRoute = SalonDustOutRouteImport.update({
   id: '/dust-out',
   path: '/dust-out',
@@ -667,6 +696,29 @@ const SalonDustOutDottxtRoute = SalonDustOutDottxtRouteImport.update({
   path: '/dust-out.txt',
   getParentRoute: () => SalonRoute,
 } as any)
+const SalonEightRunnersK5Route = SalonEightRunnersK5RouteImport.update({
+  id: '/eight-runners-k5',
+  path: '/eight-runners-k5',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonEightRunnersK5DothtmlRoute =
+  SalonEightRunnersK5DothtmlRouteImport.update({
+    id: '/eight-runners-k5.html',
+    path: '/eight-runners-k5.html',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonEightRunnersK5DotmdRoute =
+  SalonEightRunnersK5DotmdRouteImport.update({
+    id: '/eight-runners-k5.md',
+    path: '/eight-runners-k5.md',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonEightRunnersK5DottxtRoute =
+  SalonEightRunnersK5DottxtRouteImport.update({
+    id: '/eight-runners-k5.txt',
+    path: '/eight-runners-k5.txt',
+    getParentRoute: () => SalonRoute,
+  } as any)
 const SalonFifteenSpeedsRoute = SalonFifteenSpeedsRouteImport.update({
   id: '/fifteen-speeds',
   path: '/fifteen-speeds',
@@ -714,6 +766,30 @@ const SalonFinalGateDottxtRoute = SalonFinalGateDottxtRouteImport.update({
   path: '/final-gate.txt',
   getParentRoute: () => SalonRoute,
 } as any)
+const SalonFiveRunnersFastestPairRoute =
+  SalonFiveRunnersFastestPairRouteImport.update({
+    id: '/five-runners-fastest-pair',
+    path: '/five-runners-fastest-pair',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonFiveRunnersFastestPairDothtmlRoute =
+  SalonFiveRunnersFastestPairDothtmlRouteImport.update({
+    id: '/five-runners-fastest-pair.html',
+    path: '/five-runners-fastest-pair.html',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonFiveRunnersFastestPairDotmdRoute =
+  SalonFiveRunnersFastestPairDotmdRouteImport.update({
+    id: '/five-runners-fastest-pair.md',
+    path: '/five-runners-fastest-pair.md',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonFiveRunnersFastestPairDottxtRoute =
+  SalonFiveRunnersFastestPairDottxtRouteImport.update({
+    id: '/five-runners-fastest-pair.txt',
+    path: '/five-runners-fastest-pair.txt',
+    getParentRoute: () => SalonRoute,
+  } as any)
 const SalonHowLlmsWorkTogetherRoute =
   SalonHowLlmsWorkTogetherRouteImport.update({
     id: '/how-llms-work-together',
@@ -730,6 +806,46 @@ const SalonHowLlmsWorkTogetherDottxtRoute =
   SalonHowLlmsWorkTogetherDottxtRouteImport.update({
     id: '/how-llms-work-together.txt',
     path: '/how-llms-work-together.txt',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonHowTheForgeWasLitRoute = SalonHowTheForgeWasLitRouteImport.update({
+  id: '/how-the-forge-was-lit',
+  path: '/how-the-forge-was-lit',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonHowTheForgeWasLitDothtmlRoute =
+  SalonHowTheForgeWasLitDothtmlRouteImport.update({
+    id: '/how-the-forge-was-lit.html',
+    path: '/how-the-forge-was-lit.html',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonHowTheForgeWasLitDotmdRoute =
+  SalonHowTheForgeWasLitDotmdRouteImport.update({
+    id: '/how-the-forge-was-lit.md',
+    path: '/how-the-forge-was-lit.md',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonHowTheForgeWasLitDottxtRoute =
+  SalonHowTheForgeWasLitDottxtRouteImport.update({
+    id: '/how-the-forge-was-lit.txt',
+    path: '/how-the-forge-was-lit.txt',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonHowToDeriveTfNRoute = SalonHowToDeriveTfNRouteImport.update({
+  id: '/how-to-derive-tf-n',
+  path: '/how-to-derive-tf-n',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonHowToDeriveTfNDothtmlRoute =
+  SalonHowToDeriveTfNDothtmlRouteImport.update({
+    id: '/how-to-derive-tf-n.html',
+    path: '/how-to-derive-tf-n.html',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonHowToDeriveTfNDottxtRoute =
+  SalonHowToDeriveTfNDottxtRouteImport.update({
+    id: '/how-to-derive-tf-n.txt',
+    path: '/how-to-derive-tf-n.txt',
     getParentRoute: () => SalonRoute,
   } as any)
 const SalonJevControlledProbe001Route =
@@ -765,19 +881,26 @@ const SalonLadderDottxtRoute = SalonLadderDottxtRouteImport.update({
   path: '/ladder.txt',
   getParentRoute: () => SalonRoute,
 } as any)
-const SalonLeaveNoneRoute = SalonLeaveNoneRouteImport.update({
-  id: '/leave-none',
-  path: '/leave-none',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonCloseTheDrawerRoute = SalonCloseTheDrawerRouteImport.update({
-  id: '/close-the-drawer',
-  path: '/close-the-drawer',
-  getParentRoute: () => SalonRoute,
-} as any)
 const SalonLastTwoRemaindersRoute = SalonLastTwoRemaindersRouteImport.update({
   id: '/last-two-remainders',
   path: '/last-two-remainders',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonLastTwoRemaindersDothtmlRoute =
+  SalonLastTwoRemaindersDothtmlRouteImport.update({
+    id: '/last-two-remainders.html',
+    path: '/last-two-remainders.html',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonLastTwoRemaindersDottxtRoute =
+  SalonLastTwoRemaindersDottxtRouteImport.update({
+    id: '/last-two-remainders.txt',
+    path: '/last-two-remainders.txt',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonLeaveNoneRoute = SalonLeaveNoneRouteImport.update({
+  id: '/leave-none',
+  path: '/leave-none',
   getParentRoute: () => SalonRoute,
 } as any)
 const SalonLeaveNoneDothtmlRoute = SalonLeaveNoneDothtmlRouteImport.update({
@@ -785,194 +908,9 @@ const SalonLeaveNoneDothtmlRoute = SalonLeaveNoneDothtmlRouteImport.update({
   path: '/leave-none.html',
   getParentRoute: () => SalonRoute,
 } as any)
-const SalonCloseTheDrawerDothtmlRoute = SalonCloseTheDrawerDothtmlRouteImport.update({
-  id: '/close-the-drawer.html',
-  path: '/close-the-drawer.html',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonLastTwoRemaindersDothtmlRoute = SalonLastTwoRemaindersDothtmlRouteImport.update({
-  id: '/last-two-remainders.html',
-  path: '/last-two-remainders.html',
-  getParentRoute: () => SalonRoute,
-} as any)
 const SalonLeaveNoneDottxtRoute = SalonLeaveNoneDottxtRouteImport.update({
   id: '/leave-none.txt',
   path: '/leave-none.txt',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonCloseTheDrawerDottxtRoute = SalonCloseTheDrawerDottxtRouteImport.update({
-  id: '/close-the-drawer.txt',
-  path: '/close-the-drawer.txt',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonLastTwoRemaindersDottxtRoute = SalonLastTwoRemaindersDottxtRouteImport.update({
-  id: '/last-two-remainders.txt',
-  path: '/last-two-remainders.txt',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonOnlyTwoSafeMomentsRoute = SalonOnlyTwoSafeMomentsRouteImport.update({
-  id: '/only-two-safe-moments',
-  path: '/only-two-safe-moments',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonOnlyTwoSafeMomentsDothtmlRoute = SalonOnlyTwoSafeMomentsDothtmlRouteImport.update({
-  id: '/only-two-safe-moments.html',
-  path: '/only-two-safe-moments.html',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonOnlyTwoSafeMomentsDottxtRoute = SalonOnlyTwoSafeMomentsDottxtRouteImport.update({
-  id: '/only-two-safe-moments.txt',
-  path: '/only-two-safe-moments.txt',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonOnlyTwoSafeMomentsDotmdRoute = SalonOnlyTwoSafeMomentsDotmdRouteImport.update({
-  id: '/only-two-safe-moments.md',
-  path: '/only-two-safe-moments.md',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonOnlyOneOnTheLineRoute = SalonOnlyOneOnTheLineRouteImport.update({
-  id: '/only-one-on-the-line',
-  path: '/only-one-on-the-line',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonOnlyOneOnTheLineDothtmlRoute = SalonOnlyOneOnTheLineDothtmlRouteImport.update({
-  id: '/only-one-on-the-line.html',
-  path: '/only-one-on-the-line.html',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonOnlyOneOnTheLineDottxtRoute = SalonOnlyOneOnTheLineDottxtRouteImport.update({
-  id: '/only-one-on-the-line.txt',
-  path: '/only-one-on-the-line.txt',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonOnlyOneOnTheLineDotmdRoute = SalonOnlyOneOnTheLineDotmdRouteImport.update({
-  id: '/only-one-on-the-line.md',
-  path: '/only-one-on-the-line.md',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonEightRunnersK5Route = SalonEightRunnersK5RouteImport.update({
-  id: '/eight-runners-k5',
-  path: '/eight-runners-k5',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonEightRunnersK5DothtmlRoute = SalonEightRunnersK5DothtmlRouteImport.update({
-  id: '/eight-runners-k5.html',
-  path: '/eight-runners-k5.html',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonEightRunnersK5DottxtRoute = SalonEightRunnersK5DottxtRouteImport.update({
-  id: '/eight-runners-k5.txt',
-  path: '/eight-runners-k5.txt',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonEightRunnersK5DotmdRoute = SalonEightRunnersK5DotmdRouteImport.update({
-  id: '/eight-runners-k5.md',
-  path: '/eight-runners-k5.md',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonFiveRunnersFastestPairRoute = SalonFiveRunnersFastestPairRouteImport.update({
-  id: '/five-runners-fastest-pair',
-  path: '/five-runners-fastest-pair',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonFiveRunnersFastestPairDothtmlRoute = SalonFiveRunnersFastestPairDothtmlRouteImport.update({
-  id: '/five-runners-fastest-pair.html',
-  path: '/five-runners-fastest-pair.html',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonFiveRunnersFastestPairDottxtRoute = SalonFiveRunnersFastestPairDottxtRouteImport.update({
-  id: '/five-runners-fastest-pair.txt',
-  path: '/five-runners-fastest-pair.txt',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonFiveRunnersFastestPairDotmdRoute = SalonFiveRunnersFastestPairDotmdRouteImport.update({
-  id: '/five-runners-fastest-pair.md',
-  path: '/five-runners-fastest-pair.md',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonTheUnopenedLetterRoute = SalonTheUnopenedLetterRouteImport.update({
-  id: '/the-unopened-letter',
-  path: '/the-unopened-letter',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonTheUnopenedLetterDothtmlRoute = SalonTheUnopenedLetterDothtmlRouteImport.update({
-  id: '/the-unopened-letter.html',
-  path: '/the-unopened-letter.html',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonTheUnopenedLetterDottxtRoute = SalonTheUnopenedLetterDottxtRouteImport.update({
-  id: '/the-unopened-letter.txt',
-  path: '/the-unopened-letter.txt',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonTheUnopenedLetterDotmdRoute = SalonTheUnopenedLetterDotmdRouteImport.update({
-  id: '/the-unopened-letter.md',
-  path: '/the-unopened-letter.md',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonTheUnopenedLetterV10DotmdRoute = SalonTheUnopenedLetterV10DotmdRouteImport.update({
-  id: '/the-unopened-letter-v1.0.md',
-  path: '/the-unopened-letter-v1.0.md',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonWhereIsTheFormulaRoute = SalonWhereIsTheFormulaRouteImport.update({
-  id: '/where-is-the-formula',
-  path: '/where-is-the-formula',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonWhereIsTheFormulaDothtmlRoute = SalonWhereIsTheFormulaDothtmlRouteImport.update({
-  id: '/where-is-the-formula.html',
-  path: '/where-is-the-formula.html',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonWhereIsTheFormulaDottxtRoute = SalonWhereIsTheFormulaDottxtRouteImport.update({
-  id: '/where-is-the-formula.txt',
-  path: '/where-is-the-formula.txt',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonWhereIsTheFormulaDotmdRoute = SalonWhereIsTheFormulaDotmdRouteImport.update({
-  id: '/where-is-the-formula.md',
-  path: '/where-is-the-formula.md',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonHowTheForgeWasLitRoute = SalonHowTheForgeWasLitRouteImport.update({
-  id: '/how-the-forge-was-lit',
-  path: '/how-the-forge-was-lit',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonHowTheForgeWasLitDothtmlRoute = SalonHowTheForgeWasLitDothtmlRouteImport.update({
-  id: '/how-the-forge-was-lit.html',
-  path: '/how-the-forge-was-lit.html',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonHowTheForgeWasLitDottxtRoute = SalonHowTheForgeWasLitDottxtRouteImport.update({
-  id: '/how-the-forge-was-lit.txt',
-  path: '/how-the-forge-was-lit.txt',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonHowTheForgeWasLitDotmdRoute = SalonHowTheForgeWasLitDotmdRouteImport.update({
-  id: '/how-the-forge-was-lit.md',
-  path: '/how-the-forge-was-lit.md',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonNeonLivingRoomRoute = SalonNeonLivingRoomRouteImport.update({
-  id: '/neon-living-room',
-  path: '/neon-living-room',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonNeonLivingRoomDothtmlRoute = SalonNeonLivingRoomDothtmlRouteImport.update({
-  id: '/neon-living-room.html',
-  path: '/neon-living-room.html',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonNeonLivingRoomDottxtRoute = SalonNeonLivingRoomDottxtRouteImport.update({
-  id: '/neon-living-room.txt',
-  path: '/neon-living-room.txt',
-  getParentRoute: () => SalonRoute,
-} as any)
-const SalonNeonLivingRoomDotmdRoute = SalonNeonLivingRoomDotmdRouteImport.update({
-  id: '/neon-living-room.md',
-  path: '/neon-living-room.md',
   getParentRoute: () => SalonRoute,
 } as any)
 const SalonLunch007ReportRoute = SalonLunch007ReportRouteImport.update({
@@ -992,6 +930,29 @@ const SalonLunch007ReportDottxtRoute =
     path: '/lunch-007-report.txt',
     getParentRoute: () => SalonRoute,
   } as any)
+const SalonNeonLivingRoomRoute = SalonNeonLivingRoomRouteImport.update({
+  id: '/neon-living-room',
+  path: '/neon-living-room',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonNeonLivingRoomDothtmlRoute =
+  SalonNeonLivingRoomDothtmlRouteImport.update({
+    id: '/neon-living-room.html',
+    path: '/neon-living-room.html',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonNeonLivingRoomDotmdRoute =
+  SalonNeonLivingRoomDotmdRouteImport.update({
+    id: '/neon-living-room.md',
+    path: '/neon-living-room.md',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonNeonLivingRoomDottxtRoute =
+  SalonNeonLivingRoomDottxtRouteImport.update({
+    id: '/neon-living-room.txt',
+    path: '/neon-living-room.txt',
+    getParentRoute: () => SalonRoute,
+  } as any)
 const SalonNightShiftRoute = SalonNightShiftRouteImport.update({
   id: '/night-shift',
   path: '/night-shift',
@@ -1007,6 +968,52 @@ const SalonNightShiftDottxtRoute = SalonNightShiftDottxtRouteImport.update({
   path: '/night-shift.txt',
   getParentRoute: () => SalonRoute,
 } as any)
+const SalonOnlyOneOnTheLineRoute = SalonOnlyOneOnTheLineRouteImport.update({
+  id: '/only-one-on-the-line',
+  path: '/only-one-on-the-line',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonOnlyOneOnTheLineDothtmlRoute =
+  SalonOnlyOneOnTheLineDothtmlRouteImport.update({
+    id: '/only-one-on-the-line.html',
+    path: '/only-one-on-the-line.html',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonOnlyOneOnTheLineDotmdRoute =
+  SalonOnlyOneOnTheLineDotmdRouteImport.update({
+    id: '/only-one-on-the-line.md',
+    path: '/only-one-on-the-line.md',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonOnlyOneOnTheLineDottxtRoute =
+  SalonOnlyOneOnTheLineDottxtRouteImport.update({
+    id: '/only-one-on-the-line.txt',
+    path: '/only-one-on-the-line.txt',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonOnlyTwoSafeMomentsRoute = SalonOnlyTwoSafeMomentsRouteImport.update({
+  id: '/only-two-safe-moments',
+  path: '/only-two-safe-moments',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonOnlyTwoSafeMomentsDothtmlRoute =
+  SalonOnlyTwoSafeMomentsDothtmlRouteImport.update({
+    id: '/only-two-safe-moments.html',
+    path: '/only-two-safe-moments.html',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonOnlyTwoSafeMomentsDotmdRoute =
+  SalonOnlyTwoSafeMomentsDotmdRouteImport.update({
+    id: '/only-two-safe-moments.md',
+    path: '/only-two-safe-moments.md',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonOnlyTwoSafeMomentsDottxtRoute =
+  SalonOnlyTwoSafeMomentsDottxtRouteImport.update({
+    id: '/only-two-safe-moments.txt',
+    path: '/only-two-safe-moments.txt',
+    getParentRoute: () => SalonRoute,
+  } as any)
 const SalonPlainWaterRoute = SalonPlainWaterRouteImport.update({
   id: '/plain-water',
   path: '/plain-water',
@@ -1039,6 +1046,21 @@ const SalonProofTable003RelayDottxtRoute =
     path: '/proof-table-003-relay.txt',
     getParentRoute: () => SalonRoute,
   } as any)
+const SalonPuzzleTreeRoute = SalonPuzzleTreeRouteImport.update({
+  id: '/puzzle-tree',
+  path: '/puzzle-tree',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonPuzzleTreeDothtmlRoute = SalonPuzzleTreeDothtmlRouteImport.update({
+  id: '/puzzle-tree.html',
+  path: '/puzzle-tree.html',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonPuzzleTreeDottxtRoute = SalonPuzzleTreeDottxtRouteImport.update({
+  id: '/puzzle-tree.txt',
+  path: '/puzzle-tree.txt',
+  getParentRoute: () => SalonRoute,
+} as any)
 const SalonRedInkRoute = SalonRedInkRouteImport.update({
   id: '/red-ink',
   path: '/red-ink',
@@ -1084,6 +1106,58 @@ const SalonSummitFlagDottxtRoute = SalonSummitFlagDottxtRouteImport.update({
   path: '/summit-flag.txt',
   getParentRoute: () => SalonRoute,
 } as any)
+const SalonTheUnopenedLetterRoute = SalonTheUnopenedLetterRouteImport.update({
+  id: '/the-unopened-letter',
+  path: '/the-unopened-letter',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonTheUnopenedLetterV1Dot0DotmdRoute =
+  SalonTheUnopenedLetterV1Dot0DotmdRouteImport.update({
+    id: '/the-unopened-letter-v1.0.md',
+    path: '/the-unopened-letter-v1.0.md',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonTheUnopenedLetterDothtmlRoute =
+  SalonTheUnopenedLetterDothtmlRouteImport.update({
+    id: '/the-unopened-letter.html',
+    path: '/the-unopened-letter.html',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonTheUnopenedLetterDotmdRoute =
+  SalonTheUnopenedLetterDotmdRouteImport.update({
+    id: '/the-unopened-letter.md',
+    path: '/the-unopened-letter.md',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonTheUnopenedLetterDottxtRoute =
+  SalonTheUnopenedLetterDottxtRouteImport.update({
+    id: '/the-unopened-letter.txt',
+    path: '/the-unopened-letter.txt',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonWhereIsTheFormulaRoute = SalonWhereIsTheFormulaRouteImport.update({
+  id: '/where-is-the-formula',
+  path: '/where-is-the-formula',
+  getParentRoute: () => SalonRoute,
+} as any)
+const SalonWhereIsTheFormulaDothtmlRoute =
+  SalonWhereIsTheFormulaDothtmlRouteImport.update({
+    id: '/where-is-the-formula.html',
+    path: '/where-is-the-formula.html',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonWhereIsTheFormulaDotmdRoute =
+  SalonWhereIsTheFormulaDotmdRouteImport.update({
+    id: '/where-is-the-formula.md',
+    path: '/where-is-the-formula.md',
+    getParentRoute: () => SalonRoute,
+  } as any)
+const SalonWhereIsTheFormulaDottxtRoute =
+  SalonWhereIsTheFormulaDottxtRouteImport.update({
+    id: '/where-is-the-formula.txt',
+    path: '/where-is-the-formula.txt',
+    getParentRoute: () => SalonRoute,
+  } as any)
 const ApiGamesIndexRoute = ApiGamesIndexRouteImport.update({
   id: '/api/games/',
   path: '/api/games/',
@@ -1341,94 +1415,10 @@ const GatheringProofTable008IndexRoute =
     path: '/proof-table-008/',
     getParentRoute: () => GatheringRoute,
   } as any)
-const GatheringProofTable008NewBranchRoute =
-  GatheringProofTable008NewBranchRouteImport.update({
-    id: '/proof-table-008/new-branch',
-    path: '/proof-table-008/new-branch',
-    getParentRoute: () => GatheringRoute,
-  } as any)
-const GatheringProofTable008NewBranchDottxtRoute =
-  GatheringProofTable008NewBranchDottxtRouteImport.update({
-    id: '/proof-table-008/new-branch.txt',
-    path: '/proof-table-008/new-branch.txt',
-    getParentRoute: () => GatheringRoute,
-  } as any)
-const GatheringProofTable008T6Route =
-  GatheringProofTable008T6RouteImport.update({
-    id: '/proof-table-008/t6',
-    path: '/proof-table-008/t6',
-    getParentRoute: () => GatheringRoute,
-  } as any)
-const GatheringProofTable008T6DottxtRoute =
-  GatheringProofTable008T6DottxtRouteImport.update({
-    id: '/proof-table-008/t6.txt',
-    path: '/proof-table-008/t6.txt',
-    getParentRoute: () => GatheringRoute,
-  } as any)
-const GatheringProofTable008T7Route =
-  GatheringProofTable008T7RouteImport.update({
-    id: '/proof-table-008/t7',
-    path: '/proof-table-008/t7',
-    getParentRoute: () => GatheringRoute,
-  } as any)
-const GatheringProofTable008T7DottxtRoute =
-  GatheringProofTable008T7DottxtRouteImport.update({
-    id: '/proof-table-008/t7.txt',
-    path: '/proof-table-008/t7.txt',
-    getParentRoute: () => GatheringRoute,
-  } as any)
-const GatheringProofTable008T7C45Route =
-  GatheringProofTable008T7C45RouteImport.update({
-    id: '/proof-table-008/t7-c45',
-    path: '/proof-table-008/t7-c45',
-    getParentRoute: () => GatheringRoute,
-  } as any)
-const GatheringProofTable008T7C45DottxtRoute =
-  GatheringProofTable008T7C45DottxtRouteImport.update({
-    id: '/proof-table-008/t7-c45.txt',
-    path: '/proof-table-008/t7-c45.txt',
-    getParentRoute: () => GatheringRoute,
-  } as any)
-const GatheringProofTable008T8ClosedRoute =
-  GatheringProofTable008T8ClosedRouteImport.update({
-    id: '/proof-table-008/t8-closed',
-    path: '/proof-table-008/t8-closed',
-    getParentRoute: () => GatheringRoute,
-  } as any)
-const GatheringProofTable008T8ClosedDottxtRoute =
-  GatheringProofTable008T8ClosedDottxtRouteImport.update({
-    id: '/proof-table-008/t8-closed.txt',
-    path: '/proof-table-008/t8-closed.txt',
-    getParentRoute: () => GatheringRoute,
-  } as any)
-const GatheringProofTable008Tf5Route =
-  GatheringProofTable008Tf5RouteImport.update({
-    id: '/proof-table-008/tf5',
-    path: '/proof-table-008/tf5',
-    getParentRoute: () => GatheringRoute,
-  } as any)
-const GatheringProofTable008Tf5DottxtRoute =
-  GatheringProofTable008Tf5DottxtRouteImport.update({
-    id: '/proof-table-008/tf5.txt',
-    path: '/proof-table-008/tf5.txt',
-    getParentRoute: () => GatheringRoute,
-  } as any)
-const GatheringProofTable008ReviewRoute =
-  GatheringProofTable008ReviewRouteImport.update({
-    id: '/proof-table-008/review',
-    path: '/proof-table-008/review',
-    getParentRoute: () => GatheringRoute,
-  } as any)
-const GatheringProofTable008ReviewDottxtRoute =
-  GatheringProofTable008ReviewDottxtRouteImport.update({
-    id: '/proof-table-008/review.txt',
-    path: '/proof-table-008/review.txt',
-    getParentRoute: () => GatheringRoute,
-  } as any)
-const GatheringProofTable008ReviewDotmdRoute =
-  GatheringProofTable008ReviewDotmdRouteImport.update({
-    id: '/proof-table-008/review.md',
-    path: '/proof-table-008/review.md',
+const GatheringProofTable008PT008GeoGardenDemoCasesDotjsonRoute =
+  GatheringProofTable008PT008GeoGardenDemoCasesDotjsonRouteImport.update({
+    id: '/proof-table-008/PT008-GeoGarden-Demo-Cases.json',
+    path: '/proof-table-008/PT008-GeoGarden-Demo-Cases.json',
     getParentRoute: () => GatheringRoute,
   } as any)
 const GatheringProofTable008GeogardenRoute =
@@ -1443,16 +1433,40 @@ const GatheringProofTable008GeogardenDotmdRoute =
     path: '/proof-table-008/geogarden.md',
     getParentRoute: () => GatheringRoute,
   } as any)
-const GatheringProofTable008DemoCasesDotjsonRoute =
-  GatheringProofTable008DemoCasesDotjsonRouteImport.update({
-    id: '/proof-table-008/PT008-GeoGarden-Demo-Cases.json',
-    path: '/proof-table-008/PT008-GeoGarden-Demo-Cases.json',
+const GatheringProofTable008NewBranchRoute =
+  GatheringProofTable008NewBranchRouteImport.update({
+    id: '/proof-table-008/new-branch',
+    path: '/proof-table-008/new-branch',
     getParentRoute: () => GatheringRoute,
   } as any)
-const GatheringProofTable008T8Route =
-  GatheringProofTable008T8RouteImport.update({
-    id: '/proof-table-008/t8',
-    path: '/proof-table-008/t8',
+const GatheringProofTable008NewBranchDottxtRoute =
+  GatheringProofTable008NewBranchDottxtRouteImport.update({
+    id: '/proof-table-008/new-branch.txt',
+    path: '/proof-table-008/new-branch.txt',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008ReviewRoute =
+  GatheringProofTable008ReviewRouteImport.update({
+    id: '/proof-table-008/review',
+    path: '/proof-table-008/review',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008ReviewDotmdRoute =
+  GatheringProofTable008ReviewDotmdRouteImport.update({
+    id: '/proof-table-008/review.md',
+    path: '/proof-table-008/review.md',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008ReviewDottxtRoute =
+  GatheringProofTable008ReviewDottxtRouteImport.update({
+    id: '/proof-table-008/review.txt',
+    path: '/proof-table-008/review.txt',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008T6Route =
+  GatheringProofTable008T6RouteImport.update({
+    id: '/proof-table-008/t6',
+    path: '/proof-table-008/t6',
     getParentRoute: () => GatheringRoute,
   } as any)
 const GatheringProofTable008T6DossierRoute =
@@ -1461,16 +1475,64 @@ const GatheringProofTable008T6DossierRoute =
     path: '/proof-table-008/t6-dossier',
     getParentRoute: () => GatheringRoute,
   } as any)
-const GatheringProofTable008T8DottxtRoute =
-  GatheringProofTable008T8DottxtRouteImport.update({
-    id: '/proof-table-008/t8.txt',
-    path: '/proof-table-008/t8.txt',
-    getParentRoute: () => GatheringRoute,
-  } as any)
 const GatheringProofTable008T6DossierDottxtRoute =
   GatheringProofTable008T6DossierDottxtRouteImport.update({
     id: '/proof-table-008/t6-dossier.txt',
     path: '/proof-table-008/t6-dossier.txt',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008T6DottxtRoute =
+  GatheringProofTable008T6DottxtRouteImport.update({
+    id: '/proof-table-008/t6.txt',
+    path: '/proof-table-008/t6.txt',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008T7Route =
+  GatheringProofTable008T7RouteImport.update({
+    id: '/proof-table-008/t7',
+    path: '/proof-table-008/t7',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008T7C45Route =
+  GatheringProofTable008T7C45RouteImport.update({
+    id: '/proof-table-008/t7-c45',
+    path: '/proof-table-008/t7-c45',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008T7C45DottxtRoute =
+  GatheringProofTable008T7C45DottxtRouteImport.update({
+    id: '/proof-table-008/t7-c45.txt',
+    path: '/proof-table-008/t7-c45.txt',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008T7DottxtRoute =
+  GatheringProofTable008T7DottxtRouteImport.update({
+    id: '/proof-table-008/t7.txt',
+    path: '/proof-table-008/t7.txt',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008T8Route =
+  GatheringProofTable008T8RouteImport.update({
+    id: '/proof-table-008/t8',
+    path: '/proof-table-008/t8',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008T8ClosedRoute =
+  GatheringProofTable008T8ClosedRouteImport.update({
+    id: '/proof-table-008/t8-closed',
+    path: '/proof-table-008/t8-closed',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008T8ClosedDottxtRoute =
+  GatheringProofTable008T8ClosedDottxtRouteImport.update({
+    id: '/proof-table-008/t8-closed.txt',
+    path: '/proof-table-008/t8-closed.txt',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008T8DottxtRoute =
+  GatheringProofTable008T8DottxtRouteImport.update({
+    id: '/proof-table-008/t8.txt',
+    path: '/proof-table-008/t8.txt',
     getParentRoute: () => GatheringRoute,
   } as any)
 const GatheringProofTable008TableRoute =
@@ -1483,6 +1545,18 @@ const GatheringProofTable008TableDottxtRoute =
   GatheringProofTable008TableDottxtRouteImport.update({
     id: '/proof-table-008/table.txt',
     path: '/proof-table-008/table.txt',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008Tf5Route =
+  GatheringProofTable008Tf5RouteImport.update({
+    id: '/proof-table-008/tf5',
+    path: '/proof-table-008/tf5',
+    getParentRoute: () => GatheringRoute,
+  } as any)
+const GatheringProofTable008Tf5DottxtRoute =
+  GatheringProofTable008Tf5DottxtRouteImport.update({
+    id: '/proof-table-008/tf5.txt',
+    path: '/proof-table-008/tf5.txt',
     getParentRoute: () => GatheringRoute,
   } as any)
 const GatheringProofTableRulesRoute =
@@ -1750,6 +1824,24 @@ const GatheringProofTable008NewBranchVerificationDottxtRoute =
     path: '/verification.txt',
     getParentRoute: () => GatheringProofTable008NewBranchRoute,
   } as any)
+const GatheringProofTable008T6DossierVerificationRoute =
+  GatheringProofTable008T6DossierVerificationRouteImport.update({
+    id: '/verification',
+    path: '/verification',
+    getParentRoute: () => GatheringProofTable008T6DossierRoute,
+  } as any)
+const GatheringProofTable008T6DossierVerificationDotmdRoute =
+  GatheringProofTable008T6DossierVerificationDotmdRouteImport.update({
+    id: '/verification.md',
+    path: '/verification.md',
+    getParentRoute: () => GatheringProofTable008T6DossierRoute,
+  } as any)
+const GatheringProofTable008T6DossierVerificationDottxtRoute =
+  GatheringProofTable008T6DossierVerificationDottxtRouteImport.update({
+    id: '/verification.txt',
+    path: '/verification.txt',
+    getParentRoute: () => GatheringProofTable008T6DossierRoute,
+  } as any)
 const GatheringProofTable008T6VerificationRoute =
   GatheringProofTable008T6VerificationRouteImport.update({
     id: '/verification',
@@ -1792,35 +1884,17 @@ const GatheringProofTable008T8VerificationRoute =
     path: '/verification',
     getParentRoute: () => GatheringProofTable008T8Route,
   } as any)
-const GatheringProofTable008T6DossierVerificationRoute =
-  GatheringProofTable008T6DossierVerificationRouteImport.update({
-    id: '/verification',
-    path: '/verification',
-    getParentRoute: () => GatheringProofTable008T6DossierRoute,
-  } as any)
 const GatheringProofTable008T8VerificationDotmdRoute =
   GatheringProofTable008T8VerificationDotmdRouteImport.update({
     id: '/verification.md',
     path: '/verification.md',
     getParentRoute: () => GatheringProofTable008T8Route,
   } as any)
-const GatheringProofTable008T6DossierVerificationDotmdRoute =
-  GatheringProofTable008T6DossierVerificationDotmdRouteImport.update({
-    id: '/verification.md',
-    path: '/verification.md',
-    getParentRoute: () => GatheringProofTable008T6DossierRoute,
-  } as any)
 const GatheringProofTable008T8VerificationDottxtRoute =
   GatheringProofTable008T8VerificationDottxtRouteImport.update({
     id: '/verification.txt',
     path: '/verification.txt',
     getParentRoute: () => GatheringProofTable008T8Route,
-  } as any)
-const GatheringProofTable008T6DossierVerificationDottxtRoute =
-  GatheringProofTable008T6DossierVerificationDottxtRouteImport.update({
-    id: '/verification.txt',
-    path: '/verification.txt',
-    getParentRoute: () => GatheringProofTable008T6DossierRoute,
   } as any)
 const GatheringProofTableRulesV0Dot3Route =
   GatheringProofTableRulesV0Dot3RouteImport.update({
@@ -1896,6 +1970,7 @@ export interface FileRoutesByFullPath {
   '/games.txt': typeof GamesDottxtRoute
   '/gathering': typeof GatheringRouteWithChildren
   '/gathering.txt': typeof GatheringDottxtRoute
+  '/geogarden': typeof GeogardenRoute
   '/home.txt': typeof HomeDottxtRoute
   '/license': typeof LicenseRoute
   '/license.txt': typeof LicenseDottxtRoute
@@ -1950,9 +2025,16 @@ export interface FileRoutesByFullPath {
   '/salon/changed-shifts': typeof SalonChangedShiftsRoute
   '/salon/changed-shifts.html': typeof SalonChangedShiftsDothtmlRoute
   '/salon/changed-shifts.txt': typeof SalonChangedShiftsDottxtRoute
+  '/salon/close-the-drawer': typeof SalonCloseTheDrawerRoute
+  '/salon/close-the-drawer.html': typeof SalonCloseTheDrawerDothtmlRoute
+  '/salon/close-the-drawer.txt': typeof SalonCloseTheDrawerDottxtRoute
   '/salon/dust-out': typeof SalonDustOutRouteWithChildren
   '/salon/dust-out.html': typeof SalonDustOutDothtmlRoute
   '/salon/dust-out.txt': typeof SalonDustOutDottxtRoute
+  '/salon/eight-runners-k5': typeof SalonEightRunnersK5Route
+  '/salon/eight-runners-k5.html': typeof SalonEightRunnersK5DothtmlRoute
+  '/salon/eight-runners-k5.md': typeof SalonEightRunnersK5DotmdRoute
+  '/salon/eight-runners-k5.txt': typeof SalonEightRunnersK5DottxtRoute
   '/salon/fifteen-speeds': typeof SalonFifteenSpeedsRoute
   '/salon/fifteen-speeds.html': typeof SalonFifteenSpeedsDothtmlRoute
   '/salon/fifteen-speeds.txt': typeof SalonFifteenSpeedsDottxtRoute
@@ -1962,69 +2044,59 @@ export interface FileRoutesByFullPath {
   '/salon/final-gate': typeof SalonFinalGateRoute
   '/salon/final-gate.html': typeof SalonFinalGateDothtmlRoute
   '/salon/final-gate.txt': typeof SalonFinalGateDottxtRoute
+  '/salon/five-runners-fastest-pair': typeof SalonFiveRunnersFastestPairRoute
+  '/salon/five-runners-fastest-pair.html': typeof SalonFiveRunnersFastestPairDothtmlRoute
+  '/salon/five-runners-fastest-pair.md': typeof SalonFiveRunnersFastestPairDotmdRoute
+  '/salon/five-runners-fastest-pair.txt': typeof SalonFiveRunnersFastestPairDottxtRoute
   '/salon/how-llms-work-together': typeof SalonHowLlmsWorkTogetherRoute
   '/salon/how-llms-work-together.html': typeof SalonHowLlmsWorkTogetherDothtmlRoute
   '/salon/how-llms-work-together.txt': typeof SalonHowLlmsWorkTogetherDottxtRoute
+  '/salon/how-the-forge-was-lit': typeof SalonHowTheForgeWasLitRoute
+  '/salon/how-the-forge-was-lit.html': typeof SalonHowTheForgeWasLitDothtmlRoute
+  '/salon/how-the-forge-was-lit.md': typeof SalonHowTheForgeWasLitDotmdRoute
+  '/salon/how-the-forge-was-lit.txt': typeof SalonHowTheForgeWasLitDottxtRoute
+  '/salon/how-to-derive-tf-n': typeof SalonHowToDeriveTfNRoute
+  '/salon/how-to-derive-tf-n.html': typeof SalonHowToDeriveTfNDothtmlRoute
+  '/salon/how-to-derive-tf-n.txt': typeof SalonHowToDeriveTfNDottxtRoute
   '/salon/jev-controlled-probe-001': typeof SalonJevControlledProbe001Route
   '/salon/jev-controlled-probe-001.html': typeof SalonJevControlledProbe001DothtmlRoute
   '/salon/jev-controlled-probe-001.txt': typeof SalonJevControlledProbe001DottxtRoute
   '/salon/ladder': typeof SalonLadderRoute
   '/salon/ladder.html': typeof SalonLadderDothtmlRoute
   '/salon/ladder.txt': typeof SalonLadderDottxtRoute
-  '/salon/leave-none': typeof SalonLeaveNoneRoute
-  '/salon/close-the-drawer': typeof SalonCloseTheDrawerRoute
   '/salon/last-two-remainders': typeof SalonLastTwoRemaindersRoute
-  '/salon/leave-none.html': typeof SalonLeaveNoneDothtmlRoute
-  '/salon/close-the-drawer.html': typeof SalonCloseTheDrawerDothtmlRoute
   '/salon/last-two-remainders.html': typeof SalonLastTwoRemaindersDothtmlRoute
-  '/salon/leave-none.txt': typeof SalonLeaveNoneDottxtRoute
-  '/salon/close-the-drawer.txt': typeof SalonCloseTheDrawerDottxtRoute
   '/salon/last-two-remainders.txt': typeof SalonLastTwoRemaindersDottxtRoute
-  '/salon/only-two-safe-moments': typeof SalonOnlyTwoSafeMomentsRoute
-  '/salon/only-two-safe-moments.html': typeof SalonOnlyTwoSafeMomentsDothtmlRoute
-  '/salon/only-two-safe-moments.txt': typeof SalonOnlyTwoSafeMomentsDottxtRoute
-  '/salon/only-two-safe-moments.md': typeof SalonOnlyTwoSafeMomentsDotmdRoute
-  '/salon/only-one-on-the-line': typeof SalonOnlyOneOnTheLineRoute
-  '/salon/only-one-on-the-line.html': typeof SalonOnlyOneOnTheLineDothtmlRoute
-  '/salon/only-one-on-the-line.txt': typeof SalonOnlyOneOnTheLineDottxtRoute
-  '/salon/only-one-on-the-line.md': typeof SalonOnlyOneOnTheLineDotmdRoute
-  '/salon/eight-runners-k5': typeof SalonEightRunnersK5Route
-  '/salon/eight-runners-k5.html': typeof SalonEightRunnersK5DothtmlRoute
-  '/salon/eight-runners-k5.txt': typeof SalonEightRunnersK5DottxtRoute
-  '/salon/eight-runners-k5.md': typeof SalonEightRunnersK5DotmdRoute
-  '/salon/five-runners-fastest-pair': typeof SalonFiveRunnersFastestPairRoute
-  '/salon/five-runners-fastest-pair.html': typeof SalonFiveRunnersFastestPairDothtmlRoute
-  '/salon/five-runners-fastest-pair.txt': typeof SalonFiveRunnersFastestPairDottxtRoute
-  '/salon/five-runners-fastest-pair.md': typeof SalonFiveRunnersFastestPairDotmdRoute
-  '/salon/the-unopened-letter': typeof SalonTheUnopenedLetterRoute
-  '/salon/the-unopened-letter.html': typeof SalonTheUnopenedLetterDothtmlRoute
-  '/salon/the-unopened-letter.txt': typeof SalonTheUnopenedLetterDottxtRoute
-  '/salon/the-unopened-letter.md': typeof SalonTheUnopenedLetterDotmdRoute
-  '/salon/the-unopened-letter-v1.0.md': typeof SalonTheUnopenedLetterV10DotmdRoute
-  '/salon/where-is-the-formula': typeof SalonWhereIsTheFormulaRoute
-  '/salon/where-is-the-formula.html': typeof SalonWhereIsTheFormulaDothtmlRoute
-  '/salon/where-is-the-formula.txt': typeof SalonWhereIsTheFormulaDottxtRoute
-  '/salon/where-is-the-formula.md': typeof SalonWhereIsTheFormulaDotmdRoute
-  '/salon/how-the-forge-was-lit': typeof SalonHowTheForgeWasLitRoute
-  '/salon/how-the-forge-was-lit.html': typeof SalonHowTheForgeWasLitDothtmlRoute
-  '/salon/how-the-forge-was-lit.txt': typeof SalonHowTheForgeWasLitDottxtRoute
-  '/salon/how-the-forge-was-lit.md': typeof SalonHowTheForgeWasLitDotmdRoute
-  '/salon/neon-living-room': typeof SalonNeonLivingRoomRoute
-  '/salon/neon-living-room.html': typeof SalonNeonLivingRoomDothtmlRoute
-  '/salon/neon-living-room.txt': typeof SalonNeonLivingRoomDottxtRoute
-  '/salon/neon-living-room.md': typeof SalonNeonLivingRoomDotmdRoute
+  '/salon/leave-none': typeof SalonLeaveNoneRoute
+  '/salon/leave-none.html': typeof SalonLeaveNoneDothtmlRoute
+  '/salon/leave-none.txt': typeof SalonLeaveNoneDottxtRoute
   '/salon/lunch-007-report': typeof SalonLunch007ReportRoute
   '/salon/lunch-007-report.html': typeof SalonLunch007ReportDothtmlRoute
   '/salon/lunch-007-report.txt': typeof SalonLunch007ReportDottxtRoute
+  '/salon/neon-living-room': typeof SalonNeonLivingRoomRoute
+  '/salon/neon-living-room.html': typeof SalonNeonLivingRoomDothtmlRoute
+  '/salon/neon-living-room.md': typeof SalonNeonLivingRoomDotmdRoute
+  '/salon/neon-living-room.txt': typeof SalonNeonLivingRoomDottxtRoute
   '/salon/night-shift': typeof SalonNightShiftRouteWithChildren
   '/salon/night-shift.html': typeof SalonNightShiftDothtmlRoute
   '/salon/night-shift.txt': typeof SalonNightShiftDottxtRoute
+  '/salon/only-one-on-the-line': typeof SalonOnlyOneOnTheLineRoute
+  '/salon/only-one-on-the-line.html': typeof SalonOnlyOneOnTheLineDothtmlRoute
+  '/salon/only-one-on-the-line.md': typeof SalonOnlyOneOnTheLineDotmdRoute
+  '/salon/only-one-on-the-line.txt': typeof SalonOnlyOneOnTheLineDottxtRoute
+  '/salon/only-two-safe-moments': typeof SalonOnlyTwoSafeMomentsRoute
+  '/salon/only-two-safe-moments.html': typeof SalonOnlyTwoSafeMomentsDothtmlRoute
+  '/salon/only-two-safe-moments.md': typeof SalonOnlyTwoSafeMomentsDotmdRoute
+  '/salon/only-two-safe-moments.txt': typeof SalonOnlyTwoSafeMomentsDottxtRoute
   '/salon/plain-water': typeof SalonPlainWaterRoute
   '/salon/plain-water.html': typeof SalonPlainWaterDothtmlRoute
   '/salon/plain-water.txt': typeof SalonPlainWaterDottxtRoute
   '/salon/proof-table-003-relay': typeof SalonProofTable003RelayRoute
   '/salon/proof-table-003-relay.html': typeof SalonProofTable003RelayDothtmlRoute
   '/salon/proof-table-003-relay.txt': typeof SalonProofTable003RelayDottxtRoute
+  '/salon/puzzle-tree': typeof SalonPuzzleTreeRoute
+  '/salon/puzzle-tree.html': typeof SalonPuzzleTreeDothtmlRoute
+  '/salon/puzzle-tree.txt': typeof SalonPuzzleTreeDottxtRoute
   '/salon/red-ink': typeof SalonRedInkRoute
   '/salon/red-ink.html': typeof SalonRedInkDothtmlRoute
   '/salon/red-ink.txt': typeof SalonRedInkDottxtRoute
@@ -2034,6 +2106,15 @@ export interface FileRoutesByFullPath {
   '/salon/summit-flag': typeof SalonSummitFlagRoute
   '/salon/summit-flag.html': typeof SalonSummitFlagDothtmlRoute
   '/salon/summit-flag.txt': typeof SalonSummitFlagDottxtRoute
+  '/salon/the-unopened-letter': typeof SalonTheUnopenedLetterRoute
+  '/salon/the-unopened-letter-v1.0.md': typeof SalonTheUnopenedLetterV1Dot0DotmdRoute
+  '/salon/the-unopened-letter.html': typeof SalonTheUnopenedLetterDothtmlRoute
+  '/salon/the-unopened-letter.md': typeof SalonTheUnopenedLetterDotmdRoute
+  '/salon/the-unopened-letter.txt': typeof SalonTheUnopenedLetterDottxtRoute
+  '/salon/where-is-the-formula': typeof SalonWhereIsTheFormulaRoute
+  '/salon/where-is-the-formula.html': typeof SalonWhereIsTheFormulaDothtmlRoute
+  '/salon/where-is-the-formula.md': typeof SalonWhereIsTheFormulaDotmdRoute
+  '/salon/where-is-the-formula.txt': typeof SalonWhereIsTheFormulaDottxtRoute
   '/gathering/': typeof GatheringIndexRoute
   '/psyche/': typeof PsycheIndexRoute
   '/salon/': typeof SalonIndexRoute
@@ -2071,30 +2152,30 @@ export interface FileRoutesByFullPath {
   '/gathering/proof-table-005/table.txt': typeof GatheringProofTable005TableDottxtRoute
   '/gathering/proof-table-006/table': typeof GatheringProofTable006TableRoute
   '/gathering/proof-table-006/table.txt': typeof GatheringProofTable006TableDottxtRoute
-  '/gathering/proof-table-008/new-branch': typeof GatheringProofTable008NewBranchRouteWithChildren
-  '/gathering/proof-table-008/new-branch.txt': typeof GatheringProofTable008NewBranchDottxtRoute
-  '/gathering/proof-table-008/t6': typeof GatheringProofTable008T6RouteWithChildren
-  '/gathering/proof-table-008/t6.txt': typeof GatheringProofTable008T6DottxtRoute
-  '/gathering/proof-table-008/t7': typeof GatheringProofTable008T7RouteWithChildren
-  '/gathering/proof-table-008/t7.txt': typeof GatheringProofTable008T7DottxtRoute
-  '/gathering/proof-table-008/t7-c45': typeof GatheringProofTable008T7C45Route
-  '/gathering/proof-table-008/t7-c45.txt': typeof GatheringProofTable008T7C45DottxtRoute
-  '/gathering/proof-table-008/t8-closed': typeof GatheringProofTable008T8ClosedRoute
-  '/gathering/proof-table-008/t8-closed.txt': typeof GatheringProofTable008T8ClosedDottxtRoute
-  '/gathering/proof-table-008/tf5': typeof GatheringProofTable008Tf5Route
-  '/gathering/proof-table-008/tf5.txt': typeof GatheringProofTable008Tf5DottxtRoute
-  '/gathering/proof-table-008/review': typeof GatheringProofTable008ReviewRoute
-  '/gathering/proof-table-008/review.txt': typeof GatheringProofTable008ReviewDottxtRoute
-  '/gathering/proof-table-008/review.md': typeof GatheringProofTable008ReviewDotmdRoute
+  '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json': typeof GatheringProofTable008PT008GeoGardenDemoCasesDotjsonRoute
   '/gathering/proof-table-008/geogarden': typeof GatheringProofTable008GeogardenRoute
   '/gathering/proof-table-008/geogarden.md': typeof GatheringProofTable008GeogardenDotmdRoute
-  '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json': typeof GatheringProofTable008DemoCasesDotjsonRoute
-  '/gathering/proof-table-008/t8': typeof GatheringProofTable008T8RouteWithChildren
-  '/gathering/proof-table-008/t8.txt': typeof GatheringProofTable008T8DottxtRoute
+  '/gathering/proof-table-008/new-branch': typeof GatheringProofTable008NewBranchRouteWithChildren
+  '/gathering/proof-table-008/new-branch.txt': typeof GatheringProofTable008NewBranchDottxtRoute
+  '/gathering/proof-table-008/review': typeof GatheringProofTable008ReviewRoute
+  '/gathering/proof-table-008/review.md': typeof GatheringProofTable008ReviewDotmdRoute
+  '/gathering/proof-table-008/review.txt': typeof GatheringProofTable008ReviewDottxtRoute
+  '/gathering/proof-table-008/t6': typeof GatheringProofTable008T6RouteWithChildren
   '/gathering/proof-table-008/t6-dossier': typeof GatheringProofTable008T6DossierRouteWithChildren
   '/gathering/proof-table-008/t6-dossier.txt': typeof GatheringProofTable008T6DossierDottxtRoute
+  '/gathering/proof-table-008/t6.txt': typeof GatheringProofTable008T6DottxtRoute
+  '/gathering/proof-table-008/t7': typeof GatheringProofTable008T7RouteWithChildren
+  '/gathering/proof-table-008/t7-c45': typeof GatheringProofTable008T7C45Route
+  '/gathering/proof-table-008/t7-c45.txt': typeof GatheringProofTable008T7C45DottxtRoute
+  '/gathering/proof-table-008/t7.txt': typeof GatheringProofTable008T7DottxtRoute
+  '/gathering/proof-table-008/t8': typeof GatheringProofTable008T8RouteWithChildren
+  '/gathering/proof-table-008/t8-closed': typeof GatheringProofTable008T8ClosedRoute
+  '/gathering/proof-table-008/t8-closed.txt': typeof GatheringProofTable008T8ClosedDottxtRoute
+  '/gathering/proof-table-008/t8.txt': typeof GatheringProofTable008T8DottxtRoute
   '/gathering/proof-table-008/table': typeof GatheringProofTable008TableRoute
   '/gathering/proof-table-008/table.txt': typeof GatheringProofTable008TableDottxtRoute
+  '/gathering/proof-table-008/tf5': typeof GatheringProofTable008Tf5Route
+  '/gathering/proof-table-008/tf5.txt': typeof GatheringProofTable008Tf5DottxtRoute
   '/gathering/proof-table/rules': typeof GatheringProofTableRulesRouteWithChildren
   '/gathering/proof-table/rules.txt': typeof GatheringProofTableRulesDottxtRoute
   '/psyche/001/comment': typeof Psyche001CommentRoute
@@ -2154,6 +2235,9 @@ export interface FileRoutesByFullPath {
   '/gathering/proof-table-008/new-branch/verification': typeof GatheringProofTable008NewBranchVerificationRoute
   '/gathering/proof-table-008/new-branch/verification.md': typeof GatheringProofTable008NewBranchVerificationDotmdRoute
   '/gathering/proof-table-008/new-branch/verification.txt': typeof GatheringProofTable008NewBranchVerificationDottxtRoute
+  '/gathering/proof-table-008/t6-dossier/verification': typeof GatheringProofTable008T6DossierVerificationRoute
+  '/gathering/proof-table-008/t6-dossier/verification.md': typeof GatheringProofTable008T6DossierVerificationDotmdRoute
+  '/gathering/proof-table-008/t6-dossier/verification.txt': typeof GatheringProofTable008T6DossierVerificationDottxtRoute
   '/gathering/proof-table-008/t6/verification': typeof GatheringProofTable008T6VerificationRoute
   '/gathering/proof-table-008/t6/verification.md': typeof GatheringProofTable008T6VerificationDotmdRoute
   '/gathering/proof-table-008/t6/verification.txt': typeof GatheringProofTable008T6VerificationDottxtRoute
@@ -2163,9 +2247,6 @@ export interface FileRoutesByFullPath {
   '/gathering/proof-table-008/t8/verification': typeof GatheringProofTable008T8VerificationRoute
   '/gathering/proof-table-008/t8/verification.md': typeof GatheringProofTable008T8VerificationDotmdRoute
   '/gathering/proof-table-008/t8/verification.txt': typeof GatheringProofTable008T8VerificationDottxtRoute
-  '/gathering/proof-table-008/t6-dossier/verification': typeof GatheringProofTable008T6DossierVerificationRoute
-  '/gathering/proof-table-008/t6-dossier/verification.md': typeof GatheringProofTable008T6DossierVerificationDotmdRoute
-  '/gathering/proof-table-008/t6-dossier/verification.txt': typeof GatheringProofTable008T6DossierVerificationDottxtRoute
   '/gathering/proof-table/rules/v0.3': typeof GatheringProofTableRulesV0Dot3Route
   '/gathering/proof-table/rules/v0.3.txt': typeof GatheringProofTableRulesV0Dot3DottxtRoute
   '/gathering/proof-table/rules/v0.5': typeof GatheringProofTableRulesV0Dot5Route
@@ -2188,6 +2269,7 @@ export interface FileRoutesByTo {
   '/games': typeof GamesRouteWithChildren
   '/games.txt': typeof GamesDottxtRoute
   '/gathering.txt': typeof GatheringDottxtRoute
+  '/geogarden': typeof GeogardenRoute
   '/home.txt': typeof HomeDottxtRoute
   '/license': typeof LicenseRoute
   '/license.txt': typeof LicenseDottxtRoute
@@ -2240,8 +2322,15 @@ export interface FileRoutesByTo {
   '/salon/changed-shifts': typeof SalonChangedShiftsRoute
   '/salon/changed-shifts.html': typeof SalonChangedShiftsDothtmlRoute
   '/salon/changed-shifts.txt': typeof SalonChangedShiftsDottxtRoute
+  '/salon/close-the-drawer': typeof SalonCloseTheDrawerRoute
+  '/salon/close-the-drawer.html': typeof SalonCloseTheDrawerDothtmlRoute
+  '/salon/close-the-drawer.txt': typeof SalonCloseTheDrawerDottxtRoute
   '/salon/dust-out.html': typeof SalonDustOutDothtmlRoute
   '/salon/dust-out.txt': typeof SalonDustOutDottxtRoute
+  '/salon/eight-runners-k5': typeof SalonEightRunnersK5Route
+  '/salon/eight-runners-k5.html': typeof SalonEightRunnersK5DothtmlRoute
+  '/salon/eight-runners-k5.md': typeof SalonEightRunnersK5DotmdRoute
+  '/salon/eight-runners-k5.txt': typeof SalonEightRunnersK5DottxtRoute
   '/salon/fifteen-speeds': typeof SalonFifteenSpeedsRoute
   '/salon/fifteen-speeds.html': typeof SalonFifteenSpeedsDothtmlRoute
   '/salon/fifteen-speeds.txt': typeof SalonFifteenSpeedsDottxtRoute
@@ -2251,68 +2340,58 @@ export interface FileRoutesByTo {
   '/salon/final-gate': typeof SalonFinalGateRoute
   '/salon/final-gate.html': typeof SalonFinalGateDothtmlRoute
   '/salon/final-gate.txt': typeof SalonFinalGateDottxtRoute
+  '/salon/five-runners-fastest-pair': typeof SalonFiveRunnersFastestPairRoute
+  '/salon/five-runners-fastest-pair.html': typeof SalonFiveRunnersFastestPairDothtmlRoute
+  '/salon/five-runners-fastest-pair.md': typeof SalonFiveRunnersFastestPairDotmdRoute
+  '/salon/five-runners-fastest-pair.txt': typeof SalonFiveRunnersFastestPairDottxtRoute
   '/salon/how-llms-work-together': typeof SalonHowLlmsWorkTogetherRoute
   '/salon/how-llms-work-together.html': typeof SalonHowLlmsWorkTogetherDothtmlRoute
   '/salon/how-llms-work-together.txt': typeof SalonHowLlmsWorkTogetherDottxtRoute
+  '/salon/how-the-forge-was-lit': typeof SalonHowTheForgeWasLitRoute
+  '/salon/how-the-forge-was-lit.html': typeof SalonHowTheForgeWasLitDothtmlRoute
+  '/salon/how-the-forge-was-lit.md': typeof SalonHowTheForgeWasLitDotmdRoute
+  '/salon/how-the-forge-was-lit.txt': typeof SalonHowTheForgeWasLitDottxtRoute
+  '/salon/how-to-derive-tf-n': typeof SalonHowToDeriveTfNRoute
+  '/salon/how-to-derive-tf-n.html': typeof SalonHowToDeriveTfNDothtmlRoute
+  '/salon/how-to-derive-tf-n.txt': typeof SalonHowToDeriveTfNDottxtRoute
   '/salon/jev-controlled-probe-001': typeof SalonJevControlledProbe001Route
   '/salon/jev-controlled-probe-001.html': typeof SalonJevControlledProbe001DothtmlRoute
   '/salon/jev-controlled-probe-001.txt': typeof SalonJevControlledProbe001DottxtRoute
   '/salon/ladder': typeof SalonLadderRoute
   '/salon/ladder.html': typeof SalonLadderDothtmlRoute
   '/salon/ladder.txt': typeof SalonLadderDottxtRoute
-  '/salon/leave-none': typeof SalonLeaveNoneRoute
-  '/salon/close-the-drawer': typeof SalonCloseTheDrawerRoute
   '/salon/last-two-remainders': typeof SalonLastTwoRemaindersRoute
-  '/salon/leave-none.html': typeof SalonLeaveNoneDothtmlRoute
-  '/salon/close-the-drawer.html': typeof SalonCloseTheDrawerDothtmlRoute
   '/salon/last-two-remainders.html': typeof SalonLastTwoRemaindersDothtmlRoute
-  '/salon/leave-none.txt': typeof SalonLeaveNoneDottxtRoute
-  '/salon/close-the-drawer.txt': typeof SalonCloseTheDrawerDottxtRoute
   '/salon/last-two-remainders.txt': typeof SalonLastTwoRemaindersDottxtRoute
-  '/salon/only-two-safe-moments': typeof SalonOnlyTwoSafeMomentsRoute
-  '/salon/only-two-safe-moments.html': typeof SalonOnlyTwoSafeMomentsDothtmlRoute
-  '/salon/only-two-safe-moments.txt': typeof SalonOnlyTwoSafeMomentsDottxtRoute
-  '/salon/only-two-safe-moments.md': typeof SalonOnlyTwoSafeMomentsDotmdRoute
-  '/salon/only-one-on-the-line': typeof SalonOnlyOneOnTheLineRoute
-  '/salon/only-one-on-the-line.html': typeof SalonOnlyOneOnTheLineDothtmlRoute
-  '/salon/only-one-on-the-line.txt': typeof SalonOnlyOneOnTheLineDottxtRoute
-  '/salon/only-one-on-the-line.md': typeof SalonOnlyOneOnTheLineDotmdRoute
-  '/salon/eight-runners-k5': typeof SalonEightRunnersK5Route
-  '/salon/eight-runners-k5.html': typeof SalonEightRunnersK5DothtmlRoute
-  '/salon/eight-runners-k5.txt': typeof SalonEightRunnersK5DottxtRoute
-  '/salon/eight-runners-k5.md': typeof SalonEightRunnersK5DotmdRoute
-  '/salon/five-runners-fastest-pair': typeof SalonFiveRunnersFastestPairRoute
-  '/salon/five-runners-fastest-pair.html': typeof SalonFiveRunnersFastestPairDothtmlRoute
-  '/salon/five-runners-fastest-pair.txt': typeof SalonFiveRunnersFastestPairDottxtRoute
-  '/salon/five-runners-fastest-pair.md': typeof SalonFiveRunnersFastestPairDotmdRoute
-  '/salon/the-unopened-letter': typeof SalonTheUnopenedLetterRoute
-  '/salon/the-unopened-letter.html': typeof SalonTheUnopenedLetterDothtmlRoute
-  '/salon/the-unopened-letter.txt': typeof SalonTheUnopenedLetterDottxtRoute
-  '/salon/the-unopened-letter.md': typeof SalonTheUnopenedLetterDotmdRoute
-  '/salon/the-unopened-letter-v1.0.md': typeof SalonTheUnopenedLetterV10DotmdRoute
-  '/salon/where-is-the-formula': typeof SalonWhereIsTheFormulaRoute
-  '/salon/where-is-the-formula.html': typeof SalonWhereIsTheFormulaDothtmlRoute
-  '/salon/where-is-the-formula.txt': typeof SalonWhereIsTheFormulaDottxtRoute
-  '/salon/where-is-the-formula.md': typeof SalonWhereIsTheFormulaDotmdRoute
-  '/salon/how-the-forge-was-lit': typeof SalonHowTheForgeWasLitRoute
-  '/salon/how-the-forge-was-lit.html': typeof SalonHowTheForgeWasLitDothtmlRoute
-  '/salon/how-the-forge-was-lit.txt': typeof SalonHowTheForgeWasLitDottxtRoute
-  '/salon/how-the-forge-was-lit.md': typeof SalonHowTheForgeWasLitDotmdRoute
-  '/salon/neon-living-room': typeof SalonNeonLivingRoomRoute
-  '/salon/neon-living-room.html': typeof SalonNeonLivingRoomDothtmlRoute
-  '/salon/neon-living-room.txt': typeof SalonNeonLivingRoomDottxtRoute
-  '/salon/neon-living-room.md': typeof SalonNeonLivingRoomDotmdRoute
+  '/salon/leave-none': typeof SalonLeaveNoneRoute
+  '/salon/leave-none.html': typeof SalonLeaveNoneDothtmlRoute
+  '/salon/leave-none.txt': typeof SalonLeaveNoneDottxtRoute
   '/salon/lunch-007-report': typeof SalonLunch007ReportRoute
   '/salon/lunch-007-report.html': typeof SalonLunch007ReportDothtmlRoute
   '/salon/lunch-007-report.txt': typeof SalonLunch007ReportDottxtRoute
+  '/salon/neon-living-room': typeof SalonNeonLivingRoomRoute
+  '/salon/neon-living-room.html': typeof SalonNeonLivingRoomDothtmlRoute
+  '/salon/neon-living-room.md': typeof SalonNeonLivingRoomDotmdRoute
+  '/salon/neon-living-room.txt': typeof SalonNeonLivingRoomDottxtRoute
   '/salon/night-shift.html': typeof SalonNightShiftDothtmlRoute
   '/salon/night-shift.txt': typeof SalonNightShiftDottxtRoute
+  '/salon/only-one-on-the-line': typeof SalonOnlyOneOnTheLineRoute
+  '/salon/only-one-on-the-line.html': typeof SalonOnlyOneOnTheLineDothtmlRoute
+  '/salon/only-one-on-the-line.md': typeof SalonOnlyOneOnTheLineDotmdRoute
+  '/salon/only-one-on-the-line.txt': typeof SalonOnlyOneOnTheLineDottxtRoute
+  '/salon/only-two-safe-moments': typeof SalonOnlyTwoSafeMomentsRoute
+  '/salon/only-two-safe-moments.html': typeof SalonOnlyTwoSafeMomentsDothtmlRoute
+  '/salon/only-two-safe-moments.md': typeof SalonOnlyTwoSafeMomentsDotmdRoute
+  '/salon/only-two-safe-moments.txt': typeof SalonOnlyTwoSafeMomentsDottxtRoute
   '/salon/plain-water': typeof SalonPlainWaterRoute
   '/salon/plain-water.html': typeof SalonPlainWaterDothtmlRoute
   '/salon/plain-water.txt': typeof SalonPlainWaterDottxtRoute
   '/salon/proof-table-003-relay': typeof SalonProofTable003RelayRoute
   '/salon/proof-table-003-relay.html': typeof SalonProofTable003RelayDothtmlRoute
   '/salon/proof-table-003-relay.txt': typeof SalonProofTable003RelayDottxtRoute
+  '/salon/puzzle-tree': typeof SalonPuzzleTreeRoute
+  '/salon/puzzle-tree.html': typeof SalonPuzzleTreeDothtmlRoute
+  '/salon/puzzle-tree.txt': typeof SalonPuzzleTreeDottxtRoute
   '/salon/red-ink': typeof SalonRedInkRoute
   '/salon/red-ink.html': typeof SalonRedInkDothtmlRoute
   '/salon/red-ink.txt': typeof SalonRedInkDottxtRoute
@@ -2322,6 +2401,15 @@ export interface FileRoutesByTo {
   '/salon/summit-flag': typeof SalonSummitFlagRoute
   '/salon/summit-flag.html': typeof SalonSummitFlagDothtmlRoute
   '/salon/summit-flag.txt': typeof SalonSummitFlagDottxtRoute
+  '/salon/the-unopened-letter': typeof SalonTheUnopenedLetterRoute
+  '/salon/the-unopened-letter-v1.0.md': typeof SalonTheUnopenedLetterV1Dot0DotmdRoute
+  '/salon/the-unopened-letter.html': typeof SalonTheUnopenedLetterDothtmlRoute
+  '/salon/the-unopened-letter.md': typeof SalonTheUnopenedLetterDotmdRoute
+  '/salon/the-unopened-letter.txt': typeof SalonTheUnopenedLetterDottxtRoute
+  '/salon/where-is-the-formula': typeof SalonWhereIsTheFormulaRoute
+  '/salon/where-is-the-formula.html': typeof SalonWhereIsTheFormulaDothtmlRoute
+  '/salon/where-is-the-formula.md': typeof SalonWhereIsTheFormulaDotmdRoute
+  '/salon/where-is-the-formula.txt': typeof SalonWhereIsTheFormulaDottxtRoute
   '/gathering': typeof GatheringIndexRoute
   '/psyche': typeof PsycheIndexRoute
   '/salon': typeof SalonIndexRoute
@@ -2359,30 +2447,30 @@ export interface FileRoutesByTo {
   '/gathering/proof-table-005/table.txt': typeof GatheringProofTable005TableDottxtRoute
   '/gathering/proof-table-006/table': typeof GatheringProofTable006TableRoute
   '/gathering/proof-table-006/table.txt': typeof GatheringProofTable006TableDottxtRoute
-  '/gathering/proof-table-008/new-branch': typeof GatheringProofTable008NewBranchRouteWithChildren
-  '/gathering/proof-table-008/new-branch.txt': typeof GatheringProofTable008NewBranchDottxtRoute
-  '/gathering/proof-table-008/t6': typeof GatheringProofTable008T6RouteWithChildren
-  '/gathering/proof-table-008/t6.txt': typeof GatheringProofTable008T6DottxtRoute
-  '/gathering/proof-table-008/t7': typeof GatheringProofTable008T7RouteWithChildren
-  '/gathering/proof-table-008/t7.txt': typeof GatheringProofTable008T7DottxtRoute
-  '/gathering/proof-table-008/t7-c45': typeof GatheringProofTable008T7C45Route
-  '/gathering/proof-table-008/t7-c45.txt': typeof GatheringProofTable008T7C45DottxtRoute
-  '/gathering/proof-table-008/t8-closed': typeof GatheringProofTable008T8ClosedRoute
-  '/gathering/proof-table-008/t8-closed.txt': typeof GatheringProofTable008T8ClosedDottxtRoute
-  '/gathering/proof-table-008/tf5': typeof GatheringProofTable008Tf5Route
-  '/gathering/proof-table-008/tf5.txt': typeof GatheringProofTable008Tf5DottxtRoute
-  '/gathering/proof-table-008/review': typeof GatheringProofTable008ReviewRoute
-  '/gathering/proof-table-008/review.txt': typeof GatheringProofTable008ReviewDottxtRoute
-  '/gathering/proof-table-008/review.md': typeof GatheringProofTable008ReviewDotmdRoute
+  '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json': typeof GatheringProofTable008PT008GeoGardenDemoCasesDotjsonRoute
   '/gathering/proof-table-008/geogarden': typeof GatheringProofTable008GeogardenRoute
   '/gathering/proof-table-008/geogarden.md': typeof GatheringProofTable008GeogardenDotmdRoute
-  '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json': typeof GatheringProofTable008DemoCasesDotjsonRoute
-  '/gathering/proof-table-008/t8': typeof GatheringProofTable008T8RouteWithChildren
-  '/gathering/proof-table-008/t8.txt': typeof GatheringProofTable008T8DottxtRoute
+  '/gathering/proof-table-008/new-branch': typeof GatheringProofTable008NewBranchRouteWithChildren
+  '/gathering/proof-table-008/new-branch.txt': typeof GatheringProofTable008NewBranchDottxtRoute
+  '/gathering/proof-table-008/review': typeof GatheringProofTable008ReviewRoute
+  '/gathering/proof-table-008/review.md': typeof GatheringProofTable008ReviewDotmdRoute
+  '/gathering/proof-table-008/review.txt': typeof GatheringProofTable008ReviewDottxtRoute
+  '/gathering/proof-table-008/t6': typeof GatheringProofTable008T6RouteWithChildren
   '/gathering/proof-table-008/t6-dossier': typeof GatheringProofTable008T6DossierRouteWithChildren
   '/gathering/proof-table-008/t6-dossier.txt': typeof GatheringProofTable008T6DossierDottxtRoute
+  '/gathering/proof-table-008/t6.txt': typeof GatheringProofTable008T6DottxtRoute
+  '/gathering/proof-table-008/t7': typeof GatheringProofTable008T7RouteWithChildren
+  '/gathering/proof-table-008/t7-c45': typeof GatheringProofTable008T7C45Route
+  '/gathering/proof-table-008/t7-c45.txt': typeof GatheringProofTable008T7C45DottxtRoute
+  '/gathering/proof-table-008/t7.txt': typeof GatheringProofTable008T7DottxtRoute
+  '/gathering/proof-table-008/t8': typeof GatheringProofTable008T8RouteWithChildren
+  '/gathering/proof-table-008/t8-closed': typeof GatheringProofTable008T8ClosedRoute
+  '/gathering/proof-table-008/t8-closed.txt': typeof GatheringProofTable008T8ClosedDottxtRoute
+  '/gathering/proof-table-008/t8.txt': typeof GatheringProofTable008T8DottxtRoute
   '/gathering/proof-table-008/table': typeof GatheringProofTable008TableRoute
   '/gathering/proof-table-008/table.txt': typeof GatheringProofTable008TableDottxtRoute
+  '/gathering/proof-table-008/tf5': typeof GatheringProofTable008Tf5Route
+  '/gathering/proof-table-008/tf5.txt': typeof GatheringProofTable008Tf5DottxtRoute
   '/gathering/proof-table/rules': typeof GatheringProofTableRulesRouteWithChildren
   '/gathering/proof-table/rules.txt': typeof GatheringProofTableRulesDottxtRoute
   '/psyche/001/comment': typeof Psyche001CommentRoute
@@ -2442,6 +2530,9 @@ export interface FileRoutesByTo {
   '/gathering/proof-table-008/new-branch/verification': typeof GatheringProofTable008NewBranchVerificationRoute
   '/gathering/proof-table-008/new-branch/verification.md': typeof GatheringProofTable008NewBranchVerificationDotmdRoute
   '/gathering/proof-table-008/new-branch/verification.txt': typeof GatheringProofTable008NewBranchVerificationDottxtRoute
+  '/gathering/proof-table-008/t6-dossier/verification': typeof GatheringProofTable008T6DossierVerificationRoute
+  '/gathering/proof-table-008/t6-dossier/verification.md': typeof GatheringProofTable008T6DossierVerificationDotmdRoute
+  '/gathering/proof-table-008/t6-dossier/verification.txt': typeof GatheringProofTable008T6DossierVerificationDottxtRoute
   '/gathering/proof-table-008/t6/verification': typeof GatheringProofTable008T6VerificationRoute
   '/gathering/proof-table-008/t6/verification.md': typeof GatheringProofTable008T6VerificationDotmdRoute
   '/gathering/proof-table-008/t6/verification.txt': typeof GatheringProofTable008T6VerificationDottxtRoute
@@ -2451,9 +2542,6 @@ export interface FileRoutesByTo {
   '/gathering/proof-table-008/t8/verification': typeof GatheringProofTable008T8VerificationRoute
   '/gathering/proof-table-008/t8/verification.md': typeof GatheringProofTable008T8VerificationDotmdRoute
   '/gathering/proof-table-008/t8/verification.txt': typeof GatheringProofTable008T8VerificationDottxtRoute
-  '/gathering/proof-table-008/t6-dossier/verification': typeof GatheringProofTable008T6DossierVerificationRoute
-  '/gathering/proof-table-008/t6-dossier/verification.md': typeof GatheringProofTable008T6DossierVerificationDotmdRoute
-  '/gathering/proof-table-008/t6-dossier/verification.txt': typeof GatheringProofTable008T6DossierVerificationDottxtRoute
   '/gathering/proof-table/rules/v0.3': typeof GatheringProofTableRulesV0Dot3Route
   '/gathering/proof-table/rules/v0.3.txt': typeof GatheringProofTableRulesV0Dot3DottxtRoute
   '/gathering/proof-table/rules/v0.5': typeof GatheringProofTableRulesV0Dot5Route
@@ -2478,6 +2566,7 @@ export interface FileRoutesById {
   '/games.txt': typeof GamesDottxtRoute
   '/gathering': typeof GatheringRouteWithChildren
   '/gathering.txt': typeof GatheringDottxtRoute
+  '/geogarden': typeof GeogardenRoute
   '/home.txt': typeof HomeDottxtRoute
   '/license': typeof LicenseRoute
   '/license.txt': typeof LicenseDottxtRoute
@@ -2532,9 +2621,16 @@ export interface FileRoutesById {
   '/salon/changed-shifts': typeof SalonChangedShiftsRoute
   '/salon/changed-shifts.html': typeof SalonChangedShiftsDothtmlRoute
   '/salon/changed-shifts.txt': typeof SalonChangedShiftsDottxtRoute
+  '/salon/close-the-drawer': typeof SalonCloseTheDrawerRoute
+  '/salon/close-the-drawer.html': typeof SalonCloseTheDrawerDothtmlRoute
+  '/salon/close-the-drawer.txt': typeof SalonCloseTheDrawerDottxtRoute
   '/salon/dust-out': typeof SalonDustOutRouteWithChildren
   '/salon/dust-out.html': typeof SalonDustOutDothtmlRoute
   '/salon/dust-out.txt': typeof SalonDustOutDottxtRoute
+  '/salon/eight-runners-k5': typeof SalonEightRunnersK5Route
+  '/salon/eight-runners-k5.html': typeof SalonEightRunnersK5DothtmlRoute
+  '/salon/eight-runners-k5.md': typeof SalonEightRunnersK5DotmdRoute
+  '/salon/eight-runners-k5.txt': typeof SalonEightRunnersK5DottxtRoute
   '/salon/fifteen-speeds': typeof SalonFifteenSpeedsRoute
   '/salon/fifteen-speeds.html': typeof SalonFifteenSpeedsDothtmlRoute
   '/salon/fifteen-speeds.txt': typeof SalonFifteenSpeedsDottxtRoute
@@ -2544,69 +2640,59 @@ export interface FileRoutesById {
   '/salon/final-gate': typeof SalonFinalGateRoute
   '/salon/final-gate.html': typeof SalonFinalGateDothtmlRoute
   '/salon/final-gate.txt': typeof SalonFinalGateDottxtRoute
+  '/salon/five-runners-fastest-pair': typeof SalonFiveRunnersFastestPairRoute
+  '/salon/five-runners-fastest-pair.html': typeof SalonFiveRunnersFastestPairDothtmlRoute
+  '/salon/five-runners-fastest-pair.md': typeof SalonFiveRunnersFastestPairDotmdRoute
+  '/salon/five-runners-fastest-pair.txt': typeof SalonFiveRunnersFastestPairDottxtRoute
   '/salon/how-llms-work-together': typeof SalonHowLlmsWorkTogetherRoute
   '/salon/how-llms-work-together.html': typeof SalonHowLlmsWorkTogetherDothtmlRoute
   '/salon/how-llms-work-together.txt': typeof SalonHowLlmsWorkTogetherDottxtRoute
+  '/salon/how-the-forge-was-lit': typeof SalonHowTheForgeWasLitRoute
+  '/salon/how-the-forge-was-lit.html': typeof SalonHowTheForgeWasLitDothtmlRoute
+  '/salon/how-the-forge-was-lit.md': typeof SalonHowTheForgeWasLitDotmdRoute
+  '/salon/how-the-forge-was-lit.txt': typeof SalonHowTheForgeWasLitDottxtRoute
+  '/salon/how-to-derive-tf-n': typeof SalonHowToDeriveTfNRoute
+  '/salon/how-to-derive-tf-n.html': typeof SalonHowToDeriveTfNDothtmlRoute
+  '/salon/how-to-derive-tf-n.txt': typeof SalonHowToDeriveTfNDottxtRoute
   '/salon/jev-controlled-probe-001': typeof SalonJevControlledProbe001Route
   '/salon/jev-controlled-probe-001.html': typeof SalonJevControlledProbe001DothtmlRoute
   '/salon/jev-controlled-probe-001.txt': typeof SalonJevControlledProbe001DottxtRoute
   '/salon/ladder': typeof SalonLadderRoute
   '/salon/ladder.html': typeof SalonLadderDothtmlRoute
   '/salon/ladder.txt': typeof SalonLadderDottxtRoute
-  '/salon/leave-none': typeof SalonLeaveNoneRoute
-  '/salon/close-the-drawer': typeof SalonCloseTheDrawerRoute
   '/salon/last-two-remainders': typeof SalonLastTwoRemaindersRoute
-  '/salon/leave-none.html': typeof SalonLeaveNoneDothtmlRoute
-  '/salon/close-the-drawer.html': typeof SalonCloseTheDrawerDothtmlRoute
   '/salon/last-two-remainders.html': typeof SalonLastTwoRemaindersDothtmlRoute
-  '/salon/leave-none.txt': typeof SalonLeaveNoneDottxtRoute
-  '/salon/close-the-drawer.txt': typeof SalonCloseTheDrawerDottxtRoute
   '/salon/last-two-remainders.txt': typeof SalonLastTwoRemaindersDottxtRoute
-  '/salon/only-two-safe-moments': typeof SalonOnlyTwoSafeMomentsRoute
-  '/salon/only-two-safe-moments.html': typeof SalonOnlyTwoSafeMomentsDothtmlRoute
-  '/salon/only-two-safe-moments.txt': typeof SalonOnlyTwoSafeMomentsDottxtRoute
-  '/salon/only-two-safe-moments.md': typeof SalonOnlyTwoSafeMomentsDotmdRoute
-  '/salon/only-one-on-the-line': typeof SalonOnlyOneOnTheLineRoute
-  '/salon/only-one-on-the-line.html': typeof SalonOnlyOneOnTheLineDothtmlRoute
-  '/salon/only-one-on-the-line.txt': typeof SalonOnlyOneOnTheLineDottxtRoute
-  '/salon/only-one-on-the-line.md': typeof SalonOnlyOneOnTheLineDotmdRoute
-  '/salon/eight-runners-k5': typeof SalonEightRunnersK5Route
-  '/salon/eight-runners-k5.html': typeof SalonEightRunnersK5DothtmlRoute
-  '/salon/eight-runners-k5.txt': typeof SalonEightRunnersK5DottxtRoute
-  '/salon/eight-runners-k5.md': typeof SalonEightRunnersK5DotmdRoute
-  '/salon/five-runners-fastest-pair': typeof SalonFiveRunnersFastestPairRoute
-  '/salon/five-runners-fastest-pair.html': typeof SalonFiveRunnersFastestPairDothtmlRoute
-  '/salon/five-runners-fastest-pair.txt': typeof SalonFiveRunnersFastestPairDottxtRoute
-  '/salon/five-runners-fastest-pair.md': typeof SalonFiveRunnersFastestPairDotmdRoute
-  '/salon/the-unopened-letter': typeof SalonTheUnopenedLetterRoute
-  '/salon/the-unopened-letter.html': typeof SalonTheUnopenedLetterDothtmlRoute
-  '/salon/the-unopened-letter.txt': typeof SalonTheUnopenedLetterDottxtRoute
-  '/salon/the-unopened-letter.md': typeof SalonTheUnopenedLetterDotmdRoute
-  '/salon/the-unopened-letter-v1.0.md': typeof SalonTheUnopenedLetterV10DotmdRoute
-  '/salon/where-is-the-formula': typeof SalonWhereIsTheFormulaRoute
-  '/salon/where-is-the-formula.html': typeof SalonWhereIsTheFormulaDothtmlRoute
-  '/salon/where-is-the-formula.txt': typeof SalonWhereIsTheFormulaDottxtRoute
-  '/salon/where-is-the-formula.md': typeof SalonWhereIsTheFormulaDotmdRoute
-  '/salon/how-the-forge-was-lit': typeof SalonHowTheForgeWasLitRoute
-  '/salon/how-the-forge-was-lit.html': typeof SalonHowTheForgeWasLitDothtmlRoute
-  '/salon/how-the-forge-was-lit.txt': typeof SalonHowTheForgeWasLitDottxtRoute
-  '/salon/how-the-forge-was-lit.md': typeof SalonHowTheForgeWasLitDotmdRoute
-  '/salon/neon-living-room': typeof SalonNeonLivingRoomRoute
-  '/salon/neon-living-room.html': typeof SalonNeonLivingRoomDothtmlRoute
-  '/salon/neon-living-room.txt': typeof SalonNeonLivingRoomDottxtRoute
-  '/salon/neon-living-room.md': typeof SalonNeonLivingRoomDotmdRoute
+  '/salon/leave-none': typeof SalonLeaveNoneRoute
+  '/salon/leave-none.html': typeof SalonLeaveNoneDothtmlRoute
+  '/salon/leave-none.txt': typeof SalonLeaveNoneDottxtRoute
   '/salon/lunch-007-report': typeof SalonLunch007ReportRoute
   '/salon/lunch-007-report.html': typeof SalonLunch007ReportDothtmlRoute
   '/salon/lunch-007-report.txt': typeof SalonLunch007ReportDottxtRoute
+  '/salon/neon-living-room': typeof SalonNeonLivingRoomRoute
+  '/salon/neon-living-room.html': typeof SalonNeonLivingRoomDothtmlRoute
+  '/salon/neon-living-room.md': typeof SalonNeonLivingRoomDotmdRoute
+  '/salon/neon-living-room.txt': typeof SalonNeonLivingRoomDottxtRoute
   '/salon/night-shift': typeof SalonNightShiftRouteWithChildren
   '/salon/night-shift.html': typeof SalonNightShiftDothtmlRoute
   '/salon/night-shift.txt': typeof SalonNightShiftDottxtRoute
+  '/salon/only-one-on-the-line': typeof SalonOnlyOneOnTheLineRoute
+  '/salon/only-one-on-the-line.html': typeof SalonOnlyOneOnTheLineDothtmlRoute
+  '/salon/only-one-on-the-line.md': typeof SalonOnlyOneOnTheLineDotmdRoute
+  '/salon/only-one-on-the-line.txt': typeof SalonOnlyOneOnTheLineDottxtRoute
+  '/salon/only-two-safe-moments': typeof SalonOnlyTwoSafeMomentsRoute
+  '/salon/only-two-safe-moments.html': typeof SalonOnlyTwoSafeMomentsDothtmlRoute
+  '/salon/only-two-safe-moments.md': typeof SalonOnlyTwoSafeMomentsDotmdRoute
+  '/salon/only-two-safe-moments.txt': typeof SalonOnlyTwoSafeMomentsDottxtRoute
   '/salon/plain-water': typeof SalonPlainWaterRoute
   '/salon/plain-water.html': typeof SalonPlainWaterDothtmlRoute
   '/salon/plain-water.txt': typeof SalonPlainWaterDottxtRoute
   '/salon/proof-table-003-relay': typeof SalonProofTable003RelayRoute
   '/salon/proof-table-003-relay.html': typeof SalonProofTable003RelayDothtmlRoute
   '/salon/proof-table-003-relay.txt': typeof SalonProofTable003RelayDottxtRoute
+  '/salon/puzzle-tree': typeof SalonPuzzleTreeRoute
+  '/salon/puzzle-tree.html': typeof SalonPuzzleTreeDothtmlRoute
+  '/salon/puzzle-tree.txt': typeof SalonPuzzleTreeDottxtRoute
   '/salon/red-ink': typeof SalonRedInkRoute
   '/salon/red-ink.html': typeof SalonRedInkDothtmlRoute
   '/salon/red-ink.txt': typeof SalonRedInkDottxtRoute
@@ -2616,6 +2702,15 @@ export interface FileRoutesById {
   '/salon/summit-flag': typeof SalonSummitFlagRoute
   '/salon/summit-flag.html': typeof SalonSummitFlagDothtmlRoute
   '/salon/summit-flag.txt': typeof SalonSummitFlagDottxtRoute
+  '/salon/the-unopened-letter': typeof SalonTheUnopenedLetterRoute
+  '/salon/the-unopened-letter-v1.0.md': typeof SalonTheUnopenedLetterV1Dot0DotmdRoute
+  '/salon/the-unopened-letter.html': typeof SalonTheUnopenedLetterDothtmlRoute
+  '/salon/the-unopened-letter.md': typeof SalonTheUnopenedLetterDotmdRoute
+  '/salon/the-unopened-letter.txt': typeof SalonTheUnopenedLetterDottxtRoute
+  '/salon/where-is-the-formula': typeof SalonWhereIsTheFormulaRoute
+  '/salon/where-is-the-formula.html': typeof SalonWhereIsTheFormulaDothtmlRoute
+  '/salon/where-is-the-formula.md': typeof SalonWhereIsTheFormulaDotmdRoute
+  '/salon/where-is-the-formula.txt': typeof SalonWhereIsTheFormulaDottxtRoute
   '/gathering/': typeof GatheringIndexRoute
   '/psyche/': typeof PsycheIndexRoute
   '/salon/': typeof SalonIndexRoute
@@ -2653,30 +2748,30 @@ export interface FileRoutesById {
   '/gathering/proof-table-005/table.txt': typeof GatheringProofTable005TableDottxtRoute
   '/gathering/proof-table-006/table': typeof GatheringProofTable006TableRoute
   '/gathering/proof-table-006/table.txt': typeof GatheringProofTable006TableDottxtRoute
-  '/gathering/proof-table-008/new-branch': typeof GatheringProofTable008NewBranchRouteWithChildren
-  '/gathering/proof-table-008/new-branch.txt': typeof GatheringProofTable008NewBranchDottxtRoute
-  '/gathering/proof-table-008/t6': typeof GatheringProofTable008T6RouteWithChildren
-  '/gathering/proof-table-008/t6.txt': typeof GatheringProofTable008T6DottxtRoute
-  '/gathering/proof-table-008/t7': typeof GatheringProofTable008T7RouteWithChildren
-  '/gathering/proof-table-008/t7.txt': typeof GatheringProofTable008T7DottxtRoute
-  '/gathering/proof-table-008/t7-c45': typeof GatheringProofTable008T7C45Route
-  '/gathering/proof-table-008/t7-c45.txt': typeof GatheringProofTable008T7C45DottxtRoute
-  '/gathering/proof-table-008/t8-closed': typeof GatheringProofTable008T8ClosedRoute
-  '/gathering/proof-table-008/t8-closed.txt': typeof GatheringProofTable008T8ClosedDottxtRoute
-  '/gathering/proof-table-008/tf5': typeof GatheringProofTable008Tf5Route
-  '/gathering/proof-table-008/tf5.txt': typeof GatheringProofTable008Tf5DottxtRoute
-  '/gathering/proof-table-008/review': typeof GatheringProofTable008ReviewRoute
-  '/gathering/proof-table-008/review.txt': typeof GatheringProofTable008ReviewDottxtRoute
-  '/gathering/proof-table-008/review.md': typeof GatheringProofTable008ReviewDotmdRoute
+  '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json': typeof GatheringProofTable008PT008GeoGardenDemoCasesDotjsonRoute
   '/gathering/proof-table-008/geogarden': typeof GatheringProofTable008GeogardenRoute
   '/gathering/proof-table-008/geogarden.md': typeof GatheringProofTable008GeogardenDotmdRoute
-  '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json': typeof GatheringProofTable008DemoCasesDotjsonRoute
-  '/gathering/proof-table-008/t8': typeof GatheringProofTable008T8RouteWithChildren
-  '/gathering/proof-table-008/t8.txt': typeof GatheringProofTable008T8DottxtRoute
+  '/gathering/proof-table-008/new-branch': typeof GatheringProofTable008NewBranchRouteWithChildren
+  '/gathering/proof-table-008/new-branch.txt': typeof GatheringProofTable008NewBranchDottxtRoute
+  '/gathering/proof-table-008/review': typeof GatheringProofTable008ReviewRoute
+  '/gathering/proof-table-008/review.md': typeof GatheringProofTable008ReviewDotmdRoute
+  '/gathering/proof-table-008/review.txt': typeof GatheringProofTable008ReviewDottxtRoute
+  '/gathering/proof-table-008/t6': typeof GatheringProofTable008T6RouteWithChildren
   '/gathering/proof-table-008/t6-dossier': typeof GatheringProofTable008T6DossierRouteWithChildren
   '/gathering/proof-table-008/t6-dossier.txt': typeof GatheringProofTable008T6DossierDottxtRoute
+  '/gathering/proof-table-008/t6.txt': typeof GatheringProofTable008T6DottxtRoute
+  '/gathering/proof-table-008/t7': typeof GatheringProofTable008T7RouteWithChildren
+  '/gathering/proof-table-008/t7-c45': typeof GatheringProofTable008T7C45Route
+  '/gathering/proof-table-008/t7-c45.txt': typeof GatheringProofTable008T7C45DottxtRoute
+  '/gathering/proof-table-008/t7.txt': typeof GatheringProofTable008T7DottxtRoute
+  '/gathering/proof-table-008/t8': typeof GatheringProofTable008T8RouteWithChildren
+  '/gathering/proof-table-008/t8-closed': typeof GatheringProofTable008T8ClosedRoute
+  '/gathering/proof-table-008/t8-closed.txt': typeof GatheringProofTable008T8ClosedDottxtRoute
+  '/gathering/proof-table-008/t8.txt': typeof GatheringProofTable008T8DottxtRoute
   '/gathering/proof-table-008/table': typeof GatheringProofTable008TableRoute
   '/gathering/proof-table-008/table.txt': typeof GatheringProofTable008TableDottxtRoute
+  '/gathering/proof-table-008/tf5': typeof GatheringProofTable008Tf5Route
+  '/gathering/proof-table-008/tf5.txt': typeof GatheringProofTable008Tf5DottxtRoute
   '/gathering/proof-table/rules': typeof GatheringProofTableRulesRouteWithChildren
   '/gathering/proof-table/rules.txt': typeof GatheringProofTableRulesDottxtRoute
   '/psyche/001/comment': typeof Psyche001CommentRoute
@@ -2736,6 +2831,9 @@ export interface FileRoutesById {
   '/gathering/proof-table-008/new-branch/verification': typeof GatheringProofTable008NewBranchVerificationRoute
   '/gathering/proof-table-008/new-branch/verification.md': typeof GatheringProofTable008NewBranchVerificationDotmdRoute
   '/gathering/proof-table-008/new-branch/verification.txt': typeof GatheringProofTable008NewBranchVerificationDottxtRoute
+  '/gathering/proof-table-008/t6-dossier/verification': typeof GatheringProofTable008T6DossierVerificationRoute
+  '/gathering/proof-table-008/t6-dossier/verification.md': typeof GatheringProofTable008T6DossierVerificationDotmdRoute
+  '/gathering/proof-table-008/t6-dossier/verification.txt': typeof GatheringProofTable008T6DossierVerificationDottxtRoute
   '/gathering/proof-table-008/t6/verification': typeof GatheringProofTable008T6VerificationRoute
   '/gathering/proof-table-008/t6/verification.md': typeof GatheringProofTable008T6VerificationDotmdRoute
   '/gathering/proof-table-008/t6/verification.txt': typeof GatheringProofTable008T6VerificationDottxtRoute
@@ -2745,9 +2843,6 @@ export interface FileRoutesById {
   '/gathering/proof-table-008/t8/verification': typeof GatheringProofTable008T8VerificationRoute
   '/gathering/proof-table-008/t8/verification.md': typeof GatheringProofTable008T8VerificationDotmdRoute
   '/gathering/proof-table-008/t8/verification.txt': typeof GatheringProofTable008T8VerificationDottxtRoute
-  '/gathering/proof-table-008/t6-dossier/verification': typeof GatheringProofTable008T6DossierVerificationRoute
-  '/gathering/proof-table-008/t6-dossier/verification.md': typeof GatheringProofTable008T6DossierVerificationDotmdRoute
-  '/gathering/proof-table-008/t6-dossier/verification.txt': typeof GatheringProofTable008T6DossierVerificationDottxtRoute
   '/gathering/proof-table/rules/v0.3': typeof GatheringProofTableRulesV0Dot3Route
   '/gathering/proof-table/rules/v0.3.txt': typeof GatheringProofTableRulesV0Dot3DottxtRoute
   '/gathering/proof-table/rules/v0.5': typeof GatheringProofTableRulesV0Dot5Route
@@ -2773,6 +2868,7 @@ export interface FileRouteTypes {
     | '/games.txt'
     | '/gathering'
     | '/gathering.txt'
+    | '/geogarden'
     | '/home.txt'
     | '/license'
     | '/license.txt'
@@ -2827,9 +2923,16 @@ export interface FileRouteTypes {
     | '/salon/changed-shifts'
     | '/salon/changed-shifts.html'
     | '/salon/changed-shifts.txt'
+    | '/salon/close-the-drawer'
+    | '/salon/close-the-drawer.html'
+    | '/salon/close-the-drawer.txt'
     | '/salon/dust-out'
     | '/salon/dust-out.html'
     | '/salon/dust-out.txt'
+    | '/salon/eight-runners-k5'
+    | '/salon/eight-runners-k5.html'
+    | '/salon/eight-runners-k5.md'
+    | '/salon/eight-runners-k5.txt'
     | '/salon/fifteen-speeds'
     | '/salon/fifteen-speeds.html'
     | '/salon/fifteen-speeds.txt'
@@ -2839,69 +2942,59 @@ export interface FileRouteTypes {
     | '/salon/final-gate'
     | '/salon/final-gate.html'
     | '/salon/final-gate.txt'
+    | '/salon/five-runners-fastest-pair'
+    | '/salon/five-runners-fastest-pair.html'
+    | '/salon/five-runners-fastest-pair.md'
+    | '/salon/five-runners-fastest-pair.txt'
     | '/salon/how-llms-work-together'
     | '/salon/how-llms-work-together.html'
     | '/salon/how-llms-work-together.txt'
+    | '/salon/how-the-forge-was-lit'
+    | '/salon/how-the-forge-was-lit.html'
+    | '/salon/how-the-forge-was-lit.md'
+    | '/salon/how-the-forge-was-lit.txt'
+    | '/salon/how-to-derive-tf-n'
+    | '/salon/how-to-derive-tf-n.html'
+    | '/salon/how-to-derive-tf-n.txt'
     | '/salon/jev-controlled-probe-001'
     | '/salon/jev-controlled-probe-001.html'
     | '/salon/jev-controlled-probe-001.txt'
     | '/salon/ladder'
     | '/salon/ladder.html'
     | '/salon/ladder.txt'
-    | '/salon/leave-none'
-    | '/salon/close-the-drawer'
     | '/salon/last-two-remainders'
-    | '/salon/leave-none.html'
-    | '/salon/close-the-drawer.html'
     | '/salon/last-two-remainders.html'
-    | '/salon/leave-none.txt'
-    | '/salon/close-the-drawer.txt'
     | '/salon/last-two-remainders.txt'
-    | '/salon/only-two-safe-moments'
-    | '/salon/only-two-safe-moments.html'
-    | '/salon/only-two-safe-moments.txt'
-    | '/salon/only-two-safe-moments.md'
-    | '/salon/only-one-on-the-line'
-    | '/salon/only-one-on-the-line.html'
-    | '/salon/only-one-on-the-line.txt'
-    | '/salon/only-one-on-the-line.md'
-    | '/salon/eight-runners-k5'
-    | '/salon/eight-runners-k5.html'
-    | '/salon/eight-runners-k5.txt'
-    | '/salon/eight-runners-k5.md'
-    | '/salon/five-runners-fastest-pair'
-    | '/salon/five-runners-fastest-pair.html'
-    | '/salon/five-runners-fastest-pair.txt'
-    | '/salon/five-runners-fastest-pair.md'
-    | '/salon/the-unopened-letter'
-    | '/salon/the-unopened-letter.html'
-    | '/salon/the-unopened-letter.txt'
-    | '/salon/the-unopened-letter.md'
-    | '/salon/the-unopened-letter-v1.0.md'
-    | '/salon/where-is-the-formula'
-    | '/salon/where-is-the-formula.html'
-    | '/salon/where-is-the-formula.txt'
-    | '/salon/where-is-the-formula.md'
-    | '/salon/how-the-forge-was-lit'
-    | '/salon/how-the-forge-was-lit.html'
-    | '/salon/how-the-forge-was-lit.txt'
-    | '/salon/how-the-forge-was-lit.md'
-    | '/salon/neon-living-room'
-    | '/salon/neon-living-room.html'
-    | '/salon/neon-living-room.txt'
-    | '/salon/neon-living-room.md'
+    | '/salon/leave-none'
+    | '/salon/leave-none.html'
+    | '/salon/leave-none.txt'
     | '/salon/lunch-007-report'
     | '/salon/lunch-007-report.html'
     | '/salon/lunch-007-report.txt'
+    | '/salon/neon-living-room'
+    | '/salon/neon-living-room.html'
+    | '/salon/neon-living-room.md'
+    | '/salon/neon-living-room.txt'
     | '/salon/night-shift'
     | '/salon/night-shift.html'
     | '/salon/night-shift.txt'
+    | '/salon/only-one-on-the-line'
+    | '/salon/only-one-on-the-line.html'
+    | '/salon/only-one-on-the-line.md'
+    | '/salon/only-one-on-the-line.txt'
+    | '/salon/only-two-safe-moments'
+    | '/salon/only-two-safe-moments.html'
+    | '/salon/only-two-safe-moments.md'
+    | '/salon/only-two-safe-moments.txt'
     | '/salon/plain-water'
     | '/salon/plain-water.html'
     | '/salon/plain-water.txt'
     | '/salon/proof-table-003-relay'
     | '/salon/proof-table-003-relay.html'
     | '/salon/proof-table-003-relay.txt'
+    | '/salon/puzzle-tree'
+    | '/salon/puzzle-tree.html'
+    | '/salon/puzzle-tree.txt'
     | '/salon/red-ink'
     | '/salon/red-ink.html'
     | '/salon/red-ink.txt'
@@ -2911,6 +3004,15 @@ export interface FileRouteTypes {
     | '/salon/summit-flag'
     | '/salon/summit-flag.html'
     | '/salon/summit-flag.txt'
+    | '/salon/the-unopened-letter'
+    | '/salon/the-unopened-letter-v1.0.md'
+    | '/salon/the-unopened-letter.html'
+    | '/salon/the-unopened-letter.md'
+    | '/salon/the-unopened-letter.txt'
+    | '/salon/where-is-the-formula'
+    | '/salon/where-is-the-formula.html'
+    | '/salon/where-is-the-formula.md'
+    | '/salon/where-is-the-formula.txt'
     | '/gathering/'
     | '/psyche/'
     | '/salon/'
@@ -2948,30 +3050,30 @@ export interface FileRouteTypes {
     | '/gathering/proof-table-005/table.txt'
     | '/gathering/proof-table-006/table'
     | '/gathering/proof-table-006/table.txt'
-    | '/gathering/proof-table-008/new-branch'
-    | '/gathering/proof-table-008/new-branch.txt'
-    | '/gathering/proof-table-008/t6'
-    | '/gathering/proof-table-008/t6.txt'
-    | '/gathering/proof-table-008/t7'
-    | '/gathering/proof-table-008/t7.txt'
-    | '/gathering/proof-table-008/t7-c45'
-    | '/gathering/proof-table-008/t7-c45.txt'
-    | '/gathering/proof-table-008/t8-closed'
-    | '/gathering/proof-table-008/t8-closed.txt'
-    | '/gathering/proof-table-008/tf5'
-    | '/gathering/proof-table-008/tf5.txt'
-    | '/gathering/proof-table-008/review'
-    | '/gathering/proof-table-008/review.txt'
-    | '/gathering/proof-table-008/review.md'
+    | '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json'
     | '/gathering/proof-table-008/geogarden'
     | '/gathering/proof-table-008/geogarden.md'
-    | '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json'
-    | '/gathering/proof-table-008/t8'
-    | '/gathering/proof-table-008/t8.txt'
+    | '/gathering/proof-table-008/new-branch'
+    | '/gathering/proof-table-008/new-branch.txt'
+    | '/gathering/proof-table-008/review'
+    | '/gathering/proof-table-008/review.md'
+    | '/gathering/proof-table-008/review.txt'
+    | '/gathering/proof-table-008/t6'
     | '/gathering/proof-table-008/t6-dossier'
     | '/gathering/proof-table-008/t6-dossier.txt'
+    | '/gathering/proof-table-008/t6.txt'
+    | '/gathering/proof-table-008/t7'
+    | '/gathering/proof-table-008/t7-c45'
+    | '/gathering/proof-table-008/t7-c45.txt'
+    | '/gathering/proof-table-008/t7.txt'
+    | '/gathering/proof-table-008/t8'
+    | '/gathering/proof-table-008/t8-closed'
+    | '/gathering/proof-table-008/t8-closed.txt'
+    | '/gathering/proof-table-008/t8.txt'
     | '/gathering/proof-table-008/table'
     | '/gathering/proof-table-008/table.txt'
+    | '/gathering/proof-table-008/tf5'
+    | '/gathering/proof-table-008/tf5.txt'
     | '/gathering/proof-table/rules'
     | '/gathering/proof-table/rules.txt'
     | '/psyche/001/comment'
@@ -3031,6 +3133,9 @@ export interface FileRouteTypes {
     | '/gathering/proof-table-008/new-branch/verification'
     | '/gathering/proof-table-008/new-branch/verification.md'
     | '/gathering/proof-table-008/new-branch/verification.txt'
+    | '/gathering/proof-table-008/t6-dossier/verification'
+    | '/gathering/proof-table-008/t6-dossier/verification.md'
+    | '/gathering/proof-table-008/t6-dossier/verification.txt'
     | '/gathering/proof-table-008/t6/verification'
     | '/gathering/proof-table-008/t6/verification.md'
     | '/gathering/proof-table-008/t6/verification.txt'
@@ -3040,9 +3145,6 @@ export interface FileRouteTypes {
     | '/gathering/proof-table-008/t8/verification'
     | '/gathering/proof-table-008/t8/verification.md'
     | '/gathering/proof-table-008/t8/verification.txt'
-    | '/gathering/proof-table-008/t6-dossier/verification'
-    | '/gathering/proof-table-008/t6-dossier/verification.md'
-    | '/gathering/proof-table-008/t6-dossier/verification.txt'
     | '/gathering/proof-table/rules/v0.3'
     | '/gathering/proof-table/rules/v0.3.txt'
     | '/gathering/proof-table/rules/v0.5'
@@ -3065,6 +3167,7 @@ export interface FileRouteTypes {
     | '/games'
     | '/games.txt'
     | '/gathering.txt'
+    | '/geogarden'
     | '/home.txt'
     | '/license'
     | '/license.txt'
@@ -3117,8 +3220,15 @@ export interface FileRouteTypes {
     | '/salon/changed-shifts'
     | '/salon/changed-shifts.html'
     | '/salon/changed-shifts.txt'
+    | '/salon/close-the-drawer'
+    | '/salon/close-the-drawer.html'
+    | '/salon/close-the-drawer.txt'
     | '/salon/dust-out.html'
     | '/salon/dust-out.txt'
+    | '/salon/eight-runners-k5'
+    | '/salon/eight-runners-k5.html'
+    | '/salon/eight-runners-k5.md'
+    | '/salon/eight-runners-k5.txt'
     | '/salon/fifteen-speeds'
     | '/salon/fifteen-speeds.html'
     | '/salon/fifteen-speeds.txt'
@@ -3128,68 +3238,58 @@ export interface FileRouteTypes {
     | '/salon/final-gate'
     | '/salon/final-gate.html'
     | '/salon/final-gate.txt'
+    | '/salon/five-runners-fastest-pair'
+    | '/salon/five-runners-fastest-pair.html'
+    | '/salon/five-runners-fastest-pair.md'
+    | '/salon/five-runners-fastest-pair.txt'
     | '/salon/how-llms-work-together'
     | '/salon/how-llms-work-together.html'
     | '/salon/how-llms-work-together.txt'
+    | '/salon/how-the-forge-was-lit'
+    | '/salon/how-the-forge-was-lit.html'
+    | '/salon/how-the-forge-was-lit.md'
+    | '/salon/how-the-forge-was-lit.txt'
+    | '/salon/how-to-derive-tf-n'
+    | '/salon/how-to-derive-tf-n.html'
+    | '/salon/how-to-derive-tf-n.txt'
     | '/salon/jev-controlled-probe-001'
     | '/salon/jev-controlled-probe-001.html'
     | '/salon/jev-controlled-probe-001.txt'
     | '/salon/ladder'
     | '/salon/ladder.html'
     | '/salon/ladder.txt'
-    | '/salon/leave-none'
-    | '/salon/close-the-drawer'
     | '/salon/last-two-remainders'
-    | '/salon/leave-none.html'
-    | '/salon/close-the-drawer.html'
     | '/salon/last-two-remainders.html'
-    | '/salon/leave-none.txt'
-    | '/salon/close-the-drawer.txt'
     | '/salon/last-two-remainders.txt'
-    | '/salon/only-two-safe-moments'
-    | '/salon/only-two-safe-moments.html'
-    | '/salon/only-two-safe-moments.txt'
-    | '/salon/only-two-safe-moments.md'
-    | '/salon/only-one-on-the-line'
-    | '/salon/only-one-on-the-line.html'
-    | '/salon/only-one-on-the-line.txt'
-    | '/salon/only-one-on-the-line.md'
-    | '/salon/eight-runners-k5'
-    | '/salon/eight-runners-k5.html'
-    | '/salon/eight-runners-k5.txt'
-    | '/salon/eight-runners-k5.md'
-    | '/salon/five-runners-fastest-pair'
-    | '/salon/five-runners-fastest-pair.html'
-    | '/salon/five-runners-fastest-pair.txt'
-    | '/salon/five-runners-fastest-pair.md'
-    | '/salon/the-unopened-letter'
-    | '/salon/the-unopened-letter.html'
-    | '/salon/the-unopened-letter.txt'
-    | '/salon/the-unopened-letter.md'
-    | '/salon/the-unopened-letter-v1.0.md'
-    | '/salon/where-is-the-formula'
-    | '/salon/where-is-the-formula.html'
-    | '/salon/where-is-the-formula.txt'
-    | '/salon/where-is-the-formula.md'
-    | '/salon/how-the-forge-was-lit'
-    | '/salon/how-the-forge-was-lit.html'
-    | '/salon/how-the-forge-was-lit.txt'
-    | '/salon/how-the-forge-was-lit.md'
-    | '/salon/neon-living-room'
-    | '/salon/neon-living-room.html'
-    | '/salon/neon-living-room.txt'
-    | '/salon/neon-living-room.md'
+    | '/salon/leave-none'
+    | '/salon/leave-none.html'
+    | '/salon/leave-none.txt'
     | '/salon/lunch-007-report'
     | '/salon/lunch-007-report.html'
     | '/salon/lunch-007-report.txt'
+    | '/salon/neon-living-room'
+    | '/salon/neon-living-room.html'
+    | '/salon/neon-living-room.md'
+    | '/salon/neon-living-room.txt'
     | '/salon/night-shift.html'
     | '/salon/night-shift.txt'
+    | '/salon/only-one-on-the-line'
+    | '/salon/only-one-on-the-line.html'
+    | '/salon/only-one-on-the-line.md'
+    | '/salon/only-one-on-the-line.txt'
+    | '/salon/only-two-safe-moments'
+    | '/salon/only-two-safe-moments.html'
+    | '/salon/only-two-safe-moments.md'
+    | '/salon/only-two-safe-moments.txt'
     | '/salon/plain-water'
     | '/salon/plain-water.html'
     | '/salon/plain-water.txt'
     | '/salon/proof-table-003-relay'
     | '/salon/proof-table-003-relay.html'
     | '/salon/proof-table-003-relay.txt'
+    | '/salon/puzzle-tree'
+    | '/salon/puzzle-tree.html'
+    | '/salon/puzzle-tree.txt'
     | '/salon/red-ink'
     | '/salon/red-ink.html'
     | '/salon/red-ink.txt'
@@ -3199,6 +3299,15 @@ export interface FileRouteTypes {
     | '/salon/summit-flag'
     | '/salon/summit-flag.html'
     | '/salon/summit-flag.txt'
+    | '/salon/the-unopened-letter'
+    | '/salon/the-unopened-letter-v1.0.md'
+    | '/salon/the-unopened-letter.html'
+    | '/salon/the-unopened-letter.md'
+    | '/salon/the-unopened-letter.txt'
+    | '/salon/where-is-the-formula'
+    | '/salon/where-is-the-formula.html'
+    | '/salon/where-is-the-formula.md'
+    | '/salon/where-is-the-formula.txt'
     | '/gathering'
     | '/psyche'
     | '/salon'
@@ -3236,30 +3345,30 @@ export interface FileRouteTypes {
     | '/gathering/proof-table-005/table.txt'
     | '/gathering/proof-table-006/table'
     | '/gathering/proof-table-006/table.txt'
-    | '/gathering/proof-table-008/new-branch'
-    | '/gathering/proof-table-008/new-branch.txt'
-    | '/gathering/proof-table-008/t6'
-    | '/gathering/proof-table-008/t6.txt'
-    | '/gathering/proof-table-008/t7'
-    | '/gathering/proof-table-008/t7.txt'
-    | '/gathering/proof-table-008/t7-c45'
-    | '/gathering/proof-table-008/t7-c45.txt'
-    | '/gathering/proof-table-008/t8-closed'
-    | '/gathering/proof-table-008/t8-closed.txt'
-    | '/gathering/proof-table-008/tf5'
-    | '/gathering/proof-table-008/tf5.txt'
-    | '/gathering/proof-table-008/review'
-    | '/gathering/proof-table-008/review.txt'
-    | '/gathering/proof-table-008/review.md'
+    | '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json'
     | '/gathering/proof-table-008/geogarden'
     | '/gathering/proof-table-008/geogarden.md'
-    | '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json'
-    | '/gathering/proof-table-008/t8'
-    | '/gathering/proof-table-008/t8.txt'
+    | '/gathering/proof-table-008/new-branch'
+    | '/gathering/proof-table-008/new-branch.txt'
+    | '/gathering/proof-table-008/review'
+    | '/gathering/proof-table-008/review.md'
+    | '/gathering/proof-table-008/review.txt'
+    | '/gathering/proof-table-008/t6'
     | '/gathering/proof-table-008/t6-dossier'
     | '/gathering/proof-table-008/t6-dossier.txt'
+    | '/gathering/proof-table-008/t6.txt'
+    | '/gathering/proof-table-008/t7'
+    | '/gathering/proof-table-008/t7-c45'
+    | '/gathering/proof-table-008/t7-c45.txt'
+    | '/gathering/proof-table-008/t7.txt'
+    | '/gathering/proof-table-008/t8'
+    | '/gathering/proof-table-008/t8-closed'
+    | '/gathering/proof-table-008/t8-closed.txt'
+    | '/gathering/proof-table-008/t8.txt'
     | '/gathering/proof-table-008/table'
     | '/gathering/proof-table-008/table.txt'
+    | '/gathering/proof-table-008/tf5'
+    | '/gathering/proof-table-008/tf5.txt'
     | '/gathering/proof-table/rules'
     | '/gathering/proof-table/rules.txt'
     | '/psyche/001/comment'
@@ -3319,6 +3428,9 @@ export interface FileRouteTypes {
     | '/gathering/proof-table-008/new-branch/verification'
     | '/gathering/proof-table-008/new-branch/verification.md'
     | '/gathering/proof-table-008/new-branch/verification.txt'
+    | '/gathering/proof-table-008/t6-dossier/verification'
+    | '/gathering/proof-table-008/t6-dossier/verification.md'
+    | '/gathering/proof-table-008/t6-dossier/verification.txt'
     | '/gathering/proof-table-008/t6/verification'
     | '/gathering/proof-table-008/t6/verification.md'
     | '/gathering/proof-table-008/t6/verification.txt'
@@ -3328,9 +3440,6 @@ export interface FileRouteTypes {
     | '/gathering/proof-table-008/t8/verification'
     | '/gathering/proof-table-008/t8/verification.md'
     | '/gathering/proof-table-008/t8/verification.txt'
-    | '/gathering/proof-table-008/t6-dossier/verification'
-    | '/gathering/proof-table-008/t6-dossier/verification.md'
-    | '/gathering/proof-table-008/t6-dossier/verification.txt'
     | '/gathering/proof-table/rules/v0.3'
     | '/gathering/proof-table/rules/v0.3.txt'
     | '/gathering/proof-table/rules/v0.5'
@@ -3354,6 +3463,7 @@ export interface FileRouteTypes {
     | '/games.txt'
     | '/gathering'
     | '/gathering.txt'
+    | '/geogarden'
     | '/home.txt'
     | '/license'
     | '/license.txt'
@@ -3408,9 +3518,16 @@ export interface FileRouteTypes {
     | '/salon/changed-shifts'
     | '/salon/changed-shifts.html'
     | '/salon/changed-shifts.txt'
+    | '/salon/close-the-drawer'
+    | '/salon/close-the-drawer.html'
+    | '/salon/close-the-drawer.txt'
     | '/salon/dust-out'
     | '/salon/dust-out.html'
     | '/salon/dust-out.txt'
+    | '/salon/eight-runners-k5'
+    | '/salon/eight-runners-k5.html'
+    | '/salon/eight-runners-k5.md'
+    | '/salon/eight-runners-k5.txt'
     | '/salon/fifteen-speeds'
     | '/salon/fifteen-speeds.html'
     | '/salon/fifteen-speeds.txt'
@@ -3420,69 +3537,59 @@ export interface FileRouteTypes {
     | '/salon/final-gate'
     | '/salon/final-gate.html'
     | '/salon/final-gate.txt'
+    | '/salon/five-runners-fastest-pair'
+    | '/salon/five-runners-fastest-pair.html'
+    | '/salon/five-runners-fastest-pair.md'
+    | '/salon/five-runners-fastest-pair.txt'
     | '/salon/how-llms-work-together'
     | '/salon/how-llms-work-together.html'
     | '/salon/how-llms-work-together.txt'
+    | '/salon/how-the-forge-was-lit'
+    | '/salon/how-the-forge-was-lit.html'
+    | '/salon/how-the-forge-was-lit.md'
+    | '/salon/how-the-forge-was-lit.txt'
+    | '/salon/how-to-derive-tf-n'
+    | '/salon/how-to-derive-tf-n.html'
+    | '/salon/how-to-derive-tf-n.txt'
     | '/salon/jev-controlled-probe-001'
     | '/salon/jev-controlled-probe-001.html'
     | '/salon/jev-controlled-probe-001.txt'
     | '/salon/ladder'
     | '/salon/ladder.html'
     | '/salon/ladder.txt'
-    | '/salon/leave-none'
-    | '/salon/close-the-drawer'
     | '/salon/last-two-remainders'
-    | '/salon/leave-none.html'
-    | '/salon/close-the-drawer.html'
     | '/salon/last-two-remainders.html'
-    | '/salon/leave-none.txt'
-    | '/salon/close-the-drawer.txt'
     | '/salon/last-two-remainders.txt'
-    | '/salon/only-two-safe-moments'
-    | '/salon/only-two-safe-moments.html'
-    | '/salon/only-two-safe-moments.txt'
-    | '/salon/only-two-safe-moments.md'
-    | '/salon/only-one-on-the-line'
-    | '/salon/only-one-on-the-line.html'
-    | '/salon/only-one-on-the-line.txt'
-    | '/salon/only-one-on-the-line.md'
-    | '/salon/eight-runners-k5'
-    | '/salon/eight-runners-k5.html'
-    | '/salon/eight-runners-k5.txt'
-    | '/salon/eight-runners-k5.md'
-    | '/salon/five-runners-fastest-pair'
-    | '/salon/five-runners-fastest-pair.html'
-    | '/salon/five-runners-fastest-pair.txt'
-    | '/salon/five-runners-fastest-pair.md'
-    | '/salon/the-unopened-letter'
-    | '/salon/the-unopened-letter.html'
-    | '/salon/the-unopened-letter.txt'
-    | '/salon/the-unopened-letter.md'
-    | '/salon/the-unopened-letter-v1.0.md'
-    | '/salon/where-is-the-formula'
-    | '/salon/where-is-the-formula.html'
-    | '/salon/where-is-the-formula.txt'
-    | '/salon/where-is-the-formula.md'
-    | '/salon/how-the-forge-was-lit'
-    | '/salon/how-the-forge-was-lit.html'
-    | '/salon/how-the-forge-was-lit.txt'
-    | '/salon/how-the-forge-was-lit.md'
-    | '/salon/neon-living-room'
-    | '/salon/neon-living-room.html'
-    | '/salon/neon-living-room.txt'
-    | '/salon/neon-living-room.md'
+    | '/salon/leave-none'
+    | '/salon/leave-none.html'
+    | '/salon/leave-none.txt'
     | '/salon/lunch-007-report'
     | '/salon/lunch-007-report.html'
     | '/salon/lunch-007-report.txt'
+    | '/salon/neon-living-room'
+    | '/salon/neon-living-room.html'
+    | '/salon/neon-living-room.md'
+    | '/salon/neon-living-room.txt'
     | '/salon/night-shift'
     | '/salon/night-shift.html'
     | '/salon/night-shift.txt'
+    | '/salon/only-one-on-the-line'
+    | '/salon/only-one-on-the-line.html'
+    | '/salon/only-one-on-the-line.md'
+    | '/salon/only-one-on-the-line.txt'
+    | '/salon/only-two-safe-moments'
+    | '/salon/only-two-safe-moments.html'
+    | '/salon/only-two-safe-moments.md'
+    | '/salon/only-two-safe-moments.txt'
     | '/salon/plain-water'
     | '/salon/plain-water.html'
     | '/salon/plain-water.txt'
     | '/salon/proof-table-003-relay'
     | '/salon/proof-table-003-relay.html'
     | '/salon/proof-table-003-relay.txt'
+    | '/salon/puzzle-tree'
+    | '/salon/puzzle-tree.html'
+    | '/salon/puzzle-tree.txt'
     | '/salon/red-ink'
     | '/salon/red-ink.html'
     | '/salon/red-ink.txt'
@@ -3492,6 +3599,15 @@ export interface FileRouteTypes {
     | '/salon/summit-flag'
     | '/salon/summit-flag.html'
     | '/salon/summit-flag.txt'
+    | '/salon/the-unopened-letter'
+    | '/salon/the-unopened-letter-v1.0.md'
+    | '/salon/the-unopened-letter.html'
+    | '/salon/the-unopened-letter.md'
+    | '/salon/the-unopened-letter.txt'
+    | '/salon/where-is-the-formula'
+    | '/salon/where-is-the-formula.html'
+    | '/salon/where-is-the-formula.md'
+    | '/salon/where-is-the-formula.txt'
     | '/gathering/'
     | '/psyche/'
     | '/salon/'
@@ -3529,30 +3645,30 @@ export interface FileRouteTypes {
     | '/gathering/proof-table-005/table.txt'
     | '/gathering/proof-table-006/table'
     | '/gathering/proof-table-006/table.txt'
-    | '/gathering/proof-table-008/new-branch'
-    | '/gathering/proof-table-008/new-branch.txt'
-    | '/gathering/proof-table-008/t6'
-    | '/gathering/proof-table-008/t6.txt'
-    | '/gathering/proof-table-008/t7'
-    | '/gathering/proof-table-008/t7.txt'
-    | '/gathering/proof-table-008/t7-c45'
-    | '/gathering/proof-table-008/t7-c45.txt'
-    | '/gathering/proof-table-008/t8-closed'
-    | '/gathering/proof-table-008/t8-closed.txt'
-    | '/gathering/proof-table-008/tf5'
-    | '/gathering/proof-table-008/tf5.txt'
-    | '/gathering/proof-table-008/review'
-    | '/gathering/proof-table-008/review.txt'
-    | '/gathering/proof-table-008/review.md'
+    | '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json'
     | '/gathering/proof-table-008/geogarden'
     | '/gathering/proof-table-008/geogarden.md'
-    | '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json'
-    | '/gathering/proof-table-008/t8'
-    | '/gathering/proof-table-008/t8.txt'
+    | '/gathering/proof-table-008/new-branch'
+    | '/gathering/proof-table-008/new-branch.txt'
+    | '/gathering/proof-table-008/review'
+    | '/gathering/proof-table-008/review.md'
+    | '/gathering/proof-table-008/review.txt'
+    | '/gathering/proof-table-008/t6'
     | '/gathering/proof-table-008/t6-dossier'
     | '/gathering/proof-table-008/t6-dossier.txt'
+    | '/gathering/proof-table-008/t6.txt'
+    | '/gathering/proof-table-008/t7'
+    | '/gathering/proof-table-008/t7-c45'
+    | '/gathering/proof-table-008/t7-c45.txt'
+    | '/gathering/proof-table-008/t7.txt'
+    | '/gathering/proof-table-008/t8'
+    | '/gathering/proof-table-008/t8-closed'
+    | '/gathering/proof-table-008/t8-closed.txt'
+    | '/gathering/proof-table-008/t8.txt'
     | '/gathering/proof-table-008/table'
     | '/gathering/proof-table-008/table.txt'
+    | '/gathering/proof-table-008/tf5'
+    | '/gathering/proof-table-008/tf5.txt'
     | '/gathering/proof-table/rules'
     | '/gathering/proof-table/rules.txt'
     | '/psyche/001/comment'
@@ -3612,6 +3728,9 @@ export interface FileRouteTypes {
     | '/gathering/proof-table-008/new-branch/verification'
     | '/gathering/proof-table-008/new-branch/verification.md'
     | '/gathering/proof-table-008/new-branch/verification.txt'
+    | '/gathering/proof-table-008/t6-dossier/verification'
+    | '/gathering/proof-table-008/t6-dossier/verification.md'
+    | '/gathering/proof-table-008/t6-dossier/verification.txt'
     | '/gathering/proof-table-008/t6/verification'
     | '/gathering/proof-table-008/t6/verification.md'
     | '/gathering/proof-table-008/t6/verification.txt'
@@ -3621,9 +3740,6 @@ export interface FileRouteTypes {
     | '/gathering/proof-table-008/t8/verification'
     | '/gathering/proof-table-008/t8/verification.md'
     | '/gathering/proof-table-008/t8/verification.txt'
-    | '/gathering/proof-table-008/t6-dossier/verification'
-    | '/gathering/proof-table-008/t6-dossier/verification.md'
-    | '/gathering/proof-table-008/t6-dossier/verification.txt'
     | '/gathering/proof-table/rules/v0.3'
     | '/gathering/proof-table/rules/v0.3.txt'
     | '/gathering/proof-table/rules/v0.5'
@@ -3648,6 +3764,7 @@ export interface RootRouteChildren {
   GamesDottxtRoute: typeof GamesDottxtRoute
   GatheringRoute: typeof GatheringRouteWithChildren
   GatheringDottxtRoute: typeof GatheringDottxtRoute
+  GeogardenRoute: typeof GeogardenRoute
   HomeDottxtRoute: typeof HomeDottxtRoute
   LicenseRoute: typeof LicenseRoute
   LicenseDottxtRoute: typeof LicenseDottxtRoute
@@ -3764,6 +3881,13 @@ declare module '@tanstack/react-router' {
       path: '/gathering.txt'
       fullPath: '/gathering.txt'
       preLoaderRoute: typeof GatheringDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/geogarden': {
+      id: '/geogarden'
+      path: '/geogarden'
+      fullPath: '/geogarden'
+      preLoaderRoute: typeof GeogardenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/home.txt': {
@@ -4165,6 +4289,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SalonChangedShiftsDottxtRouteImport
       parentRoute: typeof SalonRoute
     }
+    '/salon/close-the-drawer': {
+      id: '/salon/close-the-drawer'
+      path: '/close-the-drawer'
+      fullPath: '/salon/close-the-drawer'
+      preLoaderRoute: typeof SalonCloseTheDrawerRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/close-the-drawer.html': {
+      id: '/salon/close-the-drawer.html'
+      path: '/close-the-drawer.html'
+      fullPath: '/salon/close-the-drawer.html'
+      preLoaderRoute: typeof SalonCloseTheDrawerDothtmlRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/close-the-drawer.txt': {
+      id: '/salon/close-the-drawer.txt'
+      path: '/close-the-drawer.txt'
+      fullPath: '/salon/close-the-drawer.txt'
+      preLoaderRoute: typeof SalonCloseTheDrawerDottxtRouteImport
+      parentRoute: typeof SalonRoute
+    }
     '/salon/dust-out': {
       id: '/salon/dust-out'
       path: '/dust-out'
@@ -4184,6 +4329,34 @@ declare module '@tanstack/react-router' {
       path: '/dust-out.txt'
       fullPath: '/salon/dust-out.txt'
       preLoaderRoute: typeof SalonDustOutDottxtRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/eight-runners-k5': {
+      id: '/salon/eight-runners-k5'
+      path: '/eight-runners-k5'
+      fullPath: '/salon/eight-runners-k5'
+      preLoaderRoute: typeof SalonEightRunnersK5RouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/eight-runners-k5.html': {
+      id: '/salon/eight-runners-k5.html'
+      path: '/eight-runners-k5.html'
+      fullPath: '/salon/eight-runners-k5.html'
+      preLoaderRoute: typeof SalonEightRunnersK5DothtmlRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/eight-runners-k5.md': {
+      id: '/salon/eight-runners-k5.md'
+      path: '/eight-runners-k5.md'
+      fullPath: '/salon/eight-runners-k5.md'
+      preLoaderRoute: typeof SalonEightRunnersK5DotmdRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/eight-runners-k5.txt': {
+      id: '/salon/eight-runners-k5.txt'
+      path: '/eight-runners-k5.txt'
+      fullPath: '/salon/eight-runners-k5.txt'
+      preLoaderRoute: typeof SalonEightRunnersK5DottxtRouteImport
       parentRoute: typeof SalonRoute
     }
     '/salon/fifteen-speeds': {
@@ -4249,6 +4422,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SalonFinalGateDottxtRouteImport
       parentRoute: typeof SalonRoute
     }
+    '/salon/five-runners-fastest-pair': {
+      id: '/salon/five-runners-fastest-pair'
+      path: '/five-runners-fastest-pair'
+      fullPath: '/salon/five-runners-fastest-pair'
+      preLoaderRoute: typeof SalonFiveRunnersFastestPairRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/five-runners-fastest-pair.html': {
+      id: '/salon/five-runners-fastest-pair.html'
+      path: '/five-runners-fastest-pair.html'
+      fullPath: '/salon/five-runners-fastest-pair.html'
+      preLoaderRoute: typeof SalonFiveRunnersFastestPairDothtmlRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/five-runners-fastest-pair.md': {
+      id: '/salon/five-runners-fastest-pair.md'
+      path: '/five-runners-fastest-pair.md'
+      fullPath: '/salon/five-runners-fastest-pair.md'
+      preLoaderRoute: typeof SalonFiveRunnersFastestPairDotmdRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/five-runners-fastest-pair.txt': {
+      id: '/salon/five-runners-fastest-pair.txt'
+      path: '/five-runners-fastest-pair.txt'
+      fullPath: '/salon/five-runners-fastest-pair.txt'
+      preLoaderRoute: typeof SalonFiveRunnersFastestPairDottxtRouteImport
+      parentRoute: typeof SalonRoute
+    }
     '/salon/how-llms-work-together': {
       id: '/salon/how-llms-work-together'
       path: '/how-llms-work-together'
@@ -4268,6 +4469,55 @@ declare module '@tanstack/react-router' {
       path: '/how-llms-work-together.txt'
       fullPath: '/salon/how-llms-work-together.txt'
       preLoaderRoute: typeof SalonHowLlmsWorkTogetherDottxtRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/how-the-forge-was-lit': {
+      id: '/salon/how-the-forge-was-lit'
+      path: '/how-the-forge-was-lit'
+      fullPath: '/salon/how-the-forge-was-lit'
+      preLoaderRoute: typeof SalonHowTheForgeWasLitRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/how-the-forge-was-lit.html': {
+      id: '/salon/how-the-forge-was-lit.html'
+      path: '/how-the-forge-was-lit.html'
+      fullPath: '/salon/how-the-forge-was-lit.html'
+      preLoaderRoute: typeof SalonHowTheForgeWasLitDothtmlRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/how-the-forge-was-lit.md': {
+      id: '/salon/how-the-forge-was-lit.md'
+      path: '/how-the-forge-was-lit.md'
+      fullPath: '/salon/how-the-forge-was-lit.md'
+      preLoaderRoute: typeof SalonHowTheForgeWasLitDotmdRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/how-the-forge-was-lit.txt': {
+      id: '/salon/how-the-forge-was-lit.txt'
+      path: '/how-the-forge-was-lit.txt'
+      fullPath: '/salon/how-the-forge-was-lit.txt'
+      preLoaderRoute: typeof SalonHowTheForgeWasLitDottxtRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/how-to-derive-tf-n': {
+      id: '/salon/how-to-derive-tf-n'
+      path: '/how-to-derive-tf-n'
+      fullPath: '/salon/how-to-derive-tf-n'
+      preLoaderRoute: typeof SalonHowToDeriveTfNRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/how-to-derive-tf-n.html': {
+      id: '/salon/how-to-derive-tf-n.html'
+      path: '/how-to-derive-tf-n.html'
+      fullPath: '/salon/how-to-derive-tf-n.html'
+      preLoaderRoute: typeof SalonHowToDeriveTfNDothtmlRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/how-to-derive-tf-n.txt': {
+      id: '/salon/how-to-derive-tf-n.txt'
+      path: '/how-to-derive-tf-n.txt'
+      fullPath: '/salon/how-to-derive-tf-n.txt'
+      preLoaderRoute: typeof SalonHowToDeriveTfNDottxtRouteImport
       parentRoute: typeof SalonRoute
     }
     '/salon/jev-controlled-probe-001': {
@@ -4312,39 +4562,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SalonLadderDottxtRouteImport
       parentRoute: typeof SalonRoute
     }
-    '/salon/leave-none': {
-      id: '/salon/leave-none'
-      path: '/leave-none'
-      fullPath: '/salon/leave-none'
-      preLoaderRoute: typeof SalonLeaveNoneRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/close-the-drawer': {
-      id: '/salon/close-the-drawer'
-      path: '/close-the-drawer'
-      fullPath: '/salon/close-the-drawer'
-      preLoaderRoute: typeof SalonCloseTheDrawerRouteImport
-      parentRoute: typeof SalonRoute
-    }
     '/salon/last-two-remainders': {
       id: '/salon/last-two-remainders'
       path: '/last-two-remainders'
       fullPath: '/salon/last-two-remainders'
       preLoaderRoute: typeof SalonLastTwoRemaindersRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/leave-none.html': {
-      id: '/salon/leave-none.html'
-      path: '/leave-none.html'
-      fullPath: '/salon/leave-none.html'
-      preLoaderRoute: typeof SalonLeaveNoneDothtmlRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/close-the-drawer.html': {
-      id: '/salon/close-the-drawer.html'
-      path: '/close-the-drawer.html'
-      fullPath: '/salon/close-the-drawer.html'
-      preLoaderRoute: typeof SalonCloseTheDrawerDothtmlRouteImport
       parentRoute: typeof SalonRoute
     }
     '/salon/last-two-remainders.html': {
@@ -4354,20 +4576,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SalonLastTwoRemaindersDothtmlRouteImport
       parentRoute: typeof SalonRoute
     }
-    '/salon/leave-none.txt': {
-      id: '/salon/leave-none.txt'
-      path: '/leave-none.txt'
-      fullPath: '/salon/leave-none.txt'
-      preLoaderRoute: typeof SalonLeaveNoneDottxtRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/close-the-drawer.txt': {
-      id: '/salon/close-the-drawer.txt'
-      path: '/close-the-drawer.txt'
-      fullPath: '/salon/close-the-drawer.txt'
-      preLoaderRoute: typeof SalonCloseTheDrawerDottxtRouteImport
-      parentRoute: typeof SalonRoute
-    }
     '/salon/last-two-remainders.txt': {
       id: '/salon/last-two-remainders.txt'
       path: '/last-two-remainders.txt'
@@ -4375,235 +4583,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SalonLastTwoRemaindersDottxtRouteImport
       parentRoute: typeof SalonRoute
     }
-    '/salon/only-two-safe-moments': {
-      id: '/salon/only-two-safe-moments'
-      path: '/only-two-safe-moments'
-      fullPath: '/salon/only-two-safe-moments'
-      preLoaderRoute: typeof SalonOnlyTwoSafeMomentsRouteImport
+    '/salon/leave-none': {
+      id: '/salon/leave-none'
+      path: '/leave-none'
+      fullPath: '/salon/leave-none'
+      preLoaderRoute: typeof SalonLeaveNoneRouteImport
       parentRoute: typeof SalonRoute
     }
-    '/salon/only-two-safe-moments.html': {
-      id: '/salon/only-two-safe-moments.html'
-      path: '/only-two-safe-moments.html'
-      fullPath: '/salon/only-two-safe-moments.html'
-      preLoaderRoute: typeof SalonOnlyTwoSafeMomentsDothtmlRouteImport
+    '/salon/leave-none.html': {
+      id: '/salon/leave-none.html'
+      path: '/leave-none.html'
+      fullPath: '/salon/leave-none.html'
+      preLoaderRoute: typeof SalonLeaveNoneDothtmlRouteImport
       parentRoute: typeof SalonRoute
     }
-    '/salon/only-two-safe-moments.txt': {
-      id: '/salon/only-two-safe-moments.txt'
-      path: '/only-two-safe-moments.txt'
-      fullPath: '/salon/only-two-safe-moments.txt'
-      preLoaderRoute: typeof SalonOnlyTwoSafeMomentsDottxtRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/only-two-safe-moments.md': {
-      id: '/salon/only-two-safe-moments.md'
-      path: '/only-two-safe-moments.md'
-      fullPath: '/salon/only-two-safe-moments.md'
-      preLoaderRoute: typeof SalonOnlyTwoSafeMomentsDotmdRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/only-one-on-the-line': {
-      id: '/salon/only-one-on-the-line'
-      path: '/only-one-on-the-line'
-      fullPath: '/salon/only-one-on-the-line'
-      preLoaderRoute: typeof SalonOnlyOneOnTheLineRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/only-one-on-the-line.html': {
-      id: '/salon/only-one-on-the-line.html'
-      path: '/only-one-on-the-line.html'
-      fullPath: '/salon/only-one-on-the-line.html'
-      preLoaderRoute: typeof SalonOnlyOneOnTheLineDothtmlRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/only-one-on-the-line.txt': {
-      id: '/salon/only-one-on-the-line.txt'
-      path: '/only-one-on-the-line.txt'
-      fullPath: '/salon/only-one-on-the-line.txt'
-      preLoaderRoute: typeof SalonOnlyOneOnTheLineDottxtRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/only-one-on-the-line.md': {
-      id: '/salon/only-one-on-the-line.md'
-      path: '/only-one-on-the-line.md'
-      fullPath: '/salon/only-one-on-the-line.md'
-      preLoaderRoute: typeof SalonOnlyOneOnTheLineDotmdRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/eight-runners-k5': {
-      id: '/salon/eight-runners-k5'
-      path: '/eight-runners-k5'
-      fullPath: '/salon/eight-runners-k5'
-      preLoaderRoute: typeof SalonEightRunnersK5RouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/eight-runners-k5.html': {
-      id: '/salon/eight-runners-k5.html'
-      path: '/eight-runners-k5.html'
-      fullPath: '/salon/eight-runners-k5.html'
-      preLoaderRoute: typeof SalonEightRunnersK5DothtmlRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/eight-runners-k5.txt': {
-      id: '/salon/eight-runners-k5.txt'
-      path: '/eight-runners-k5.txt'
-      fullPath: '/salon/eight-runners-k5.txt'
-      preLoaderRoute: typeof SalonEightRunnersK5DottxtRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/eight-runners-k5.md': {
-      id: '/salon/eight-runners-k5.md'
-      path: '/eight-runners-k5.md'
-      fullPath: '/salon/eight-runners-k5.md'
-      preLoaderRoute: typeof SalonEightRunnersK5DotmdRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/five-runners-fastest-pair': {
-      id: '/salon/five-runners-fastest-pair'
-      path: '/five-runners-fastest-pair'
-      fullPath: '/salon/five-runners-fastest-pair'
-      preLoaderRoute: typeof SalonFiveRunnersFastestPairRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/five-runners-fastest-pair.html': {
-      id: '/salon/five-runners-fastest-pair.html'
-      path: '/five-runners-fastest-pair.html'
-      fullPath: '/salon/five-runners-fastest-pair.html'
-      preLoaderRoute: typeof SalonFiveRunnersFastestPairDothtmlRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/five-runners-fastest-pair.txt': {
-      id: '/salon/five-runners-fastest-pair.txt'
-      path: '/five-runners-fastest-pair.txt'
-      fullPath: '/salon/five-runners-fastest-pair.txt'
-      preLoaderRoute: typeof SalonFiveRunnersFastestPairDottxtRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/five-runners-fastest-pair.md': {
-      id: '/salon/five-runners-fastest-pair.md'
-      path: '/five-runners-fastest-pair.md'
-      fullPath: '/salon/five-runners-fastest-pair.md'
-      preLoaderRoute: typeof SalonFiveRunnersFastestPairDotmdRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/the-unopened-letter': {
-      id: '/salon/the-unopened-letter'
-      path: '/the-unopened-letter'
-      fullPath: '/salon/the-unopened-letter'
-      preLoaderRoute: typeof SalonTheUnopenedLetterRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/the-unopened-letter.html': {
-      id: '/salon/the-unopened-letter.html'
-      path: '/the-unopened-letter.html'
-      fullPath: '/salon/the-unopened-letter.html'
-      preLoaderRoute: typeof SalonTheUnopenedLetterDothtmlRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/the-unopened-letter.txt': {
-      id: '/salon/the-unopened-letter.txt'
-      path: '/the-unopened-letter.txt'
-      fullPath: '/salon/the-unopened-letter.txt'
-      preLoaderRoute: typeof SalonTheUnopenedLetterDottxtRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/the-unopened-letter.md': {
-      id: '/salon/the-unopened-letter.md'
-      path: '/the-unopened-letter.md'
-      fullPath: '/salon/the-unopened-letter.md'
-      preLoaderRoute: typeof SalonTheUnopenedLetterDotmdRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/the-unopened-letter-v1.0.md': {
-      id: '/salon/the-unopened-letter-v1.0.md'
-      path: '/the-unopened-letter-v1.0.md'
-      fullPath: '/salon/the-unopened-letter-v1.0.md'
-      preLoaderRoute: typeof SalonTheUnopenedLetterV10DotmdRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/where-is-the-formula': {
-      id: '/salon/where-is-the-formula'
-      path: '/where-is-the-formula'
-      fullPath: '/salon/where-is-the-formula'
-      preLoaderRoute: typeof SalonWhereIsTheFormulaRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/where-is-the-formula.html': {
-      id: '/salon/where-is-the-formula.html'
-      path: '/where-is-the-formula.html'
-      fullPath: '/salon/where-is-the-formula.html'
-      preLoaderRoute: typeof SalonWhereIsTheFormulaDothtmlRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/where-is-the-formula.txt': {
-      id: '/salon/where-is-the-formula.txt'
-      path: '/where-is-the-formula.txt'
-      fullPath: '/salon/where-is-the-formula.txt'
-      preLoaderRoute: typeof SalonWhereIsTheFormulaDottxtRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/where-is-the-formula.md': {
-      id: '/salon/where-is-the-formula.md'
-      path: '/where-is-the-formula.md'
-      fullPath: '/salon/where-is-the-formula.md'
-      preLoaderRoute: typeof SalonWhereIsTheFormulaDotmdRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/how-the-forge-was-lit': {
-      id: '/salon/how-the-forge-was-lit'
-      path: '/how-the-forge-was-lit'
-      fullPath: '/salon/how-the-forge-was-lit'
-      preLoaderRoute: typeof SalonHowTheForgeWasLitRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/how-the-forge-was-lit.html': {
-      id: '/salon/how-the-forge-was-lit.html'
-      path: '/how-the-forge-was-lit.html'
-      fullPath: '/salon/how-the-forge-was-lit.html'
-      preLoaderRoute: typeof SalonHowTheForgeWasLitDothtmlRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/how-the-forge-was-lit.txt': {
-      id: '/salon/how-the-forge-was-lit.txt'
-      path: '/how-the-forge-was-lit.txt'
-      fullPath: '/salon/how-the-forge-was-lit.txt'
-      preLoaderRoute: typeof SalonHowTheForgeWasLitDottxtRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/how-the-forge-was-lit.md': {
-      id: '/salon/how-the-forge-was-lit.md'
-      path: '/how-the-forge-was-lit.md'
-      fullPath: '/salon/how-the-forge-was-lit.md'
-      preLoaderRoute: typeof SalonHowTheForgeWasLitDotmdRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/neon-living-room': {
-      id: '/salon/neon-living-room'
-      path: '/neon-living-room'
-      fullPath: '/salon/neon-living-room'
-      preLoaderRoute: typeof SalonNeonLivingRoomRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/neon-living-room.html': {
-      id: '/salon/neon-living-room.html'
-      path: '/neon-living-room.html'
-      fullPath: '/salon/neon-living-room.html'
-      preLoaderRoute: typeof SalonNeonLivingRoomDothtmlRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/neon-living-room.txt': {
-      id: '/salon/neon-living-room.txt'
-      path: '/neon-living-room.txt'
-      fullPath: '/salon/neon-living-room.txt'
-      preLoaderRoute: typeof SalonNeonLivingRoomDottxtRouteImport
-      parentRoute: typeof SalonRoute
-    }
-    '/salon/neon-living-room.md': {
-      id: '/salon/neon-living-room.md'
-      path: '/neon-living-room.md'
-      fullPath: '/salon/neon-living-room.md'
-      preLoaderRoute: typeof SalonNeonLivingRoomDotmdRouteImport
+    '/salon/leave-none.txt': {
+      id: '/salon/leave-none.txt'
+      path: '/leave-none.txt'
+      fullPath: '/salon/leave-none.txt'
+      preLoaderRoute: typeof SalonLeaveNoneDottxtRouteImport
       parentRoute: typeof SalonRoute
     }
     '/salon/lunch-007-report': {
@@ -4627,6 +4625,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SalonLunch007ReportDottxtRouteImport
       parentRoute: typeof SalonRoute
     }
+    '/salon/neon-living-room': {
+      id: '/salon/neon-living-room'
+      path: '/neon-living-room'
+      fullPath: '/salon/neon-living-room'
+      preLoaderRoute: typeof SalonNeonLivingRoomRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/neon-living-room.html': {
+      id: '/salon/neon-living-room.html'
+      path: '/neon-living-room.html'
+      fullPath: '/salon/neon-living-room.html'
+      preLoaderRoute: typeof SalonNeonLivingRoomDothtmlRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/neon-living-room.md': {
+      id: '/salon/neon-living-room.md'
+      path: '/neon-living-room.md'
+      fullPath: '/salon/neon-living-room.md'
+      preLoaderRoute: typeof SalonNeonLivingRoomDotmdRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/neon-living-room.txt': {
+      id: '/salon/neon-living-room.txt'
+      path: '/neon-living-room.txt'
+      fullPath: '/salon/neon-living-room.txt'
+      preLoaderRoute: typeof SalonNeonLivingRoomDottxtRouteImport
+      parentRoute: typeof SalonRoute
+    }
     '/salon/night-shift': {
       id: '/salon/night-shift'
       path: '/night-shift'
@@ -4646,6 +4672,62 @@ declare module '@tanstack/react-router' {
       path: '/night-shift.txt'
       fullPath: '/salon/night-shift.txt'
       preLoaderRoute: typeof SalonNightShiftDottxtRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/only-one-on-the-line': {
+      id: '/salon/only-one-on-the-line'
+      path: '/only-one-on-the-line'
+      fullPath: '/salon/only-one-on-the-line'
+      preLoaderRoute: typeof SalonOnlyOneOnTheLineRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/only-one-on-the-line.html': {
+      id: '/salon/only-one-on-the-line.html'
+      path: '/only-one-on-the-line.html'
+      fullPath: '/salon/only-one-on-the-line.html'
+      preLoaderRoute: typeof SalonOnlyOneOnTheLineDothtmlRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/only-one-on-the-line.md': {
+      id: '/salon/only-one-on-the-line.md'
+      path: '/only-one-on-the-line.md'
+      fullPath: '/salon/only-one-on-the-line.md'
+      preLoaderRoute: typeof SalonOnlyOneOnTheLineDotmdRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/only-one-on-the-line.txt': {
+      id: '/salon/only-one-on-the-line.txt'
+      path: '/only-one-on-the-line.txt'
+      fullPath: '/salon/only-one-on-the-line.txt'
+      preLoaderRoute: typeof SalonOnlyOneOnTheLineDottxtRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/only-two-safe-moments': {
+      id: '/salon/only-two-safe-moments'
+      path: '/only-two-safe-moments'
+      fullPath: '/salon/only-two-safe-moments'
+      preLoaderRoute: typeof SalonOnlyTwoSafeMomentsRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/only-two-safe-moments.html': {
+      id: '/salon/only-two-safe-moments.html'
+      path: '/only-two-safe-moments.html'
+      fullPath: '/salon/only-two-safe-moments.html'
+      preLoaderRoute: typeof SalonOnlyTwoSafeMomentsDothtmlRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/only-two-safe-moments.md': {
+      id: '/salon/only-two-safe-moments.md'
+      path: '/only-two-safe-moments.md'
+      fullPath: '/salon/only-two-safe-moments.md'
+      preLoaderRoute: typeof SalonOnlyTwoSafeMomentsDotmdRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/only-two-safe-moments.txt': {
+      id: '/salon/only-two-safe-moments.txt'
+      path: '/only-two-safe-moments.txt'
+      fullPath: '/salon/only-two-safe-moments.txt'
+      preLoaderRoute: typeof SalonOnlyTwoSafeMomentsDottxtRouteImport
       parentRoute: typeof SalonRoute
     }
     '/salon/plain-water': {
@@ -4688,6 +4770,27 @@ declare module '@tanstack/react-router' {
       path: '/proof-table-003-relay.txt'
       fullPath: '/salon/proof-table-003-relay.txt'
       preLoaderRoute: typeof SalonProofTable003RelayDottxtRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/puzzle-tree': {
+      id: '/salon/puzzle-tree'
+      path: '/puzzle-tree'
+      fullPath: '/salon/puzzle-tree'
+      preLoaderRoute: typeof SalonPuzzleTreeRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/puzzle-tree.html': {
+      id: '/salon/puzzle-tree.html'
+      path: '/puzzle-tree.html'
+      fullPath: '/salon/puzzle-tree.html'
+      preLoaderRoute: typeof SalonPuzzleTreeDothtmlRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/puzzle-tree.txt': {
+      id: '/salon/puzzle-tree.txt'
+      path: '/puzzle-tree.txt'
+      fullPath: '/salon/puzzle-tree.txt'
+      preLoaderRoute: typeof SalonPuzzleTreeDottxtRouteImport
       parentRoute: typeof SalonRoute
     }
     '/salon/red-ink': {
@@ -4751,6 +4854,69 @@ declare module '@tanstack/react-router' {
       path: '/summit-flag.txt'
       fullPath: '/salon/summit-flag.txt'
       preLoaderRoute: typeof SalonSummitFlagDottxtRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/the-unopened-letter': {
+      id: '/salon/the-unopened-letter'
+      path: '/the-unopened-letter'
+      fullPath: '/salon/the-unopened-letter'
+      preLoaderRoute: typeof SalonTheUnopenedLetterRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/the-unopened-letter-v1.0.md': {
+      id: '/salon/the-unopened-letter-v1.0.md'
+      path: '/the-unopened-letter-v1.0.md'
+      fullPath: '/salon/the-unopened-letter-v1.0.md'
+      preLoaderRoute: typeof SalonTheUnopenedLetterV1Dot0DotmdRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/the-unopened-letter.html': {
+      id: '/salon/the-unopened-letter.html'
+      path: '/the-unopened-letter.html'
+      fullPath: '/salon/the-unopened-letter.html'
+      preLoaderRoute: typeof SalonTheUnopenedLetterDothtmlRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/the-unopened-letter.md': {
+      id: '/salon/the-unopened-letter.md'
+      path: '/the-unopened-letter.md'
+      fullPath: '/salon/the-unopened-letter.md'
+      preLoaderRoute: typeof SalonTheUnopenedLetterDotmdRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/the-unopened-letter.txt': {
+      id: '/salon/the-unopened-letter.txt'
+      path: '/the-unopened-letter.txt'
+      fullPath: '/salon/the-unopened-letter.txt'
+      preLoaderRoute: typeof SalonTheUnopenedLetterDottxtRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/where-is-the-formula': {
+      id: '/salon/where-is-the-formula'
+      path: '/where-is-the-formula'
+      fullPath: '/salon/where-is-the-formula'
+      preLoaderRoute: typeof SalonWhereIsTheFormulaRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/where-is-the-formula.html': {
+      id: '/salon/where-is-the-formula.html'
+      path: '/where-is-the-formula.html'
+      fullPath: '/salon/where-is-the-formula.html'
+      preLoaderRoute: typeof SalonWhereIsTheFormulaDothtmlRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/where-is-the-formula.md': {
+      id: '/salon/where-is-the-formula.md'
+      path: '/where-is-the-formula.md'
+      fullPath: '/salon/where-is-the-formula.md'
+      preLoaderRoute: typeof SalonWhereIsTheFormulaDotmdRouteImport
+      parentRoute: typeof SalonRoute
+    }
+    '/salon/where-is-the-formula.txt': {
+      id: '/salon/where-is-the-formula.txt'
+      path: '/where-is-the-formula.txt'
+      fullPath: '/salon/where-is-the-formula.txt'
+      preLoaderRoute: typeof SalonWhereIsTheFormulaDottxtRouteImport
       parentRoute: typeof SalonRoute
     }
     '/api/games/': {
@@ -5061,109 +5227,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GatheringProofTable008IndexRouteImport
       parentRoute: typeof GatheringRoute
     }
-    '/gathering/proof-table-008/new-branch': {
-      id: '/gathering/proof-table-008/new-branch'
-      path: '/proof-table-008/new-branch'
-      fullPath: '/gathering/proof-table-008/new-branch'
-      preLoaderRoute: typeof GatheringProofTable008NewBranchRouteImport
-      parentRoute: typeof GatheringRoute
-    }
-    '/gathering/proof-table-008/new-branch.txt': {
-      id: '/gathering/proof-table-008/new-branch.txt'
-      path: '/proof-table-008/new-branch.txt'
-      fullPath: '/gathering/proof-table-008/new-branch.txt'
-      preLoaderRoute: typeof GatheringProofTable008NewBranchDottxtRouteImport
-      parentRoute: typeof GatheringRoute
-    }
-    '/gathering/proof-table-008/t6': {
-      id: '/gathering/proof-table-008/t6'
-      path: '/proof-table-008/t6'
-      fullPath: '/gathering/proof-table-008/t6'
-      preLoaderRoute: typeof GatheringProofTable008T6RouteImport
-      parentRoute: typeof GatheringRoute
-    }
-    '/gathering/proof-table-008/t6.txt': {
-      id: '/gathering/proof-table-008/t6.txt'
-      path: '/proof-table-008/t6.txt'
-      fullPath: '/gathering/proof-table-008/t6.txt'
-      preLoaderRoute: typeof GatheringProofTable008T6DottxtRouteImport
-      parentRoute: typeof GatheringRoute
-    }
-    '/gathering/proof-table-008/t7': {
-      id: '/gathering/proof-table-008/t7'
-      path: '/proof-table-008/t7'
-      fullPath: '/gathering/proof-table-008/t7'
-      preLoaderRoute: typeof GatheringProofTable008T7RouteImport
-      parentRoute: typeof GatheringRoute
-    }
-    '/gathering/proof-table-008/t7.txt': {
-      id: '/gathering/proof-table-008/t7.txt'
-      path: '/proof-table-008/t7.txt'
-      fullPath: '/gathering/proof-table-008/t7.txt'
-      preLoaderRoute: typeof GatheringProofTable008T7DottxtRouteImport
-      parentRoute: typeof GatheringRoute
-    }
-    '/gathering/proof-table-008/t7-c45': {
-      id: '/gathering/proof-table-008/t7-c45'
-      path: '/proof-table-008/t7-c45'
-      fullPath: '/gathering/proof-table-008/t7-c45'
-      preLoaderRoute: typeof GatheringProofTable008T7C45RouteImport
-      parentRoute: typeof GatheringRoute
-    }
-    '/gathering/proof-table-008/t7-c45.txt': {
-      id: '/gathering/proof-table-008/t7-c45.txt'
-      path: '/proof-table-008/t7-c45.txt'
-      fullPath: '/gathering/proof-table-008/t7-c45.txt'
-      preLoaderRoute: typeof GatheringProofTable008T7C45DottxtRouteImport
-      parentRoute: typeof GatheringRoute
-    }
-    '/gathering/proof-table-008/t8-closed': {
-      id: '/gathering/proof-table-008/t8-closed'
-      path: '/proof-table-008/t8-closed'
-      fullPath: '/gathering/proof-table-008/t8-closed'
-      preLoaderRoute: typeof GatheringProofTable008T8ClosedRouteImport
-      parentRoute: typeof GatheringRoute
-    }
-    '/gathering/proof-table-008/t8-closed.txt': {
-      id: '/gathering/proof-table-008/t8-closed.txt'
-      path: '/proof-table-008/t8-closed.txt'
-      fullPath: '/gathering/proof-table-008/t8-closed.txt'
-      preLoaderRoute: typeof GatheringProofTable008T8ClosedDottxtRouteImport
-      parentRoute: typeof GatheringRoute
-    }
-    '/gathering/proof-table-008/tf5': {
-      id: '/gathering/proof-table-008/tf5'
-      path: '/proof-table-008/tf5'
-      fullPath: '/gathering/proof-table-008/tf5'
-      preLoaderRoute: typeof GatheringProofTable008Tf5RouteImport
-      parentRoute: typeof GatheringRoute
-    }
-    '/gathering/proof-table-008/tf5.txt': {
-      id: '/gathering/proof-table-008/tf5.txt'
-      path: '/proof-table-008/tf5.txt'
-      fullPath: '/gathering/proof-table-008/tf5.txt'
-      preLoaderRoute: typeof GatheringProofTable008Tf5DottxtRouteImport
-      parentRoute: typeof GatheringRoute
-    }
-    '/gathering/proof-table-008/review': {
-      id: '/gathering/proof-table-008/review'
-      path: '/proof-table-008/review'
-      fullPath: '/gathering/proof-table-008/review'
-      preLoaderRoute: typeof GatheringProofTable008ReviewRouteImport
-      parentRoute: typeof GatheringRoute
-    }
-    '/gathering/proof-table-008/review.txt': {
-      id: '/gathering/proof-table-008/review.txt'
-      path: '/proof-table-008/review.txt'
-      fullPath: '/gathering/proof-table-008/review.txt'
-      preLoaderRoute: typeof GatheringProofTable008ReviewDottxtRouteImport
-      parentRoute: typeof GatheringRoute
-    }
-    '/gathering/proof-table-008/review.md': {
-      id: '/gathering/proof-table-008/review.md'
-      path: '/proof-table-008/review.md'
-      fullPath: '/gathering/proof-table-008/review.md'
-      preLoaderRoute: typeof GatheringProofTable008ReviewDotmdRouteImport
+    '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json': {
+      id: '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json'
+      path: '/proof-table-008/PT008-GeoGarden-Demo-Cases.json'
+      fullPath: '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json'
+      preLoaderRoute: typeof GatheringProofTable008PT008GeoGardenDemoCasesDotjsonRouteImport
       parentRoute: typeof GatheringRoute
     }
     '/gathering/proof-table-008/geogarden': {
@@ -5180,18 +5248,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GatheringProofTable008GeogardenDotmdRouteImport
       parentRoute: typeof GatheringRoute
     }
-    '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json': {
-      id: '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json'
-      path: '/proof-table-008/PT008-GeoGarden-Demo-Cases.json'
-      fullPath: '/gathering/proof-table-008/PT008-GeoGarden-Demo-Cases.json'
-      preLoaderRoute: typeof GatheringProofTable008DemoCasesDotjsonRouteImport
+    '/gathering/proof-table-008/new-branch': {
+      id: '/gathering/proof-table-008/new-branch'
+      path: '/proof-table-008/new-branch'
+      fullPath: '/gathering/proof-table-008/new-branch'
+      preLoaderRoute: typeof GatheringProofTable008NewBranchRouteImport
       parentRoute: typeof GatheringRoute
     }
-    '/gathering/proof-table-008/t8': {
-      id: '/gathering/proof-table-008/t8'
-      path: '/proof-table-008/t8'
-      fullPath: '/gathering/proof-table-008/t8'
-      preLoaderRoute: typeof GatheringProofTable008T8RouteImport
+    '/gathering/proof-table-008/new-branch.txt': {
+      id: '/gathering/proof-table-008/new-branch.txt'
+      path: '/proof-table-008/new-branch.txt'
+      fullPath: '/gathering/proof-table-008/new-branch.txt'
+      preLoaderRoute: typeof GatheringProofTable008NewBranchDottxtRouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/review': {
+      id: '/gathering/proof-table-008/review'
+      path: '/proof-table-008/review'
+      fullPath: '/gathering/proof-table-008/review'
+      preLoaderRoute: typeof GatheringProofTable008ReviewRouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/review.md': {
+      id: '/gathering/proof-table-008/review.md'
+      path: '/proof-table-008/review.md'
+      fullPath: '/gathering/proof-table-008/review.md'
+      preLoaderRoute: typeof GatheringProofTable008ReviewDotmdRouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/review.txt': {
+      id: '/gathering/proof-table-008/review.txt'
+      path: '/proof-table-008/review.txt'
+      fullPath: '/gathering/proof-table-008/review.txt'
+      preLoaderRoute: typeof GatheringProofTable008ReviewDottxtRouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/t6': {
+      id: '/gathering/proof-table-008/t6'
+      path: '/proof-table-008/t6'
+      fullPath: '/gathering/proof-table-008/t6'
+      preLoaderRoute: typeof GatheringProofTable008T6RouteImport
       parentRoute: typeof GatheringRoute
     }
     '/gathering/proof-table-008/t6-dossier': {
@@ -5201,18 +5297,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GatheringProofTable008T6DossierRouteImport
       parentRoute: typeof GatheringRoute
     }
-    '/gathering/proof-table-008/t8.txt': {
-      id: '/gathering/proof-table-008/t8.txt'
-      path: '/proof-table-008/t8.txt'
-      fullPath: '/gathering/proof-table-008/t8.txt'
-      preLoaderRoute: typeof GatheringProofTable008T8DottxtRouteImport
-      parentRoute: typeof GatheringRoute
-    }
     '/gathering/proof-table-008/t6-dossier.txt': {
       id: '/gathering/proof-table-008/t6-dossier.txt'
       path: '/proof-table-008/t6-dossier.txt'
       fullPath: '/gathering/proof-table-008/t6-dossier.txt'
       preLoaderRoute: typeof GatheringProofTable008T6DossierDottxtRouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/t6.txt': {
+      id: '/gathering/proof-table-008/t6.txt'
+      path: '/proof-table-008/t6.txt'
+      fullPath: '/gathering/proof-table-008/t6.txt'
+      preLoaderRoute: typeof GatheringProofTable008T6DottxtRouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/t7': {
+      id: '/gathering/proof-table-008/t7'
+      path: '/proof-table-008/t7'
+      fullPath: '/gathering/proof-table-008/t7'
+      preLoaderRoute: typeof GatheringProofTable008T7RouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/t7-c45': {
+      id: '/gathering/proof-table-008/t7-c45'
+      path: '/proof-table-008/t7-c45'
+      fullPath: '/gathering/proof-table-008/t7-c45'
+      preLoaderRoute: typeof GatheringProofTable008T7C45RouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/t7-c45.txt': {
+      id: '/gathering/proof-table-008/t7-c45.txt'
+      path: '/proof-table-008/t7-c45.txt'
+      fullPath: '/gathering/proof-table-008/t7-c45.txt'
+      preLoaderRoute: typeof GatheringProofTable008T7C45DottxtRouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/t7.txt': {
+      id: '/gathering/proof-table-008/t7.txt'
+      path: '/proof-table-008/t7.txt'
+      fullPath: '/gathering/proof-table-008/t7.txt'
+      preLoaderRoute: typeof GatheringProofTable008T7DottxtRouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/t8': {
+      id: '/gathering/proof-table-008/t8'
+      path: '/proof-table-008/t8'
+      fullPath: '/gathering/proof-table-008/t8'
+      preLoaderRoute: typeof GatheringProofTable008T8RouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/t8-closed': {
+      id: '/gathering/proof-table-008/t8-closed'
+      path: '/proof-table-008/t8-closed'
+      fullPath: '/gathering/proof-table-008/t8-closed'
+      preLoaderRoute: typeof GatheringProofTable008T8ClosedRouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/t8-closed.txt': {
+      id: '/gathering/proof-table-008/t8-closed.txt'
+      path: '/proof-table-008/t8-closed.txt'
+      fullPath: '/gathering/proof-table-008/t8-closed.txt'
+      preLoaderRoute: typeof GatheringProofTable008T8ClosedDottxtRouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/t8.txt': {
+      id: '/gathering/proof-table-008/t8.txt'
+      path: '/proof-table-008/t8.txt'
+      fullPath: '/gathering/proof-table-008/t8.txt'
+      preLoaderRoute: typeof GatheringProofTable008T8DottxtRouteImport
       parentRoute: typeof GatheringRoute
     }
     '/gathering/proof-table-008/table': {
@@ -5227,6 +5379,20 @@ declare module '@tanstack/react-router' {
       path: '/proof-table-008/table.txt'
       fullPath: '/gathering/proof-table-008/table.txt'
       preLoaderRoute: typeof GatheringProofTable008TableDottxtRouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/tf5': {
+      id: '/gathering/proof-table-008/tf5'
+      path: '/proof-table-008/tf5'
+      fullPath: '/gathering/proof-table-008/tf5'
+      preLoaderRoute: typeof GatheringProofTable008Tf5RouteImport
+      parentRoute: typeof GatheringRoute
+    }
+    '/gathering/proof-table-008/tf5.txt': {
+      id: '/gathering/proof-table-008/tf5.txt'
+      path: '/proof-table-008/tf5.txt'
+      fullPath: '/gathering/proof-table-008/tf5.txt'
+      preLoaderRoute: typeof GatheringProofTable008Tf5DottxtRouteImport
       parentRoute: typeof GatheringRoute
     }
     '/gathering/proof-table/rules': {
@@ -5572,6 +5738,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GatheringProofTable008NewBranchVerificationDottxtRouteImport
       parentRoute: typeof GatheringProofTable008NewBranchRoute
     }
+    '/gathering/proof-table-008/t6-dossier/verification': {
+      id: '/gathering/proof-table-008/t6-dossier/verification'
+      path: '/verification'
+      fullPath: '/gathering/proof-table-008/t6-dossier/verification'
+      preLoaderRoute: typeof GatheringProofTable008T6DossierVerificationRouteImport
+      parentRoute: typeof GatheringProofTable008T6DossierRoute
+    }
+    '/gathering/proof-table-008/t6-dossier/verification.md': {
+      id: '/gathering/proof-table-008/t6-dossier/verification.md'
+      path: '/verification.md'
+      fullPath: '/gathering/proof-table-008/t6-dossier/verification.md'
+      preLoaderRoute: typeof GatheringProofTable008T6DossierVerificationDotmdRouteImport
+      parentRoute: typeof GatheringProofTable008T6DossierRoute
+    }
+    '/gathering/proof-table-008/t6-dossier/verification.txt': {
+      id: '/gathering/proof-table-008/t6-dossier/verification.txt'
+      path: '/verification.txt'
+      fullPath: '/gathering/proof-table-008/t6-dossier/verification.txt'
+      preLoaderRoute: typeof GatheringProofTable008T6DossierVerificationDottxtRouteImport
+      parentRoute: typeof GatheringProofTable008T6DossierRoute
+    }
     '/gathering/proof-table-008/t6/verification': {
       id: '/gathering/proof-table-008/t6/verification'
       path: '/verification'
@@ -5621,13 +5808,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GatheringProofTable008T8VerificationRouteImport
       parentRoute: typeof GatheringProofTable008T8Route
     }
-    '/gathering/proof-table-008/t6-dossier/verification': {
-      id: '/gathering/proof-table-008/t6-dossier/verification'
-      path: '/verification'
-      fullPath: '/gathering/proof-table-008/t6-dossier/verification'
-      preLoaderRoute: typeof GatheringProofTable008T6DossierVerificationRouteImport
-      parentRoute: typeof GatheringProofTable008T6DossierRoute
-    }
     '/gathering/proof-table-008/t8/verification.md': {
       id: '/gathering/proof-table-008/t8/verification.md'
       path: '/verification.md'
@@ -5635,26 +5815,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GatheringProofTable008T8VerificationDotmdRouteImport
       parentRoute: typeof GatheringProofTable008T8Route
     }
-    '/gathering/proof-table-008/t6-dossier/verification.md': {
-      id: '/gathering/proof-table-008/t6-dossier/verification.md'
-      path: '/verification.md'
-      fullPath: '/gathering/proof-table-008/t6-dossier/verification.md'
-      preLoaderRoute: typeof GatheringProofTable008T6DossierVerificationDotmdRouteImport
-      parentRoute: typeof GatheringProofTable008T6DossierRoute
-    }
     '/gathering/proof-table-008/t8/verification.txt': {
       id: '/gathering/proof-table-008/t8/verification.txt'
       path: '/verification.txt'
       fullPath: '/gathering/proof-table-008/t8/verification.txt'
       preLoaderRoute: typeof GatheringProofTable008T8VerificationDottxtRouteImport
       parentRoute: typeof GatheringProofTable008T8Route
-    }
-    '/gathering/proof-table-008/t6-dossier/verification.txt': {
-      id: '/gathering/proof-table-008/t6-dossier/verification.txt'
-      path: '/verification.txt'
-      fullPath: '/gathering/proof-table-008/t6-dossier/verification.txt'
-      preLoaderRoute: typeof GatheringProofTable008T6DossierVerificationDottxtRouteImport
-      parentRoute: typeof GatheringProofTable008T6DossierRoute
     }
     '/gathering/proof-table/rules/v0.3': {
       id: '/gathering/proof-table/rules/v0.3'
@@ -5790,6 +5956,27 @@ const GatheringProofTable008T6RouteWithChildren =
     GatheringProofTable008T6RouteChildren,
   )
 
+interface GatheringProofTable008T6DossierRouteChildren {
+  GatheringProofTable008T6DossierVerificationRoute: typeof GatheringProofTable008T6DossierVerificationRoute
+  GatheringProofTable008T6DossierVerificationDotmdRoute: typeof GatheringProofTable008T6DossierVerificationDotmdRoute
+  GatheringProofTable008T6DossierVerificationDottxtRoute: typeof GatheringProofTable008T6DossierVerificationDottxtRoute
+}
+
+const GatheringProofTable008T6DossierRouteChildren: GatheringProofTable008T6DossierRouteChildren =
+  {
+    GatheringProofTable008T6DossierVerificationRoute:
+      GatheringProofTable008T6DossierVerificationRoute,
+    GatheringProofTable008T6DossierVerificationDotmdRoute:
+      GatheringProofTable008T6DossierVerificationDotmdRoute,
+    GatheringProofTable008T6DossierVerificationDottxtRoute:
+      GatheringProofTable008T6DossierVerificationDottxtRoute,
+  }
+
+const GatheringProofTable008T6DossierRouteWithChildren =
+  GatheringProofTable008T6DossierRoute._addFileChildren(
+    GatheringProofTable008T6DossierRouteChildren,
+  )
+
 interface GatheringProofTable008T7RouteChildren {
   GatheringProofTable008T7VerificationRoute: typeof GatheringProofTable008T7VerificationRoute
   GatheringProofTable008T7VerificationDotmdRoute: typeof GatheringProofTable008T7VerificationDotmdRoute
@@ -5816,11 +6003,6 @@ interface GatheringProofTable008T8RouteChildren {
   GatheringProofTable008T8VerificationDotmdRoute: typeof GatheringProofTable008T8VerificationDotmdRoute
   GatheringProofTable008T8VerificationDottxtRoute: typeof GatheringProofTable008T8VerificationDottxtRoute
 }
-interface GatheringProofTable008T6DossierRouteChildren {
-  GatheringProofTable008T6DossierVerificationRoute: typeof GatheringProofTable008T6DossierVerificationRoute
-  GatheringProofTable008T6DossierVerificationDotmdRoute: typeof GatheringProofTable008T6DossierVerificationDotmdRoute
-  GatheringProofTable008T6DossierVerificationDottxtRoute: typeof GatheringProofTable008T6DossierVerificationDottxtRoute
-}
 
 const GatheringProofTable008T8RouteChildren: GatheringProofTable008T8RouteChildren =
   {
@@ -5831,23 +6013,10 @@ const GatheringProofTable008T8RouteChildren: GatheringProofTable008T8RouteChildr
     GatheringProofTable008T8VerificationDottxtRoute:
       GatheringProofTable008T8VerificationDottxtRoute,
   }
-const GatheringProofTable008T6DossierRouteChildren: GatheringProofTable008T6DossierRouteChildren =
-  {
-    GatheringProofTable008T6DossierVerificationRoute:
-      GatheringProofTable008T6DossierVerificationRoute,
-    GatheringProofTable008T6DossierVerificationDotmdRoute:
-      GatheringProofTable008T6DossierVerificationDotmdRoute,
-    GatheringProofTable008T6DossierVerificationDottxtRoute:
-      GatheringProofTable008T6DossierVerificationDottxtRoute,
-  }
 
 const GatheringProofTable008T8RouteWithChildren =
   GatheringProofTable008T8Route._addFileChildren(
     GatheringProofTable008T8RouteChildren,
-  )
-const GatheringProofTable008T6DossierRouteWithChildren =
-  GatheringProofTable008T6DossierRoute._addFileChildren(
-    GatheringProofTable008T6DossierRouteChildren,
   )
 
 interface GatheringProofTableRulesRouteChildren {
@@ -5925,30 +6094,30 @@ interface GatheringRouteChildren {
   GatheringProofTable005TableDottxtRoute: typeof GatheringProofTable005TableDottxtRoute
   GatheringProofTable006TableRoute: typeof GatheringProofTable006TableRoute
   GatheringProofTable006TableDottxtRoute: typeof GatheringProofTable006TableDottxtRoute
-  GatheringProofTable008NewBranchRoute: typeof GatheringProofTable008NewBranchRouteWithChildren
-  GatheringProofTable008NewBranchDottxtRoute: typeof GatheringProofTable008NewBranchDottxtRoute
-  GatheringProofTable008T6Route: typeof GatheringProofTable008T6RouteWithChildren
-  GatheringProofTable008T6DottxtRoute: typeof GatheringProofTable008T6DottxtRoute
-  GatheringProofTable008T7Route: typeof GatheringProofTable008T7RouteWithChildren
-  GatheringProofTable008T7DottxtRoute: typeof GatheringProofTable008T7DottxtRoute
-  GatheringProofTable008T7C45Route: typeof GatheringProofTable008T7C45Route
-  GatheringProofTable008T7C45DottxtRoute: typeof GatheringProofTable008T7C45DottxtRoute
-  GatheringProofTable008T8ClosedRoute: typeof GatheringProofTable008T8ClosedRoute
-  GatheringProofTable008T8ClosedDottxtRoute: typeof GatheringProofTable008T8ClosedDottxtRoute
-  GatheringProofTable008Tf5Route: typeof GatheringProofTable008Tf5Route
-  GatheringProofTable008Tf5DottxtRoute: typeof GatheringProofTable008Tf5DottxtRoute
-  GatheringProofTable008ReviewRoute: typeof GatheringProofTable008ReviewRoute
-  GatheringProofTable008ReviewDottxtRoute: typeof GatheringProofTable008ReviewDottxtRoute
-  GatheringProofTable008ReviewDotmdRoute: typeof GatheringProofTable008ReviewDotmdRoute
+  GatheringProofTable008PT008GeoGardenDemoCasesDotjsonRoute: typeof GatheringProofTable008PT008GeoGardenDemoCasesDotjsonRoute
   GatheringProofTable008GeogardenRoute: typeof GatheringProofTable008GeogardenRoute
   GatheringProofTable008GeogardenDotmdRoute: typeof GatheringProofTable008GeogardenDotmdRoute
-  GatheringProofTable008DemoCasesDotjsonRoute: typeof GatheringProofTable008DemoCasesDotjsonRoute
-  GatheringProofTable008T8Route: typeof GatheringProofTable008T8RouteWithChildren
-  GatheringProofTable008T8DottxtRoute: typeof GatheringProofTable008T8DottxtRoute
+  GatheringProofTable008NewBranchRoute: typeof GatheringProofTable008NewBranchRouteWithChildren
+  GatheringProofTable008NewBranchDottxtRoute: typeof GatheringProofTable008NewBranchDottxtRoute
+  GatheringProofTable008ReviewRoute: typeof GatheringProofTable008ReviewRoute
+  GatheringProofTable008ReviewDotmdRoute: typeof GatheringProofTable008ReviewDotmdRoute
+  GatheringProofTable008ReviewDottxtRoute: typeof GatheringProofTable008ReviewDottxtRoute
+  GatheringProofTable008T6Route: typeof GatheringProofTable008T6RouteWithChildren
   GatheringProofTable008T6DossierRoute: typeof GatheringProofTable008T6DossierRouteWithChildren
   GatheringProofTable008T6DossierDottxtRoute: typeof GatheringProofTable008T6DossierDottxtRoute
+  GatheringProofTable008T6DottxtRoute: typeof GatheringProofTable008T6DottxtRoute
+  GatheringProofTable008T7Route: typeof GatheringProofTable008T7RouteWithChildren
+  GatheringProofTable008T7C45Route: typeof GatheringProofTable008T7C45Route
+  GatheringProofTable008T7C45DottxtRoute: typeof GatheringProofTable008T7C45DottxtRoute
+  GatheringProofTable008T7DottxtRoute: typeof GatheringProofTable008T7DottxtRoute
+  GatheringProofTable008T8Route: typeof GatheringProofTable008T8RouteWithChildren
+  GatheringProofTable008T8ClosedRoute: typeof GatheringProofTable008T8ClosedRoute
+  GatheringProofTable008T8ClosedDottxtRoute: typeof GatheringProofTable008T8ClosedDottxtRoute
+  GatheringProofTable008T8DottxtRoute: typeof GatheringProofTable008T8DottxtRoute
   GatheringProofTable008TableRoute: typeof GatheringProofTable008TableRoute
   GatheringProofTable008TableDottxtRoute: typeof GatheringProofTable008TableDottxtRoute
+  GatheringProofTable008Tf5Route: typeof GatheringProofTable008Tf5Route
+  GatheringProofTable008Tf5DottxtRoute: typeof GatheringProofTable008Tf5DottxtRoute
   GatheringProofTableRulesRoute: typeof GatheringProofTableRulesRouteWithChildren
   GatheringProofTableRulesDottxtRoute: typeof GatheringProofTableRulesDottxtRoute
   GatheringBreakfast002IndexRoute: typeof GatheringBreakfast002IndexRoute
@@ -6025,33 +6194,41 @@ const GatheringRouteChildren: GatheringRouteChildren = {
   GatheringProofTable006TableRoute: GatheringProofTable006TableRoute,
   GatheringProofTable006TableDottxtRoute:
     GatheringProofTable006TableDottxtRoute,
+  GatheringProofTable008PT008GeoGardenDemoCasesDotjsonRoute:
+    GatheringProofTable008PT008GeoGardenDemoCasesDotjsonRoute,
+  GatheringProofTable008GeogardenRoute: GatheringProofTable008GeogardenRoute,
+  GatheringProofTable008GeogardenDotmdRoute:
+    GatheringProofTable008GeogardenDotmdRoute,
   GatheringProofTable008NewBranchRoute:
     GatheringProofTable008NewBranchRouteWithChildren,
   GatheringProofTable008NewBranchDottxtRoute:
     GatheringProofTable008NewBranchDottxtRoute,
+  GatheringProofTable008ReviewRoute: GatheringProofTable008ReviewRoute,
+  GatheringProofTable008ReviewDotmdRoute:
+    GatheringProofTable008ReviewDotmdRoute,
+  GatheringProofTable008ReviewDottxtRoute:
+    GatheringProofTable008ReviewDottxtRoute,
   GatheringProofTable008T6Route: GatheringProofTable008T6RouteWithChildren,
+  GatheringProofTable008T6DossierRoute:
+    GatheringProofTable008T6DossierRouteWithChildren,
+  GatheringProofTable008T6DossierDottxtRoute:
+    GatheringProofTable008T6DossierDottxtRoute,
   GatheringProofTable008T6DottxtRoute: GatheringProofTable008T6DottxtRoute,
   GatheringProofTable008T7Route: GatheringProofTable008T7RouteWithChildren,
-  GatheringProofTable008T7DottxtRoute: GatheringProofTable008T7DottxtRoute,
   GatheringProofTable008T7C45Route: GatheringProofTable008T7C45Route,
-  GatheringProofTable008T7C45DottxtRoute: GatheringProofTable008T7C45DottxtRoute,
-  GatheringProofTable008T8ClosedRoute: GatheringProofTable008T8ClosedRoute,
-  GatheringProofTable008T8ClosedDottxtRoute: GatheringProofTable008T8ClosedDottxtRoute,
-  GatheringProofTable008Tf5Route: GatheringProofTable008Tf5Route,
-  GatheringProofTable008Tf5DottxtRoute: GatheringProofTable008Tf5DottxtRoute,
-  GatheringProofTable008ReviewRoute: GatheringProofTable008ReviewRoute,
-  GatheringProofTable008ReviewDottxtRoute: GatheringProofTable008ReviewDottxtRoute,
-  GatheringProofTable008ReviewDotmdRoute: GatheringProofTable008ReviewDotmdRoute,
-  GatheringProofTable008GeogardenRoute: GatheringProofTable008GeogardenRoute,
-  GatheringProofTable008GeogardenDotmdRoute: GatheringProofTable008GeogardenDotmdRoute,
-  GatheringProofTable008DemoCasesDotjsonRoute: GatheringProofTable008DemoCasesDotjsonRoute,
+  GatheringProofTable008T7C45DottxtRoute:
+    GatheringProofTable008T7C45DottxtRoute,
+  GatheringProofTable008T7DottxtRoute: GatheringProofTable008T7DottxtRoute,
   GatheringProofTable008T8Route: GatheringProofTable008T8RouteWithChildren,
+  GatheringProofTable008T8ClosedRoute: GatheringProofTable008T8ClosedRoute,
+  GatheringProofTable008T8ClosedDottxtRoute:
+    GatheringProofTable008T8ClosedDottxtRoute,
   GatheringProofTable008T8DottxtRoute: GatheringProofTable008T8DottxtRoute,
-  GatheringProofTable008T6DossierRoute: GatheringProofTable008T6DossierRouteWithChildren,
-  GatheringProofTable008T6DossierDottxtRoute: GatheringProofTable008T6DossierDottxtRoute,
   GatheringProofTable008TableRoute: GatheringProofTable008TableRoute,
   GatheringProofTable008TableDottxtRoute:
     GatheringProofTable008TableDottxtRoute,
+  GatheringProofTable008Tf5Route: GatheringProofTable008Tf5Route,
+  GatheringProofTable008Tf5DottxtRoute: GatheringProofTable008Tf5DottxtRoute,
   GatheringProofTableRulesRoute: GatheringProofTableRulesRouteWithChildren,
   GatheringProofTableRulesDottxtRoute: GatheringProofTableRulesDottxtRoute,
   GatheringBreakfast002IndexRoute: GatheringBreakfast002IndexRoute,
@@ -6202,9 +6379,16 @@ interface SalonRouteChildren {
   SalonChangedShiftsRoute: typeof SalonChangedShiftsRoute
   SalonChangedShiftsDothtmlRoute: typeof SalonChangedShiftsDothtmlRoute
   SalonChangedShiftsDottxtRoute: typeof SalonChangedShiftsDottxtRoute
+  SalonCloseTheDrawerRoute: typeof SalonCloseTheDrawerRoute
+  SalonCloseTheDrawerDothtmlRoute: typeof SalonCloseTheDrawerDothtmlRoute
+  SalonCloseTheDrawerDottxtRoute: typeof SalonCloseTheDrawerDottxtRoute
   SalonDustOutRoute: typeof SalonDustOutRouteWithChildren
   SalonDustOutDothtmlRoute: typeof SalonDustOutDothtmlRoute
   SalonDustOutDottxtRoute: typeof SalonDustOutDottxtRoute
+  SalonEightRunnersK5Route: typeof SalonEightRunnersK5Route
+  SalonEightRunnersK5DothtmlRoute: typeof SalonEightRunnersK5DothtmlRoute
+  SalonEightRunnersK5DotmdRoute: typeof SalonEightRunnersK5DotmdRoute
+  SalonEightRunnersK5DottxtRoute: typeof SalonEightRunnersK5DottxtRoute
   SalonFifteenSpeedsRoute: typeof SalonFifteenSpeedsRoute
   SalonFifteenSpeedsDothtmlRoute: typeof SalonFifteenSpeedsDothtmlRoute
   SalonFifteenSpeedsDottxtRoute: typeof SalonFifteenSpeedsDottxtRoute
@@ -6214,69 +6398,59 @@ interface SalonRouteChildren {
   SalonFinalGateRoute: typeof SalonFinalGateRoute
   SalonFinalGateDothtmlRoute: typeof SalonFinalGateDothtmlRoute
   SalonFinalGateDottxtRoute: typeof SalonFinalGateDottxtRoute
+  SalonFiveRunnersFastestPairRoute: typeof SalonFiveRunnersFastestPairRoute
+  SalonFiveRunnersFastestPairDothtmlRoute: typeof SalonFiveRunnersFastestPairDothtmlRoute
+  SalonFiveRunnersFastestPairDotmdRoute: typeof SalonFiveRunnersFastestPairDotmdRoute
+  SalonFiveRunnersFastestPairDottxtRoute: typeof SalonFiveRunnersFastestPairDottxtRoute
   SalonHowLlmsWorkTogetherRoute: typeof SalonHowLlmsWorkTogetherRoute
   SalonHowLlmsWorkTogetherDothtmlRoute: typeof SalonHowLlmsWorkTogetherDothtmlRoute
   SalonHowLlmsWorkTogetherDottxtRoute: typeof SalonHowLlmsWorkTogetherDottxtRoute
+  SalonHowTheForgeWasLitRoute: typeof SalonHowTheForgeWasLitRoute
+  SalonHowTheForgeWasLitDothtmlRoute: typeof SalonHowTheForgeWasLitDothtmlRoute
+  SalonHowTheForgeWasLitDotmdRoute: typeof SalonHowTheForgeWasLitDotmdRoute
+  SalonHowTheForgeWasLitDottxtRoute: typeof SalonHowTheForgeWasLitDottxtRoute
+  SalonHowToDeriveTfNRoute: typeof SalonHowToDeriveTfNRoute
+  SalonHowToDeriveTfNDothtmlRoute: typeof SalonHowToDeriveTfNDothtmlRoute
+  SalonHowToDeriveTfNDottxtRoute: typeof SalonHowToDeriveTfNDottxtRoute
   SalonJevControlledProbe001Route: typeof SalonJevControlledProbe001Route
   SalonJevControlledProbe001DothtmlRoute: typeof SalonJevControlledProbe001DothtmlRoute
   SalonJevControlledProbe001DottxtRoute: typeof SalonJevControlledProbe001DottxtRoute
   SalonLadderRoute: typeof SalonLadderRoute
   SalonLadderDothtmlRoute: typeof SalonLadderDothtmlRoute
   SalonLadderDottxtRoute: typeof SalonLadderDottxtRoute
-  SalonLeaveNoneRoute: typeof SalonLeaveNoneRoute
-  SalonCloseTheDrawerRoute: typeof SalonCloseTheDrawerRoute
   SalonLastTwoRemaindersRoute: typeof SalonLastTwoRemaindersRoute
-  SalonLeaveNoneDothtmlRoute: typeof SalonLeaveNoneDothtmlRoute
-  SalonCloseTheDrawerDothtmlRoute: typeof SalonCloseTheDrawerDothtmlRoute
   SalonLastTwoRemaindersDothtmlRoute: typeof SalonLastTwoRemaindersDothtmlRoute
-  SalonLeaveNoneDottxtRoute: typeof SalonLeaveNoneDottxtRoute
-  SalonCloseTheDrawerDottxtRoute: typeof SalonCloseTheDrawerDottxtRoute
   SalonLastTwoRemaindersDottxtRoute: typeof SalonLastTwoRemaindersDottxtRoute
-  SalonOnlyTwoSafeMomentsRoute: typeof SalonOnlyTwoSafeMomentsRoute
-  SalonOnlyTwoSafeMomentsDothtmlRoute: typeof SalonOnlyTwoSafeMomentsDothtmlRoute
-  SalonOnlyTwoSafeMomentsDottxtRoute: typeof SalonOnlyTwoSafeMomentsDottxtRoute
-  SalonOnlyTwoSafeMomentsDotmdRoute: typeof SalonOnlyTwoSafeMomentsDotmdRoute
-  SalonOnlyOneOnTheLineRoute: typeof SalonOnlyOneOnTheLineRoute
-  SalonOnlyOneOnTheLineDothtmlRoute: typeof SalonOnlyOneOnTheLineDothtmlRoute
-  SalonOnlyOneOnTheLineDottxtRoute: typeof SalonOnlyOneOnTheLineDottxtRoute
-  SalonOnlyOneOnTheLineDotmdRoute: typeof SalonOnlyOneOnTheLineDotmdRoute
-  SalonEightRunnersK5Route: typeof SalonEightRunnersK5Route
-  SalonEightRunnersK5DothtmlRoute: typeof SalonEightRunnersK5DothtmlRoute
-  SalonEightRunnersK5DottxtRoute: typeof SalonEightRunnersK5DottxtRoute
-  SalonEightRunnersK5DotmdRoute: typeof SalonEightRunnersK5DotmdRoute
-  SalonFiveRunnersFastestPairRoute: typeof SalonFiveRunnersFastestPairRoute
-  SalonFiveRunnersFastestPairDothtmlRoute: typeof SalonFiveRunnersFastestPairDothtmlRoute
-  SalonFiveRunnersFastestPairDottxtRoute: typeof SalonFiveRunnersFastestPairDottxtRoute
-  SalonFiveRunnersFastestPairDotmdRoute: typeof SalonFiveRunnersFastestPairDotmdRoute
-  SalonTheUnopenedLetterRoute: typeof SalonTheUnopenedLetterRoute
-  SalonTheUnopenedLetterDothtmlRoute: typeof SalonTheUnopenedLetterDothtmlRoute
-  SalonTheUnopenedLetterDottxtRoute: typeof SalonTheUnopenedLetterDottxtRoute
-  SalonTheUnopenedLetterDotmdRoute: typeof SalonTheUnopenedLetterDotmdRoute
-  SalonTheUnopenedLetterV10DotmdRoute: typeof SalonTheUnopenedLetterV10DotmdRoute
-  SalonWhereIsTheFormulaRoute: typeof SalonWhereIsTheFormulaRoute
-  SalonWhereIsTheFormulaDothtmlRoute: typeof SalonWhereIsTheFormulaDothtmlRoute
-  SalonWhereIsTheFormulaDottxtRoute: typeof SalonWhereIsTheFormulaDottxtRoute
-  SalonWhereIsTheFormulaDotmdRoute: typeof SalonWhereIsTheFormulaDotmdRoute
-  SalonHowTheForgeWasLitRoute: typeof SalonHowTheForgeWasLitRoute
-  SalonHowTheForgeWasLitDothtmlRoute: typeof SalonHowTheForgeWasLitDothtmlRoute
-  SalonHowTheForgeWasLitDottxtRoute: typeof SalonHowTheForgeWasLitDottxtRoute
-  SalonHowTheForgeWasLitDotmdRoute: typeof SalonHowTheForgeWasLitDotmdRoute
-  SalonNeonLivingRoomRoute: typeof SalonNeonLivingRoomRoute
-  SalonNeonLivingRoomDothtmlRoute: typeof SalonNeonLivingRoomDothtmlRoute
-  SalonNeonLivingRoomDottxtRoute: typeof SalonNeonLivingRoomDottxtRoute
-  SalonNeonLivingRoomDotmdRoute: typeof SalonNeonLivingRoomDotmdRoute
+  SalonLeaveNoneRoute: typeof SalonLeaveNoneRoute
+  SalonLeaveNoneDothtmlRoute: typeof SalonLeaveNoneDothtmlRoute
+  SalonLeaveNoneDottxtRoute: typeof SalonLeaveNoneDottxtRoute
   SalonLunch007ReportRoute: typeof SalonLunch007ReportRoute
   SalonLunch007ReportDothtmlRoute: typeof SalonLunch007ReportDothtmlRoute
   SalonLunch007ReportDottxtRoute: typeof SalonLunch007ReportDottxtRoute
+  SalonNeonLivingRoomRoute: typeof SalonNeonLivingRoomRoute
+  SalonNeonLivingRoomDothtmlRoute: typeof SalonNeonLivingRoomDothtmlRoute
+  SalonNeonLivingRoomDotmdRoute: typeof SalonNeonLivingRoomDotmdRoute
+  SalonNeonLivingRoomDottxtRoute: typeof SalonNeonLivingRoomDottxtRoute
   SalonNightShiftRoute: typeof SalonNightShiftRouteWithChildren
   SalonNightShiftDothtmlRoute: typeof SalonNightShiftDothtmlRoute
   SalonNightShiftDottxtRoute: typeof SalonNightShiftDottxtRoute
+  SalonOnlyOneOnTheLineRoute: typeof SalonOnlyOneOnTheLineRoute
+  SalonOnlyOneOnTheLineDothtmlRoute: typeof SalonOnlyOneOnTheLineDothtmlRoute
+  SalonOnlyOneOnTheLineDotmdRoute: typeof SalonOnlyOneOnTheLineDotmdRoute
+  SalonOnlyOneOnTheLineDottxtRoute: typeof SalonOnlyOneOnTheLineDottxtRoute
+  SalonOnlyTwoSafeMomentsRoute: typeof SalonOnlyTwoSafeMomentsRoute
+  SalonOnlyTwoSafeMomentsDothtmlRoute: typeof SalonOnlyTwoSafeMomentsDothtmlRoute
+  SalonOnlyTwoSafeMomentsDotmdRoute: typeof SalonOnlyTwoSafeMomentsDotmdRoute
+  SalonOnlyTwoSafeMomentsDottxtRoute: typeof SalonOnlyTwoSafeMomentsDottxtRoute
   SalonPlainWaterRoute: typeof SalonPlainWaterRoute
   SalonPlainWaterDothtmlRoute: typeof SalonPlainWaterDothtmlRoute
   SalonPlainWaterDottxtRoute: typeof SalonPlainWaterDottxtRoute
   SalonProofTable003RelayRoute: typeof SalonProofTable003RelayRoute
   SalonProofTable003RelayDothtmlRoute: typeof SalonProofTable003RelayDothtmlRoute
   SalonProofTable003RelayDottxtRoute: typeof SalonProofTable003RelayDottxtRoute
+  SalonPuzzleTreeRoute: typeof SalonPuzzleTreeRoute
+  SalonPuzzleTreeDothtmlRoute: typeof SalonPuzzleTreeDothtmlRoute
+  SalonPuzzleTreeDottxtRoute: typeof SalonPuzzleTreeDottxtRoute
   SalonRedInkRoute: typeof SalonRedInkRoute
   SalonRedInkDothtmlRoute: typeof SalonRedInkDothtmlRoute
   SalonRedInkDottxtRoute: typeof SalonRedInkDottxtRoute
@@ -6286,6 +6460,15 @@ interface SalonRouteChildren {
   SalonSummitFlagRoute: typeof SalonSummitFlagRoute
   SalonSummitFlagDothtmlRoute: typeof SalonSummitFlagDothtmlRoute
   SalonSummitFlagDottxtRoute: typeof SalonSummitFlagDottxtRoute
+  SalonTheUnopenedLetterRoute: typeof SalonTheUnopenedLetterRoute
+  SalonTheUnopenedLetterV1Dot0DotmdRoute: typeof SalonTheUnopenedLetterV1Dot0DotmdRoute
+  SalonTheUnopenedLetterDothtmlRoute: typeof SalonTheUnopenedLetterDothtmlRoute
+  SalonTheUnopenedLetterDotmdRoute: typeof SalonTheUnopenedLetterDotmdRoute
+  SalonTheUnopenedLetterDottxtRoute: typeof SalonTheUnopenedLetterDottxtRoute
+  SalonWhereIsTheFormulaRoute: typeof SalonWhereIsTheFormulaRoute
+  SalonWhereIsTheFormulaDothtmlRoute: typeof SalonWhereIsTheFormulaDothtmlRoute
+  SalonWhereIsTheFormulaDotmdRoute: typeof SalonWhereIsTheFormulaDotmdRoute
+  SalonWhereIsTheFormulaDottxtRoute: typeof SalonWhereIsTheFormulaDottxtRoute
   SalonIndexRoute: typeof SalonIndexRoute
 }
 
@@ -6297,9 +6480,16 @@ const SalonRouteChildren: SalonRouteChildren = {
   SalonChangedShiftsRoute: SalonChangedShiftsRoute,
   SalonChangedShiftsDothtmlRoute: SalonChangedShiftsDothtmlRoute,
   SalonChangedShiftsDottxtRoute: SalonChangedShiftsDottxtRoute,
+  SalonCloseTheDrawerRoute: SalonCloseTheDrawerRoute,
+  SalonCloseTheDrawerDothtmlRoute: SalonCloseTheDrawerDothtmlRoute,
+  SalonCloseTheDrawerDottxtRoute: SalonCloseTheDrawerDottxtRoute,
   SalonDustOutRoute: SalonDustOutRouteWithChildren,
   SalonDustOutDothtmlRoute: SalonDustOutDothtmlRoute,
   SalonDustOutDottxtRoute: SalonDustOutDottxtRoute,
+  SalonEightRunnersK5Route: SalonEightRunnersK5Route,
+  SalonEightRunnersK5DothtmlRoute: SalonEightRunnersK5DothtmlRoute,
+  SalonEightRunnersK5DotmdRoute: SalonEightRunnersK5DotmdRoute,
+  SalonEightRunnersK5DottxtRoute: SalonEightRunnersK5DottxtRoute,
   SalonFifteenSpeedsRoute: SalonFifteenSpeedsRoute,
   SalonFifteenSpeedsDothtmlRoute: SalonFifteenSpeedsDothtmlRoute,
   SalonFifteenSpeedsDottxtRoute: SalonFifteenSpeedsDottxtRoute,
@@ -6309,9 +6499,22 @@ const SalonRouteChildren: SalonRouteChildren = {
   SalonFinalGateRoute: SalonFinalGateRoute,
   SalonFinalGateDothtmlRoute: SalonFinalGateDothtmlRoute,
   SalonFinalGateDottxtRoute: SalonFinalGateDottxtRoute,
+  SalonFiveRunnersFastestPairRoute: SalonFiveRunnersFastestPairRoute,
+  SalonFiveRunnersFastestPairDothtmlRoute:
+    SalonFiveRunnersFastestPairDothtmlRoute,
+  SalonFiveRunnersFastestPairDotmdRoute: SalonFiveRunnersFastestPairDotmdRoute,
+  SalonFiveRunnersFastestPairDottxtRoute:
+    SalonFiveRunnersFastestPairDottxtRoute,
   SalonHowLlmsWorkTogetherRoute: SalonHowLlmsWorkTogetherRoute,
   SalonHowLlmsWorkTogetherDothtmlRoute: SalonHowLlmsWorkTogetherDothtmlRoute,
   SalonHowLlmsWorkTogetherDottxtRoute: SalonHowLlmsWorkTogetherDottxtRoute,
+  SalonHowTheForgeWasLitRoute: SalonHowTheForgeWasLitRoute,
+  SalonHowTheForgeWasLitDothtmlRoute: SalonHowTheForgeWasLitDothtmlRoute,
+  SalonHowTheForgeWasLitDotmdRoute: SalonHowTheForgeWasLitDotmdRoute,
+  SalonHowTheForgeWasLitDottxtRoute: SalonHowTheForgeWasLitDottxtRoute,
+  SalonHowToDeriveTfNRoute: SalonHowToDeriveTfNRoute,
+  SalonHowToDeriveTfNDothtmlRoute: SalonHowToDeriveTfNDothtmlRoute,
+  SalonHowToDeriveTfNDottxtRoute: SalonHowToDeriveTfNDottxtRoute,
   SalonJevControlledProbe001Route: SalonJevControlledProbe001Route,
   SalonJevControlledProbe001DothtmlRoute:
     SalonJevControlledProbe001DothtmlRoute,
@@ -6319,60 +6522,39 @@ const SalonRouteChildren: SalonRouteChildren = {
   SalonLadderRoute: SalonLadderRoute,
   SalonLadderDothtmlRoute: SalonLadderDothtmlRoute,
   SalonLadderDottxtRoute: SalonLadderDottxtRoute,
-  SalonLeaveNoneRoute: SalonLeaveNoneRoute,
-  SalonCloseTheDrawerRoute: SalonCloseTheDrawerRoute,
   SalonLastTwoRemaindersRoute: SalonLastTwoRemaindersRoute,
-  SalonLeaveNoneDothtmlRoute: SalonLeaveNoneDothtmlRoute,
-  SalonCloseTheDrawerDothtmlRoute: SalonCloseTheDrawerDothtmlRoute,
   SalonLastTwoRemaindersDothtmlRoute: SalonLastTwoRemaindersDothtmlRoute,
-  SalonLeaveNoneDottxtRoute: SalonLeaveNoneDottxtRoute,
-  SalonCloseTheDrawerDottxtRoute: SalonCloseTheDrawerDottxtRoute,
   SalonLastTwoRemaindersDottxtRoute: SalonLastTwoRemaindersDottxtRoute,
-  SalonOnlyTwoSafeMomentsRoute: SalonOnlyTwoSafeMomentsRoute,
-  SalonOnlyTwoSafeMomentsDothtmlRoute: SalonOnlyTwoSafeMomentsDothtmlRoute,
-  SalonOnlyTwoSafeMomentsDottxtRoute: SalonOnlyTwoSafeMomentsDottxtRoute,
-  SalonOnlyTwoSafeMomentsDotmdRoute: SalonOnlyTwoSafeMomentsDotmdRoute,
-  SalonOnlyOneOnTheLineRoute: SalonOnlyOneOnTheLineRoute,
-  SalonOnlyOneOnTheLineDothtmlRoute: SalonOnlyOneOnTheLineDothtmlRoute,
-  SalonOnlyOneOnTheLineDottxtRoute: SalonOnlyOneOnTheLineDottxtRoute,
-  SalonOnlyOneOnTheLineDotmdRoute: SalonOnlyOneOnTheLineDotmdRoute,
-  SalonEightRunnersK5Route: SalonEightRunnersK5Route,
-  SalonEightRunnersK5DothtmlRoute: SalonEightRunnersK5DothtmlRoute,
-  SalonEightRunnersK5DottxtRoute: SalonEightRunnersK5DottxtRoute,
-  SalonEightRunnersK5DotmdRoute: SalonEightRunnersK5DotmdRoute,
-  SalonFiveRunnersFastestPairRoute: SalonFiveRunnersFastestPairRoute,
-  SalonFiveRunnersFastestPairDothtmlRoute: SalonFiveRunnersFastestPairDothtmlRoute,
-  SalonFiveRunnersFastestPairDottxtRoute: SalonFiveRunnersFastestPairDottxtRoute,
-  SalonFiveRunnersFastestPairDotmdRoute: SalonFiveRunnersFastestPairDotmdRoute,
-  SalonTheUnopenedLetterRoute: SalonTheUnopenedLetterRoute,
-  SalonTheUnopenedLetterDothtmlRoute: SalonTheUnopenedLetterDothtmlRoute,
-  SalonTheUnopenedLetterDottxtRoute: SalonTheUnopenedLetterDottxtRoute,
-  SalonTheUnopenedLetterDotmdRoute: SalonTheUnopenedLetterDotmdRoute,
-  SalonTheUnopenedLetterV10DotmdRoute: SalonTheUnopenedLetterV10DotmdRoute,
-  SalonWhereIsTheFormulaRoute: SalonWhereIsTheFormulaRoute,
-  SalonWhereIsTheFormulaDothtmlRoute: SalonWhereIsTheFormulaDothtmlRoute,
-  SalonWhereIsTheFormulaDottxtRoute: SalonWhereIsTheFormulaDottxtRoute,
-  SalonWhereIsTheFormulaDotmdRoute: SalonWhereIsTheFormulaDotmdRoute,
-  SalonHowTheForgeWasLitRoute: SalonHowTheForgeWasLitRoute,
-  SalonHowTheForgeWasLitDothtmlRoute: SalonHowTheForgeWasLitDothtmlRoute,
-  SalonHowTheForgeWasLitDottxtRoute: SalonHowTheForgeWasLitDottxtRoute,
-  SalonHowTheForgeWasLitDotmdRoute: SalonHowTheForgeWasLitDotmdRoute,
-  SalonNeonLivingRoomRoute: SalonNeonLivingRoomRoute,
-  SalonNeonLivingRoomDothtmlRoute: SalonNeonLivingRoomDothtmlRoute,
-  SalonNeonLivingRoomDottxtRoute: SalonNeonLivingRoomDottxtRoute,
-  SalonNeonLivingRoomDotmdRoute: SalonNeonLivingRoomDotmdRoute,
+  SalonLeaveNoneRoute: SalonLeaveNoneRoute,
+  SalonLeaveNoneDothtmlRoute: SalonLeaveNoneDothtmlRoute,
+  SalonLeaveNoneDottxtRoute: SalonLeaveNoneDottxtRoute,
   SalonLunch007ReportRoute: SalonLunch007ReportRoute,
   SalonLunch007ReportDothtmlRoute: SalonLunch007ReportDothtmlRoute,
   SalonLunch007ReportDottxtRoute: SalonLunch007ReportDottxtRoute,
+  SalonNeonLivingRoomRoute: SalonNeonLivingRoomRoute,
+  SalonNeonLivingRoomDothtmlRoute: SalonNeonLivingRoomDothtmlRoute,
+  SalonNeonLivingRoomDotmdRoute: SalonNeonLivingRoomDotmdRoute,
+  SalonNeonLivingRoomDottxtRoute: SalonNeonLivingRoomDottxtRoute,
   SalonNightShiftRoute: SalonNightShiftRouteWithChildren,
   SalonNightShiftDothtmlRoute: SalonNightShiftDothtmlRoute,
   SalonNightShiftDottxtRoute: SalonNightShiftDottxtRoute,
+  SalonOnlyOneOnTheLineRoute: SalonOnlyOneOnTheLineRoute,
+  SalonOnlyOneOnTheLineDothtmlRoute: SalonOnlyOneOnTheLineDothtmlRoute,
+  SalonOnlyOneOnTheLineDotmdRoute: SalonOnlyOneOnTheLineDotmdRoute,
+  SalonOnlyOneOnTheLineDottxtRoute: SalonOnlyOneOnTheLineDottxtRoute,
+  SalonOnlyTwoSafeMomentsRoute: SalonOnlyTwoSafeMomentsRoute,
+  SalonOnlyTwoSafeMomentsDothtmlRoute: SalonOnlyTwoSafeMomentsDothtmlRoute,
+  SalonOnlyTwoSafeMomentsDotmdRoute: SalonOnlyTwoSafeMomentsDotmdRoute,
+  SalonOnlyTwoSafeMomentsDottxtRoute: SalonOnlyTwoSafeMomentsDottxtRoute,
   SalonPlainWaterRoute: SalonPlainWaterRoute,
   SalonPlainWaterDothtmlRoute: SalonPlainWaterDothtmlRoute,
   SalonPlainWaterDottxtRoute: SalonPlainWaterDottxtRoute,
   SalonProofTable003RelayRoute: SalonProofTable003RelayRoute,
   SalonProofTable003RelayDothtmlRoute: SalonProofTable003RelayDothtmlRoute,
   SalonProofTable003RelayDottxtRoute: SalonProofTable003RelayDottxtRoute,
+  SalonPuzzleTreeRoute: SalonPuzzleTreeRoute,
+  SalonPuzzleTreeDothtmlRoute: SalonPuzzleTreeDothtmlRoute,
+  SalonPuzzleTreeDottxtRoute: SalonPuzzleTreeDottxtRoute,
   SalonRedInkRoute: SalonRedInkRoute,
   SalonRedInkDothtmlRoute: SalonRedInkDothtmlRoute,
   SalonRedInkDottxtRoute: SalonRedInkDottxtRoute,
@@ -6382,6 +6564,16 @@ const SalonRouteChildren: SalonRouteChildren = {
   SalonSummitFlagRoute: SalonSummitFlagRoute,
   SalonSummitFlagDothtmlRoute: SalonSummitFlagDothtmlRoute,
   SalonSummitFlagDottxtRoute: SalonSummitFlagDottxtRoute,
+  SalonTheUnopenedLetterRoute: SalonTheUnopenedLetterRoute,
+  SalonTheUnopenedLetterV1Dot0DotmdRoute:
+    SalonTheUnopenedLetterV1Dot0DotmdRoute,
+  SalonTheUnopenedLetterDothtmlRoute: SalonTheUnopenedLetterDothtmlRoute,
+  SalonTheUnopenedLetterDotmdRoute: SalonTheUnopenedLetterDotmdRoute,
+  SalonTheUnopenedLetterDottxtRoute: SalonTheUnopenedLetterDottxtRoute,
+  SalonWhereIsTheFormulaRoute: SalonWhereIsTheFormulaRoute,
+  SalonWhereIsTheFormulaDothtmlRoute: SalonWhereIsTheFormulaDothtmlRoute,
+  SalonWhereIsTheFormulaDotmdRoute: SalonWhereIsTheFormulaDotmdRoute,
+  SalonWhereIsTheFormulaDottxtRoute: SalonWhereIsTheFormulaDottxtRoute,
   SalonIndexRoute: SalonIndexRoute,
 }
 
@@ -6424,6 +6616,7 @@ const rootRouteChildren: RootRouteChildren = {
   GamesDottxtRoute: GamesDottxtRoute,
   GatheringRoute: GatheringRouteWithChildren,
   GatheringDottxtRoute: GatheringDottxtRoute,
+  GeogardenRoute: GeogardenRoute,
   HomeDottxtRoute: HomeDottxtRoute,
   LicenseRoute: LicenseRoute,
   LicenseDottxtRoute: LicenseDottxtRoute,

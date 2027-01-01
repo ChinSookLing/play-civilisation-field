@@ -74,6 +74,10 @@
     cursor: pointer;
   }
 
+  input[type="range"] {
+    accent-color: var(--color-accent);
+  }
+
   h1,
   h2,
   h3 {
@@ -157,4 +161,20 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.salon-prose .katex,
+.salon-prose .katex-display {
+  color: inherit;
+}
+
+.salon-math-inline {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+.salon-math {
+  overflow-x: auto;
 }
