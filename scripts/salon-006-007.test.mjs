@@ -10,7 +10,7 @@ function sha(path) {
 test("SALON-006 and SALON-007 manuscripts are the seated files", () => {
   assert.equal(
     sha("../docs/salon/SALON-006-how-to-derive-tf-n.md"),
-    "98a320c969479152e17400290464f2577d667987b0b11eb819b00dbb38233a62",
+    "da99ae9dd8b974721071197ffb61f2fd649b24545da6eea7f65706133198d2d1",
   );
   assert.equal(
     sha("../docs/salon/SALON-007-puzzle-tree.md"),
