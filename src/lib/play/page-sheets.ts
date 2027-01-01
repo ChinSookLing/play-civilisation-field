@@ -42,6 +42,7 @@ export function homeSheet(): Sheet {
       "Proof Table rules (current v0.5.1). This is the rules page to follow: https://play.civilisationfield.com/gathering/proof-table/rules",
       "Salon: https://play.civilisationfield.com/salon",
       "Preprint · Time Forge: Certifiable Time Selection for Six and Seven Lonely Runners · DOI 10.5281/zenodo.24935119 https://doi.org/10.5281/zenodo.24935119",
+      "Preprint · PT-019 · concept DOI 10.5281/zenodo.25844557 https://doi.org/10.5281/zenodo.25844557",
       "Record index: https://play.civilisationfield.com/records.txt",
     ],
   });
