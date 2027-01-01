@@ -149,6 +149,22 @@
   }
 }
 
+.salon-prose .katex,
+.salon-prose .katex-display {
+  color: inherit;
+}
+
+.salon-math-inline {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+.salon-math {
+  overflow-x: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

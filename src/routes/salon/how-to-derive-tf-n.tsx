@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SalonProse } from "@/components/play/SalonProse";
 import { SiteFooter } from "@/components/play/SiteFooter";
 import { pageMeta } from "@/lib/play/page-meta";
 import {
@@ -18,8 +19,8 @@ export const Route = createFileRoute("/salon/how-to-derive-tf-n")({
 
 function Salon006Page() {
   return (
-    <main className="min-h-dvh bg-bg text-fg">
-      <div className="mx-auto max-w-2xl px-5 py-10">
+    <main className="min-h-dvh overflow-x-clip bg-bg text-fg">
+      <div className="mx-auto min-w-0 max-w-2xl px-5 py-10">
         <p className="text-sm">
           <Link to="/salon" className="text-fg underline decoration-1 underline-offset-4">
             文 · Salon
@@ -30,7 +31,7 @@ function Salon006Page() {
           {SALON_006_BY} · {SALON_006_DATE}
         </p>
         <p className="mt-1 text-sm text-muted">{SALON_006_STATUS}</p>
-        <pre className="mt-8 whitespace-pre-wrap text-sm leading-relaxed text-fg">{SALON_006_TEXT}</pre>
+        <SalonProse text={SALON_006_TEXT} />
         <p className="mt-8 text-sm">
           <a href={`/salon/${SALON_006_SLUG}.txt`} className="text-fg underline decoration-1 underline-offset-4">
             Plain text

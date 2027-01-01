@@ -14,6 +14,10 @@ const TXT = `${ORIGIN}/salon/${SALON_007_SLUG}.txt`;
 
 export const SALON_007_TEXT = manuscript;
 
+export const SALON_007_CAPTION =
+  "*圖：AB 樹（2026-12-31，第四批 301–349）。紅＝反例，橙＝部分成立，綠＝雙審且 Lean 通過。*";
+export const SALON_007_FIGURE = "/figures/PT019-figAB-tree-2026-12-31-b4.png";
+
 export function salon007Plain(): string {
   return SALON_007_TEXT;
 }
