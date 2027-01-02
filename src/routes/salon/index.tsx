@@ -301,7 +301,7 @@ const preprintLink = "text-fg underline decoration-1 underline-offset-4";
 
 function PreprintBlock() {
   return (
-    <section className="mt-8" aria-label="预印本">
+    <section id="preprints" className="mt-8" aria-label="预印本">
       <h2 className="font-display text-2xl">预印本 · Preprints</h2>
       <ul className="mt-3 divide-y divide-line border-y border-line">
         <li className="py-4">

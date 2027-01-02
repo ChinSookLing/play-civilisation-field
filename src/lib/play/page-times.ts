@@ -4,7 +4,7 @@ import { isoKualaLumpur } from "./sheet";
 // Each value is the newest committer instant among that page's source files.
 // pageAsOf converts it to +08:00. Missing ids stay "unknown".
 export const PAGE_COMMITTED_AT: Record<string, string> = {
-  "HOME": "2026-12-17T03:49:51+00:00",
+  "HOME": "2027-01-02T07:04:00+00:00",
   "FOR-AI": "2026-12-17T03:49:51+00:00",
   "ABOUT": "2026-12-17T03:49:51+00:00",
   "START": "2026-12-17T03:49:51+00:00",
