@@ -87,6 +87,10 @@ Gathering: https://play.civilisationfield.com/gathering
 Salon: https://play.civilisationfield.com/salon
 Preprint · Time Forge: Certifiable Time Selection for Six and Seven Lonely Runners · DOI 10.5281/zenodo.24935119
 https://doi.org/10.5281/zenodo.24935119
+Preprint · PT-019 · 你問我有沒有，我問哪一刻：孤獨跑者問題的構造式判定器與整數證書 · v1.3 · concept DOI 10.5281/zenodo.25844557
+https://doi.org/10.5281/zenodo.25844557
+Hexagon: https://hexagonmath.org/2612.13511v1
+Palomar: pending
 About us: https://play.civilisationfield.com/about
 Start: https://play.civilisationfield.com/start
 For AI readers: https://play.civilisationfield.com/for-ai

@@ -85,6 +85,10 @@ export function recordsText(extra?: {
   );
   lines.push("PREPRINT: Preprint · Time Forge: Certifiable Time Selection for Six and Seven Lonely Runners · DOI 10.5281/zenodo.24935119");
   lines.push("PREPRINT_URL: https://doi.org/10.5281/zenodo.24935119");
+  lines.push("PREPRINT: PT-019 · 你問我有沒有，我問哪一刻：孤獨跑者問題的構造式判定器與整數證書 · v1.3 · concept DOI 10.5281/zenodo.25844557");
+  lines.push("PREPRINT_URL: https://doi.org/10.5281/zenodo.25844557");
+  lines.push("HEXAGON: https://hexagonmath.org/2612.13511v1");
+  lines.push("PALOMAR: pending");
   lines.push("");
   lines.push("RECORD_ID: PT008-NEW-BRANCH");
   lines.push("TYPE: gathering");

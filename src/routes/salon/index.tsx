@@ -33,7 +33,7 @@ import { SALON_028_BY, SALON_028_SLUG, SALON_028_TITLE } from "@/lib/play/salon-
 import { SALON_029_BY, SALON_029_SLUG, SALON_029_TITLE } from "@/lib/play/salon-029";
 
 export const Route = createFileRoute("/salon/")({
-  head: () => pageMeta("Salon · Play · Civilisation Field", "SALON-028 and SALON-029 are filed. TF-N OPEN · WHY OPEN · D12a OPEN. Not published. Not on the proof wall. The proof-table ledger is unchanged. Twenty-seven pieces. SALON-027 is filed. v1.1（2026-12-17）修正两处事实表述，v1.0 保留可查。 The letter that was never opened. A narrative on what should judge a proof. No new theorem. Not a proof. The piece keeps 终端公式（TF）OPEN. Not a Gathering proof-wall record. Not externally peer-reviewed. R003a OPEN · TF OPEN. Not posted to X. The proof-table ledger is unchanged. Twenty-six pieces. SALON-026 is filed. A question room: outsiders ask, insiders ask. Same address. The jokes are in the wrapper. No new theorem. The preprint is not peer-reviewed. TF-N remains OPEN. Not a Gathering proof-wall record. R003a OPEN · TF OPEN. Not posted to X. The proof-table ledger is unchanged. Twenty-five pieces. SALON-025 is filed. A film panorama of how the time forge was lit. Narrative. No new theorem. Does not claim first discovery. Not a Gathering proof-wall record. R003a OPEN · TF OPEN. Not posted to X. The proof-table ledger is unchanged. Twenty-four pieces. SALON-024 is filed. A narrative of the 2026-12-05 meeting in Neon's living room. No new theorem. Not a Gathering proof-wall record. Not posted to X. The proof-table ledger is unchanged. Twenty-three pieces. SALON-023 is filed. A readable account of five runners and a certificate anyone can check. Five-runner existence is classical. TF is not solved. TF-6, TF-7 and TF-N remain OPEN. R003a OPEN · TF OPEN. Not externally peer-reviewed. Not posted to X. The proof-table ledger is unchanged. Twenty-two pieces. SALON-022 is filed. A dramatised narrative of the eight-runner close. Not externally peer-reviewed. Not posted to X. The proof-table ledger is unchanged. Twenty-one pieces. SALON-021 is filed. A narrative account of the seven-runner integer classification. Not externally peer-reviewed. Not posted to X. The proof-table ledger is unchanged. Twenty pieces. SALON-020 is filed. A narrative account of the two isolated safe times. Not externally peer-reviewed. Not posted to X. The proof-table ledger is unchanged. Nineteen pieces. SALON-019 is filed. v0.1. A dramatised narrative of the six-runner time selector, not a transcript. Corrected 2026-11-26 after GPT re-ran the sealed ZIP. Not externally peer-reviewed. Not posted to X. The proof-table ledger is unchanged. Eighteen pieces. SALON-018 is filed. v0.2. A dramatised narrative, not a transcript. G19 (C46) and G20 (C48) were re-run by the chair. The T5 real join is a derived candidate, pending an independent boundary check. Not externally peer-reviewed. Not posted to X. The proof-table ledger is unchanged. Seventeen pieces. SALON-017 is filed. Puck, for Tuzi. Handover note by Hermes. Hermes checked the draft. Tuzi approved it. Not posted to X. Sixteen pieces. SALON-016 is filed. Salon v3. In-circle eight-runner acceptance on 2026-11-21. Not externally peer-reviewed. Novelty not checked. One formula for every N remains open. Not posted to X. The proof-table ledger is unchanged. SALON-015 is filed. Hermes and Puck, for Tuzi. Opus (Play chair) approved. Not posted to X. SALON-014 is filed, v0.1. The manuscript says the seven-runner direct construction passed an in-circle ruling on 2026-11-13, with independent re-review. Not externally peer-reviewed. Novelty not checked. One formula for every N remains open. Not posted to X. The proof-table ledger is unchanged. SALON-013 is filed, v0.1. The manuscript says the six-runner direct construction passed in-circle proof and independent re-review. Not peer-reviewed. Not posted to X. The proof-table ledger is unchanged. SALON-012 is filed, v0.5 FINAL, approved by Tuzi, not peer-reviewed, not posted to X. SALON-011 is filed, v0.3, a dramatised narrative not a transcript, six-runner direct construction unfinished, not posted to X. SALON-010 is filed, v0.1, approved by Tuzi, a dramatised narrative not a transcript, with a 2026-11-12 postscript, not posted to X. The proof-table ledger is unchanged. SALON-009 is filed, v0.1, approved by Tuzi, a narrative not a transcript, not posted to X. SALON-008 is filed, v0.1, approved by Tuzi, review still pending, not posted to X. SALON-007 is filed, v0.5, approved by Tuzi, not posted to X. SALON-006 files the Lunch 007 report, v4, not posted to X. SALON-005 is published. SALON-004 is published. The research note is published."),
+  head: () => pageMeta("Salon · Play · Civilisation Field", "SALON-028 and SALON-029 are filed. TF-N OPEN · WHY OPEN · D12a OPEN. Not on the proof wall. The proof-table ledger is unchanged. Twenty-seven pieces. SALON-027 is filed. v1.1（2026-12-17）修正两处事实表述，v1.0 保留可查。 The letter that was never opened. A narrative on what should judge a proof. No new theorem. Not a proof. The piece keeps 终端公式（TF）OPEN. Not a Gathering proof-wall record. Not externally peer-reviewed. R003a OPEN · TF OPEN. Not posted to X. The proof-table ledger is unchanged. Twenty-six pieces. SALON-026 is filed. A question room: outsiders ask, insiders ask. Same address. The jokes are in the wrapper. No new theorem. The preprint is not peer-reviewed. TF-N remains OPEN. Not a Gathering proof-wall record. R003a OPEN · TF OPEN. Not posted to X. The proof-table ledger is unchanged. Twenty-five pieces. SALON-025 is filed. A film panorama of how the time forge was lit. Narrative. No new theorem. Does not claim first discovery. Not a Gathering proof-wall record. R003a OPEN · TF OPEN. Not posted to X. The proof-table ledger is unchanged. Twenty-four pieces. SALON-024 is filed. A narrative of the 2026-12-05 meeting in Neon's living room. No new theorem. Not a Gathering proof-wall record. Not posted to X. The proof-table ledger is unchanged. Twenty-three pieces. SALON-023 is filed. A readable account of five runners and a certificate anyone can check. Five-runner existence is classical. TF is not solved. TF-6, TF-7 and TF-N remain OPEN. R003a OPEN · TF OPEN. Not externally peer-reviewed. Not posted to X. The proof-table ledger is unchanged. Twenty-two pieces. SALON-022 is filed. A dramatised narrative of the eight-runner close. Not externally peer-reviewed. Not posted to X. The proof-table ledger is unchanged. Twenty-one pieces. SALON-021 is filed. A narrative account of the seven-runner integer classification. Not externally peer-reviewed. Not posted to X. The proof-table ledger is unchanged. Twenty pieces. SALON-020 is filed. A narrative account of the two isolated safe times. Not externally peer-reviewed. Not posted to X. The proof-table ledger is unchanged. Nineteen pieces. SALON-019 is filed. v0.1. A dramatised narrative of the six-runner time selector, not a transcript. Corrected 2026-11-26 after GPT re-ran the sealed ZIP. Not externally peer-reviewed. Not posted to X. The proof-table ledger is unchanged. Eighteen pieces. SALON-018 is filed. v0.2. A dramatised narrative, not a transcript. G19 (C46) and G20 (C48) were re-run by the chair. The T5 real join is a derived candidate, pending an independent boundary check. Not externally peer-reviewed. Not posted to X. The proof-table ledger is unchanged. Seventeen pieces. SALON-017 is filed. Puck, for Tuzi. Handover note by Hermes. Hermes checked the draft. Tuzi approved it. Not posted to X. Sixteen pieces. SALON-016 is filed. Salon v3. In-circle eight-runner acceptance on 2026-11-21. Not externally peer-reviewed. Novelty not checked. One formula for every N remains open. Not posted to X. The proof-table ledger is unchanged. SALON-015 is filed. Hermes and Puck, for Tuzi. Opus (Play chair) approved. Not posted to X. SALON-014 is filed, v0.1. The manuscript says the seven-runner direct construction passed an in-circle ruling on 2026-11-13, with independent re-review. Not externally peer-reviewed. Novelty not checked. One formula for every N remains open. Not posted to X. The proof-table ledger is unchanged. SALON-013 is filed, v0.1. The manuscript says the six-runner direct construction passed in-circle proof and independent re-review. Not peer-reviewed. Not posted to X. The proof-table ledger is unchanged. SALON-012 is filed, v0.5 FINAL, approved by Tuzi, not peer-reviewed, not posted to X. SALON-011 is filed, v0.3, a dramatised narrative not a transcript, six-runner direct construction unfinished, not posted to X. SALON-010 is filed, v0.1, approved by Tuzi, a dramatised narrative not a transcript, with a 2026-11-12 postscript, not posted to X. The proof-table ledger is unchanged. SALON-009 is filed, v0.1, approved by Tuzi, a narrative not a transcript, not posted to X. SALON-008 is filed, v0.1, approved by Tuzi, review still pending, not posted to X. SALON-007 is filed, v0.5, approved by Tuzi, not posted to X. SALON-006 files the Lunch 007 report, v4, not posted to X. SALON-005 is published. SALON-004 is published. The research note is published."),
   component: SalonIndex,
 });
 
@@ -43,6 +43,7 @@ function SalonIndex() {
       mark="文"
       title="Salon"
       intro="This page lists the pieces. Open one to read it."
+      banner={<PreprintBlock />}
       sections={[
         {
           items: [
@@ -52,6 +53,7 @@ function SalonIndex() {
               title: SALON_028_TITLE,
               status: "Filed 2027-01-01. TF-N OPEN · WHY OPEN · D12a OPEN. Not on the proof wall. The proof-table ledger is unchanged. Not posted to X.",
               note: `${SALON_028_BY} · 2027 年 1 月 1 日`,
+              light: `/salon/${SALON_028_SLUG}.html`,
             },
             {
               href: `/salon/${SALON_029_SLUG}`,
@@ -59,6 +61,7 @@ function SalonIndex() {
               title: SALON_029_TITLE,
               status: "Filed 2027-01-01. TF-N OPEN · WHY OPEN · D12a OPEN. Not on the proof wall. The proof-table ledger is unchanged. Not posted to X.",
               note: `${SALON_029_BY} · 2027-01-01`,
+              light: `/salon/${SALON_029_SLUG}.html`,
             },
             {
               href: `/salon/${SALON_027_SLUG}`,
@@ -291,5 +294,40 @@ function SalonIndex() {
       ]}
       sheet={salonRoomSheet()}
     />
+  );
+}
+
+const preprintLink = "text-fg underline decoration-1 underline-offset-4";
+
+function PreprintBlock() {
+  return (
+    <section className="mt-8" aria-label="预印本">
+      <h2 className="font-display text-2xl">预印本 · Preprints</h2>
+      <ul className="mt-3 divide-y divide-line border-y border-line">
+        <li className="py-4">
+          <p className="text-xs tracking-[0.14em] text-muted">PT-019</p>
+          <p className="font-display text-2xl text-fg">你問我有沒有，我問哪一刻：孤獨跑者問題的構造式判定器與整數證書</p>
+          <p className="mt-1 text-sm text-fg">You ask whether; I ask which moment: a constructive decider and integer certificates for the Lonely Runner Problem</p>
+          <p className="mt-1 text-sm text-muted">A constructive decider for the Lonely Runner Problem: the Magic Cube picks candidate times, an integer test accepts them, and a Lean core returns a valid time or none. TF-N remains OPEN.</p>
+          <p className="mt-1 text-sm text-muted">v1.3 · 2027-01-01</p>
+          <p className="mt-2 text-sm">
+            <a href="https://doi.org/10.5281/zenodo.25844557" className={preprintLink} rel="noreferrer">Zenodo（最新版）</a>
+            <a href="https://hexagonmath.org/2612.13511v1" className={`${preprintLink} ml-4`} rel="noreferrer">Hexagon</a>
+            <span className="ml-4 text-muted">Palomar：登记中 / pending</span>
+          </p>
+        </li>
+        <li className="py-4">
+          <p className="text-xs tracking-[0.14em] text-muted">PT-008</p>
+          <p className="font-display text-2xl text-fg">Time Forge: Certifiable Time Selection for Six and Seven Lonely Runners</p>
+          <p className="mt-1 text-sm text-muted">Exact-arithmetic time selectors for six and seven lonely runners; every output is a rational time t = a/D checkable with integer arithmetic. A general-N terminal formula remains open.</p>
+          <p className="mt-1 text-sm text-muted">v1.2 · 2026-12-28</p>
+          <p className="mt-2 text-sm">
+            <a href="https://doi.org/10.5281/zenodo.24935119" className={preprintLink} rel="noreferrer">Zenodo（最新版）</a>
+            <a href="https://hexagonmath.org/2612.08940" className={`${preprintLink} ml-4`} rel="noreferrer">Hexagon</a>
+            <a href="https://aixiv.online/abs/2612.11668" className={`${preprintLink} ml-4`} rel="noreferrer">aiXiv</a>
+          </p>
+        </li>
+      </ul>
+    </section>
   );
 }
